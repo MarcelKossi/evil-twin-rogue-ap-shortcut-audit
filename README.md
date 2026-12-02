@@ -3,11 +3,12 @@
 **Kossi Tamplare**, GD Goenka University  
 Advisor: Dr. Rajat Sharma, GD Goenka University
 
-_Status (2 December 2026): stages S0-S7 of the pre-registered protocol, the
+_Status (3 December 2026): stages S0-S7 of the pre-registered protocol, the
 exploratory stages S4x and S4y and the perturbation test done; the S8 analysis plan
 is written (journal, 22 November); the exploratory checks of the pre-submission
-review are under way (802.11 checks, transfer checks and the seed-0 prediction dump
-for the block-bootstrap intervals done). All results below are **preliminary**._
+review are done (802.11 checks, transfer checks, seed-0 prediction dump, clean-period
+alarms, taxonomy and attribution robustness, announcement-level transfer), F-sem+ is
+running. All results below are **preliminary**._
 
 **New since 21 November** (exploratory; details in [`docs/journal.md`](docs/journal.md);
 they will be folded into the findings below when these are reworded):
@@ -48,6 +49,11 @@ they will be folded into the findings below when these are reworded):
   path method used in S4 gives 0.99, mostly because it credits frame length more. Under
   both methods and under three alternative taxonomies, artefacts stay the largest family
   of every F-all model, far above the 0.25 threshold.
+- **Pairing the same kind of attack does not rescue transfer** ([`results/RV8_announcement_transfer.json`](results/RV8_announcement_transfer.json)).
+  AWID3 Rogue_AP and AWID2 evil_twin are both rogue APs that clone the legitimate BSSID
+  and are labelled on their announcements. Trained on the announcements of one dataset,
+  1 of 40 detectors finds the rogue announcements of the other; 23 give the target
+  frames almost a single score, so their PR-AUC equals the share of rogue frames.
 
 ---
 
