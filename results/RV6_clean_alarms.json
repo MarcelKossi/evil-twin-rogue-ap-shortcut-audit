@@ -1,0 +1,2716 @@
+{
+  "meta": {
+    "script": "scripts/20_rv6_clean_alarms.py",
+    "git_commit": "ed7e4ff7b6f7e843e16ac8b19f8783be345b03c0",
+    "uncommitted_files": [],
+    "timestamp_utc": "2026-12-02T14:12:28+00:00",
+    "python": "3.11.5",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pyarrow": "17.0.0",
+      "scikit-learn": "1.5.2",
+      "xgboost": "2.1.1"
+    },
+    "inputs_sha256": {
+      "RV5_predictions.json": "1b40b94c9314a0e0bb187d77d04c15be71cc4f98abe66b2dfb053df496622eb8",
+      "rogue_ap/index.npz": "29ebd67668e1b8896740a00366ed39eae7938bfb8bd6a4b91bf38d496d7aefe4",
+      "rogue_ap/awid3_rogue_ap.parquet": "f37c101bd7f974de5dab96c38a6ed32831ebda396b17104460ccd706db207a02",
+      "evil_twin/index.npz": "a4ce50af83436bf650984dfe036ef5a4fd56a4443bb7358866c6d16e4a9f283e",
+      "evil_twin/awid3_evil_twin.parquet": "b2fa76db40baf0abd7b148104c477e146b9152a5e70d42c169e6c164bb6fa112"
+    }
+  },
+  "results": {
+    "rogue_ap": {
+      "clean_frames": 239709,
+      "rogue_profile": {
+        "frames": 0,
+        "by_type_subtype_and_length": {},
+        "first_frame": null,
+        "last_frame": null
+      },
+      "fold_models_with_65_beacon_alarms": [],
+      "reading": null,
+      "per_fold_model": {
+        "F-filter DT3": [
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 2,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 8e-06,
+            "rate_without_rogue": 8e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-all LR": [
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-all DT": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 5,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 2.1e-05,
+            "rate_without_rogue": 2.1e-05,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-all RF": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-all XGB": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-all MLP": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-noFV LR": [
+          {
+            "alarms": 291,
+            "on_rogue": 0,
+            "beacon_alarms": 290,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.001214,
+            "rate_without_rogue": 0.001214,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 291,
+            "on_rogue": 0,
+            "beacon_alarms": 290,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.001214,
+            "rate_without_rogue": 0.001214,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 247,
+            "on_rogue": 0,
+            "beacon_alarms": 246,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.00103,
+            "rate_without_rogue": 0.00103,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-noFV DT": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-noFV RF": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-noFV XGB": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-noFV MLP": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-noA LR": [
+          {
+            "alarms": 2,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 8e-06,
+            "rate_without_rogue": 8e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 293,
+            "on_rogue": 0,
+            "beacon_alarms": 290,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.001222,
+            "rate_without_rogue": 0.001222,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 2,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 8e-06,
+            "rate_without_rogue": 8e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 285,
+            "on_rogue": 0,
+            "beacon_alarms": 283,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.001189,
+            "rate_without_rogue": 0.001189,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 293,
+            "on_rogue": 0,
+            "beacon_alarms": 290,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.001222,
+            "rate_without_rogue": 0.001222,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-noA DT": [
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-noA RF": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-noA XGB": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-noA MLP": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-sem LR": [
+          {
+            "alarms": 6,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 2.5e-05,
+            "rate_without_rogue": 2.5e-05,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 590,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002461,
+            "rate_without_rogue": 0.002461,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 590,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002461,
+            "rate_without_rogue": 0.002461,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 590,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002461,
+            "rate_without_rogue": 0.002461,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 590,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002461,
+            "rate_without_rogue": 0.002461,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-sem DT": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-sem RF": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-sem XGB": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-sem MLP": [
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 584,
+            "on_rogue": 0,
+            "beacon_alarms": 584,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.002436,
+            "rate_without_rogue": 0.002436,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-chatz LR": [
+          {
+            "alarms": 293,
+            "on_rogue": 0,
+            "beacon_alarms": 290,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.001222,
+            "rate_without_rogue": 0.001222,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 294,
+            "on_rogue": 0,
+            "beacon_alarms": 290,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.001226,
+            "rate_without_rogue": 0.001226,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 293,
+            "on_rogue": 0,
+            "beacon_alarms": 290,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.001222,
+            "rate_without_rogue": 0.001222,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 293,
+            "on_rogue": 0,
+            "beacon_alarms": 290,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.001222,
+            "rate_without_rogue": 0.001222,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 296,
+            "on_rogue": 0,
+            "beacon_alarms": 290,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.001235,
+            "rate_without_rogue": 0.001235,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-chatz DT": [
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-chatz RF": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-chatz XGB": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ],
+        "F-chatz MLP": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": null
+          }
+        ]
+      }
+    },
+    "evil_twin": {
+      "clean_frames": 284003,
+      "rogue_profile": {
+        "frames": 72,
+        "by_type_subtype_and_length": {
+          "8 / 241": 65,
+          "5 / 241": 6,
+          "12 / 86": 1
+        },
+        "first_frame": 1349820,
+        "last_frame": 1420000
+      },
+      "fold_models_with_65_beacon_alarms": [
+        {
+          "config": "F-filter DT3",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-filter DT3",
+          "fold": 3,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all LR",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all LR",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all LR",
+          "fold": 2,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all DT",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all DT",
+          "fold": 2,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all DT",
+          "fold": 3,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all DT",
+          "fold": 4,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all RF",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all RF",
+          "fold": 2,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all RF",
+          "fold": 3,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all XGB",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all XGB",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all XGB",
+          "fold": 2,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all MLP",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all MLP",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-all MLP",
+          "fold": 2,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noFV RF",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noFV RF",
+          "fold": 3,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noFV XGB",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noA LR",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noA LR",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noA LR",
+          "fold": 4,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noA DT",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noA DT",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noA DT",
+          "fold": 3,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noA RF",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noA RF",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noA XGB",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noA MLP",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-noA MLP",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-chatz LR",
+          "fold": 3,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-chatz DT",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-chatz DT",
+          "fold": 2,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-chatz RF",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-chatz RF",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-chatz XGB",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-chatz XGB",
+          "fold": 1,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-chatz XGB",
+          "fold": 2,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-chatz MLP",
+          "fold": 0,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-chatz MLP",
+          "fold": 2,
+          "on_rogue": 65
+        },
+        {
+          "config": "F-chatz MLP",
+          "fold": 3,
+          "on_rogue": 65
+        }
+      ],
+      "reading": "yes",
+      "per_fold_model": {
+        "F-filter DT3": [
+          {
+            "alarms": 71,
+            "on_rogue": 71,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.00025,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.986111
+          },
+          {
+            "alarms": 1,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4e-06,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 2,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 7e-06,
+            "rate_without_rogue": 7e-06,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 80,
+            "on_rogue": 71,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000282,
+            "rate_without_rogue": 3.2e-05,
+            "rogue_frames_alarmed_share": 0.986111
+          },
+          {
+            "alarms": 2,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 7e-06,
+            "rate_without_rogue": 7e-06,
+            "rogue_frames_alarmed_share": 0.0
+          }
+        ],
+        "F-all LR": [
+          {
+            "alarms": 201,
+            "on_rogue": 72,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000708,
+            "rate_without_rogue": 0.000454,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 92,
+            "on_rogue": 72,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000324,
+            "rate_without_rogue": 7e-05,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 93,
+            "on_rogue": 72,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000327,
+            "rate_without_rogue": 7.4e-05,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 6,
+            "on_rogue": 1,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 2.1e-05,
+            "rate_without_rogue": 1.8e-05,
+            "rogue_frames_alarmed_share": 0.013889
+          },
+          {
+            "alarms": 5,
+            "on_rogue": 1,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 1.8e-05,
+            "rate_without_rogue": 1.4e-05,
+            "rogue_frames_alarmed_share": 0.013889
+          }
+        ],
+        "F-all DT": [
+          {
+            "alarms": 4,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 1.4e-05,
+            "rate_without_rogue": 1.4e-05,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 71,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.00025,
+            "rate_without_rogue": 2.1e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 71,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.00025,
+            "rate_without_rogue": 2.1e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 82,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000289,
+            "rate_without_rogue": 6e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 74,
+            "on_rogue": 71,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000261,
+            "rate_without_rogue": 1.1e-05,
+            "rogue_frames_alarmed_share": 0.986111
+          }
+        ],
+        "F-all RF": [
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 71,
+            "on_rogue": 71,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.00025,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.986111
+          },
+          {
+            "alarms": 65,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000229,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 65,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000229,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.0
+          }
+        ],
+        "F-all XGB": [
+          {
+            "alarms": 65,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000229,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 66,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000232,
+            "rate_without_rogue": 4e-06,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 65,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000229,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 57,
+            "on_rogue": 57,
+            "beacon_alarms": 57,
+            "beacon_alarms_on_rogue": 57,
+            "rate_stored": 0.000201,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.791667
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.0
+          }
+        ],
+        "F-all MLP": [
+          {
+            "alarms": 160,
+            "on_rogue": 71,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000563,
+            "rate_without_rogue": 0.000313,
+            "rogue_frames_alarmed_share": 0.986111
+          },
+          {
+            "alarms": 74,
+            "on_rogue": 71,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000261,
+            "rate_without_rogue": 1.1e-05,
+            "rogue_frames_alarmed_share": 0.986111
+          },
+          {
+            "alarms": 70,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000246,
+            "rate_without_rogue": 1.8e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 72,
+            "on_rogue": 70,
+            "beacon_alarms": 63,
+            "beacon_alarms_on_rogue": 63,
+            "rate_stored": 0.000254,
+            "rate_without_rogue": 7e-06,
+            "rogue_frames_alarmed_share": 0.972222
+          },
+          {
+            "alarms": 63,
+            "on_rogue": 63,
+            "beacon_alarms": 57,
+            "beacon_alarms_on_rogue": 57,
+            "rate_stored": 0.000222,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.875
+          }
+        ],
+        "F-noFV LR": [
+          {
+            "alarms": 19331,
+            "on_rogue": 72,
+            "beacon_alarms": 407,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.068066,
+            "rate_without_rogue": 0.06783,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 14563,
+            "on_rogue": 72,
+            "beacon_alarms": 152,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.051278,
+            "rate_without_rogue": 0.051037,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 808,
+            "on_rogue": 26,
+            "beacon_alarms": 20,
+            "beacon_alarms_on_rogue": 20,
+            "rate_stored": 0.002845,
+            "rate_without_rogue": 0.002754,
+            "rogue_frames_alarmed_share": 0.361111
+          },
+          {
+            "alarms": 194,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.000683,
+            "rate_without_rogue": 0.000683,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 422,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.001486,
+            "rate_without_rogue": 0.001486,
+            "rogue_frames_alarmed_share": 0.0
+          }
+        ],
+        "F-noFV DT": [
+          {
+            "alarms": 66,
+            "on_rogue": 64,
+            "beacon_alarms": 64,
+            "beacon_alarms_on_rogue": 64,
+            "rate_stored": 0.000232,
+            "rate_without_rogue": 7e-06,
+            "rogue_frames_alarmed_share": 0.888889
+          },
+          {
+            "alarms": 284003,
+            "on_rogue": 72,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 1.0,
+            "rate_without_rogue": 1.0,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 20,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 7e-05,
+            "rate_without_rogue": 7e-05,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 283,
+            "on_rogue": 68,
+            "beacon_alarms": 62,
+            "beacon_alarms_on_rogue": 62,
+            "rate_stored": 0.000996,
+            "rate_without_rogue": 0.000757,
+            "rogue_frames_alarmed_share": 0.944444
+          },
+          {
+            "alarms": 87,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.000306,
+            "rate_without_rogue": 0.000306,
+            "rogue_frames_alarmed_share": 0.0
+          }
+        ],
+        "F-noFV RF": [
+          {
+            "alarms": 117,
+            "on_rogue": 71,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000412,
+            "rate_without_rogue": 0.000162,
+            "rogue_frames_alarmed_share": 0.986111
+          },
+          {
+            "alarms": 3343,
+            "on_rogue": 72,
+            "beacon_alarms": 337,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.011771,
+            "rate_without_rogue": 0.01152,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 64,
+            "on_rogue": 64,
+            "beacon_alarms": 64,
+            "beacon_alarms_on_rogue": 64,
+            "rate_stored": 0.000225,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.888889
+          },
+          {
+            "alarms": 71,
+            "on_rogue": 71,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.00025,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.986111
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.0
+          }
+        ],
+        "F-noFV XGB": [
+          {
+            "alarms": 11161,
+            "on_rogue": 72,
+            "beacon_alarms": 407,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.039299,
+            "rate_without_rogue": 0.039055,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 288,
+            "on_rogue": 72,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001014,
+            "rate_without_rogue": 0.000761,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 10,
+            "on_rogue": 10,
+            "beacon_alarms": 10,
+            "beacon_alarms_on_rogue": 10,
+            "rate_stored": 3.5e-05,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.138889
+          },
+          {
+            "alarms": 43,
+            "on_rogue": 43,
+            "beacon_alarms": 43,
+            "beacon_alarms_on_rogue": 43,
+            "rate_stored": 0.000151,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.597222
+          },
+          {
+            "alarms": 39,
+            "on_rogue": 39,
+            "beacon_alarms": 39,
+            "beacon_alarms_on_rogue": 39,
+            "rate_stored": 0.000137,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.541667
+          }
+        ],
+        "F-noFV MLP": [
+          {
+            "alarms": 2631,
+            "on_rogue": 72,
+            "beacon_alarms": 100,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.009264,
+            "rate_without_rogue": 0.009013,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 18575,
+            "on_rogue": 72,
+            "beacon_alarms": 493,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.065404,
+            "rate_without_rogue": 0.065167,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 62,
+            "on_rogue": 57,
+            "beacon_alarms": 51,
+            "beacon_alarms_on_rogue": 51,
+            "rate_stored": 0.000218,
+            "rate_without_rogue": 1.8e-05,
+            "rogue_frames_alarmed_share": 0.791667
+          },
+          {
+            "alarms": 855,
+            "on_rogue": 72,
+            "beacon_alarms": 95,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.003011,
+            "rate_without_rogue": 0.002758,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 12,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4.2e-05,
+            "rate_without_rogue": 4.2e-05,
+            "rogue_frames_alarmed_share": 0.0
+          }
+        ],
+        "F-noA LR": [
+          {
+            "alarms": 92,
+            "on_rogue": 72,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000324,
+            "rate_without_rogue": 7e-05,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 92,
+            "on_rogue": 71,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000324,
+            "rate_without_rogue": 7.4e-05,
+            "rogue_frames_alarmed_share": 0.986111
+          },
+          {
+            "alarms": 366,
+            "on_rogue": 72,
+            "beacon_alarms": 171,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001289,
+            "rate_without_rogue": 0.001035,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 520,
+            "on_rogue": 72,
+            "beacon_alarms": 343,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001831,
+            "rate_without_rogue": 0.001578,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 229,
+            "on_rogue": 72,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000806,
+            "rate_without_rogue": 0.000553,
+            "rogue_frames_alarmed_share": 1.0
+          }
+        ],
+        "F-noA DT": [
+          {
+            "alarms": 83,
+            "on_rogue": 72,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000292,
+            "rate_without_rogue": 3.9e-05,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 71,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.00025,
+            "rate_without_rogue": 2.1e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 73,
+            "on_rogue": 65,
+            "beacon_alarms": 64,
+            "beacon_alarms_on_rogue": 64,
+            "rate_stored": 0.000257,
+            "rate_without_rogue": 2.8e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 70,
+            "on_rogue": 66,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000246,
+            "rate_without_rogue": 1.4e-05,
+            "rogue_frames_alarmed_share": 0.916667
+          },
+          {
+            "alarms": 78,
+            "on_rogue": 71,
+            "beacon_alarms": 64,
+            "beacon_alarms_on_rogue": 64,
+            "rate_stored": 0.000275,
+            "rate_without_rogue": 2.5e-05,
+            "rogue_frames_alarmed_share": 0.986111
+          }
+        ],
+        "F-noA RF": [
+          {
+            "alarms": 68,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000239,
+            "rate_without_rogue": 1.1e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 65,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000229,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 63,
+            "on_rogue": 63,
+            "beacon_alarms": 63,
+            "beacon_alarms_on_rogue": 63,
+            "rate_stored": 0.000222,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.875
+          },
+          {
+            "alarms": 64,
+            "on_rogue": 64,
+            "beacon_alarms": 64,
+            "beacon_alarms_on_rogue": 64,
+            "rate_stored": 0.000225,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.888889
+          },
+          {
+            "alarms": 63,
+            "on_rogue": 63,
+            "beacon_alarms": 63,
+            "beacon_alarms_on_rogue": 63,
+            "rate_stored": 0.000222,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.875
+          }
+        ],
+        "F-noA XGB": [
+          {
+            "alarms": 114,
+            "on_rogue": 72,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000401,
+            "rate_without_rogue": 0.000148,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 63,
+            "on_rogue": 63,
+            "beacon_alarms": 63,
+            "beacon_alarms_on_rogue": 63,
+            "rate_stored": 0.000222,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.875
+          },
+          {
+            "alarms": 63,
+            "on_rogue": 63,
+            "beacon_alarms": 63,
+            "beacon_alarms_on_rogue": 63,
+            "rate_stored": 0.000222,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.875
+          },
+          {
+            "alarms": 58,
+            "on_rogue": 58,
+            "beacon_alarms": 58,
+            "beacon_alarms_on_rogue": 58,
+            "rate_stored": 0.000204,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.805556
+          },
+          {
+            "alarms": 10,
+            "on_rogue": 10,
+            "beacon_alarms": 10,
+            "beacon_alarms_on_rogue": 10,
+            "rate_stored": 3.5e-05,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.138889
+          }
+        ],
+        "F-noA MLP": [
+          {
+            "alarms": 318,
+            "on_rogue": 72,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.00112,
+            "rate_without_rogue": 0.000866,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 71,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.00025,
+            "rate_without_rogue": 2.1e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 4,
+            "on_rogue": 4,
+            "beacon_alarms": 4,
+            "beacon_alarms_on_rogue": 4,
+            "rate_stored": 1.4e-05,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.055556
+          },
+          {
+            "alarms": 25,
+            "on_rogue": 21,
+            "beacon_alarms": 21,
+            "beacon_alarms_on_rogue": 21,
+            "rate_stored": 8.8e-05,
+            "rate_without_rogue": 1.4e-05,
+            "rogue_frames_alarmed_share": 0.291667
+          },
+          {
+            "alarms": 0,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.0,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.0
+          }
+        ],
+        "F-sem LR": [
+          {
+            "alarms": 132,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.000465,
+            "rate_without_rogue": 0.000465,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 130,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.000458,
+            "rate_without_rogue": 0.000458,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 952,
+            "on_rogue": 71,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.003352,
+            "rate_without_rogue": 0.003103,
+            "rogue_frames_alarmed_share": 0.986111
+          },
+          {
+            "alarms": 965,
+            "on_rogue": 72,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.003398,
+            "rate_without_rogue": 0.003145,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 952,
+            "on_rogue": 71,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.003352,
+            "rate_without_rogue": 0.003103,
+            "rogue_frames_alarmed_share": 0.986111
+          }
+        ],
+        "F-sem DT": [
+          {
+            "alarms": 26,
+            "on_rogue": 1,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 9.2e-05,
+            "rate_without_rogue": 8.8e-05,
+            "rogue_frames_alarmed_share": 0.013889
+          },
+          {
+            "alarms": 18,
+            "on_rogue": 1,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 6.3e-05,
+            "rate_without_rogue": 6e-05,
+            "rogue_frames_alarmed_share": 0.013889
+          },
+          {
+            "alarms": 555,
+            "on_rogue": 66,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001954,
+            "rate_without_rogue": 0.001722,
+            "rogue_frames_alarmed_share": 0.916667
+          },
+          {
+            "alarms": 563,
+            "on_rogue": 66,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001982,
+            "rate_without_rogue": 0.00175,
+            "rogue_frames_alarmed_share": 0.916667
+          },
+          {
+            "alarms": 564,
+            "on_rogue": 66,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001986,
+            "rate_without_rogue": 0.001754,
+            "rogue_frames_alarmed_share": 0.916667
+          }
+        ],
+        "F-sem RF": [
+          {
+            "alarms": 22,
+            "on_rogue": 1,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 7.7e-05,
+            "rate_without_rogue": 7.4e-05,
+            "rogue_frames_alarmed_share": 0.013889
+          },
+          {
+            "alarms": 14,
+            "on_rogue": 1,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4.9e-05,
+            "rate_without_rogue": 4.6e-05,
+            "rogue_frames_alarmed_share": 0.013889
+          },
+          {
+            "alarms": 552,
+            "on_rogue": 65,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001944,
+            "rate_without_rogue": 0.001715,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 557,
+            "on_rogue": 66,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001961,
+            "rate_without_rogue": 0.001729,
+            "rogue_frames_alarmed_share": 0.916667
+          },
+          {
+            "alarms": 559,
+            "on_rogue": 66,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001968,
+            "rate_without_rogue": 0.001736,
+            "rogue_frames_alarmed_share": 0.916667
+          }
+        ],
+        "F-sem XGB": [
+          {
+            "alarms": 14,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4.9e-05,
+            "rate_without_rogue": 4.9e-05,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 6,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 2.1e-05,
+            "rate_without_rogue": 2.1e-05,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 557,
+            "on_rogue": 65,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001961,
+            "rate_without_rogue": 0.001733,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 557,
+            "on_rogue": 65,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001961,
+            "rate_without_rogue": 0.001733,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 557,
+            "on_rogue": 65,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001961,
+            "rate_without_rogue": 0.001733,
+            "rogue_frames_alarmed_share": 0.902778
+          }
+        ],
+        "F-sem MLP": [
+          {
+            "alarms": 14,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4.9e-05,
+            "rate_without_rogue": 4.9e-05,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 14,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4.9e-05,
+            "rate_without_rogue": 4.9e-05,
+            "rogue_frames_alarmed_share": 0.0
+          },
+          {
+            "alarms": 551,
+            "on_rogue": 65,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.00194,
+            "rate_without_rogue": 0.001712,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 563,
+            "on_rogue": 65,
+            "beacon_alarms": 535,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.001982,
+            "rate_without_rogue": 0.001754,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 16,
+            "on_rogue": 0,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 5.6e-05,
+            "rate_without_rogue": 5.6e-05,
+            "rogue_frames_alarmed_share": 0.0
+          }
+        ],
+        "F-chatz LR": [
+          {
+            "alarms": 44,
+            "on_rogue": 7,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.000155,
+            "rate_without_rogue": 0.00013,
+            "rogue_frames_alarmed_share": 0.097222
+          },
+          {
+            "alarms": 43,
+            "on_rogue": 7,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.000151,
+            "rate_without_rogue": 0.000127,
+            "rogue_frames_alarmed_share": 0.097222
+          },
+          {
+            "alarms": 35,
+            "on_rogue": 1,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 0.000123,
+            "rate_without_rogue": 0.00012,
+            "rogue_frames_alarmed_share": 0.013889
+          },
+          {
+            "alarms": 148,
+            "on_rogue": 71,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000521,
+            "rate_without_rogue": 0.000271,
+            "rogue_frames_alarmed_share": 0.986111
+          },
+          {
+            "alarms": 107,
+            "on_rogue": 70,
+            "beacon_alarms": 64,
+            "beacon_alarms_on_rogue": 64,
+            "rate_stored": 0.000377,
+            "rate_without_rogue": 0.00013,
+            "rogue_frames_alarmed_share": 0.972222
+          }
+        ],
+        "F-chatz DT": [
+          {
+            "alarms": 81,
+            "on_rogue": 66,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000285,
+            "rate_without_rogue": 5.3e-05,
+            "rogue_frames_alarmed_share": 0.916667
+          },
+          {
+            "alarms": 13,
+            "on_rogue": 1,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 4.6e-05,
+            "rate_without_rogue": 4.2e-05,
+            "rogue_frames_alarmed_share": 0.013889
+          },
+          {
+            "alarms": 94,
+            "on_rogue": 66,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000331,
+            "rate_without_rogue": 9.9e-05,
+            "rogue_frames_alarmed_share": 0.916667
+          },
+          {
+            "alarms": 8,
+            "on_rogue": 1,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 2.8e-05,
+            "rate_without_rogue": 2.5e-05,
+            "rogue_frames_alarmed_share": 0.013889
+          },
+          {
+            "alarms": 15,
+            "on_rogue": 1,
+            "beacon_alarms": 0,
+            "beacon_alarms_on_rogue": 0,
+            "rate_stored": 5.3e-05,
+            "rate_without_rogue": 4.9e-05,
+            "rogue_frames_alarmed_share": 0.013889
+          }
+        ],
+        "F-chatz RF": [
+          {
+            "alarms": 109,
+            "on_rogue": 66,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000384,
+            "rate_without_rogue": 0.000151,
+            "rogue_frames_alarmed_share": 0.916667
+          },
+          {
+            "alarms": 100,
+            "on_rogue": 66,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000352,
+            "rate_without_rogue": 0.00012,
+            "rogue_frames_alarmed_share": 0.916667
+          },
+          {
+            "alarms": 93,
+            "on_rogue": 59,
+            "beacon_alarms": 59,
+            "beacon_alarms_on_rogue": 59,
+            "rate_stored": 0.000327,
+            "rate_without_rogue": 0.00012,
+            "rogue_frames_alarmed_share": 0.819444
+          },
+          {
+            "alarms": 63,
+            "on_rogue": 59,
+            "beacon_alarms": 59,
+            "beacon_alarms_on_rogue": 59,
+            "rate_stored": 0.000222,
+            "rate_without_rogue": 1.4e-05,
+            "rogue_frames_alarmed_share": 0.819444
+          },
+          {
+            "alarms": 64,
+            "on_rogue": 55,
+            "beacon_alarms": 55,
+            "beacon_alarms_on_rogue": 55,
+            "rate_stored": 0.000225,
+            "rate_without_rogue": 3.2e-05,
+            "rogue_frames_alarmed_share": 0.763889
+          }
+        ],
+        "F-chatz XGB": [
+          {
+            "alarms": 100,
+            "on_rogue": 72,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000352,
+            "rate_without_rogue": 9.9e-05,
+            "rogue_frames_alarmed_share": 1.0
+          },
+          {
+            "alarms": 66,
+            "on_rogue": 66,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000232,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.916667
+          },
+          {
+            "alarms": 81,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000285,
+            "rate_without_rogue": 5.6e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 65,
+            "on_rogue": 65,
+            "beacon_alarms": 64,
+            "beacon_alarms_on_rogue": 64,
+            "rate_stored": 0.000229,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 5,
+            "on_rogue": 5,
+            "beacon_alarms": 5,
+            "beacon_alarms_on_rogue": 5,
+            "rate_stored": 1.8e-05,
+            "rate_without_rogue": 0.0,
+            "rogue_frames_alarmed_share": 0.069444
+          }
+        ],
+        "F-chatz MLP": [
+          {
+            "alarms": 77,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000271,
+            "rate_without_rogue": 4.2e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 67,
+            "on_rogue": 64,
+            "beacon_alarms": 64,
+            "beacon_alarms_on_rogue": 64,
+            "rate_stored": 0.000236,
+            "rate_without_rogue": 1.1e-05,
+            "rogue_frames_alarmed_share": 0.888889
+          },
+          {
+            "alarms": 77,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000271,
+            "rate_without_rogue": 4.2e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 72,
+            "on_rogue": 65,
+            "beacon_alarms": 65,
+            "beacon_alarms_on_rogue": 65,
+            "rate_stored": 0.000254,
+            "rate_without_rogue": 2.5e-05,
+            "rogue_frames_alarmed_share": 0.902778
+          },
+          {
+            "alarms": 30,
+            "on_rogue": 28,
+            "beacon_alarms": 28,
+            "beacon_alarms_on_rogue": 28,
+            "rate_stored": 0.000106,
+            "rate_without_rogue": 7e-06,
+            "rogue_frames_alarmed_share": 0.388889
+          }
+        ]
+      }
+    }
+  }
+}
