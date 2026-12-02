@@ -1,0 +1,998 @@
+{
+  "meta": {
+    "script": "scripts/22_rv8_announcement_transfer.py",
+    "git_commit": "647b4e52612751e3e83da7aa036e5130f19378a4-dirty",
+    "uncommitted_files": [
+      "README.md",
+      "RUNBOOK.md"
+    ],
+    "timestamp_utc": "2026-12-02T18:27:59+00:00",
+    "python": "3.11.5",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pyarrow": "17.0.0",
+      "scikit-learn": "1.5.2",
+      "xgboost": "2.1.1"
+    },
+    "inputs_sha256": {
+      "rv8_features.json": "d46c3b5dd52e96798146f6343ce2737a35af2635dd67f0ade3c8fc808ecec16f",
+      "rv8_awid2_X.npy": "212ccd1471f0047f60ded53e375c31823e174aa0d80f990f881c650fb1e9b008",
+      "rv8_awid2_y.npy": "9e0a25ad9cbb10ffc4d6505a28132a1c20006e42425811fb8c057e4636941d37",
+      "rv8_awid2_fn.npy": "3679377f246fd31ef08e08ab9423c9880f5d5d6ebe9af8d4197268926b73e649",
+      "rv8_awid3_X.npy": "a5b5477a01fe90a0054d6cb34cfbdd69bbf05eb6e462251aef0a766f971ff804",
+      "rv8_awid3_y.npy": "8c55f262058d93aaa77554ef6e4396b99360e0c9462ede5d94152bf4595b5bee",
+      "rv8_awid3_fn.npy": "fb7c94182417b856b9bf562fd986d13b3e490889d0c8cbc6a3f17ff1a68a1612"
+    }
+  },
+  "rows": {
+    "awid2": {
+      "kept_rows": 2167219,
+      "announcements": 206047,
+      "attack": 3205,
+      "tst": 58454
+    },
+    "awid3": {
+      "valid_rows": 1973185,
+      "announcements": 7858,
+      "attack": 1310
+    }
+  },
+  "shared_fields": [
+    {
+      "name": "frame.len",
+      "family": "C",
+      "kind": "numeric",
+      "offset": 87.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "frame.time_delta",
+      "family": "A",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "frame.time_delta_displayed",
+      "family": "A",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "frame.time_epoch",
+      "family": "A",
+      "kind": "numeric",
+      "offset": 1393661302.645757,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "frame.time_relative",
+      "family": "A",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "radiotap.channel.flags.cck",
+      "family": "A",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "radiotap.channel.flags.ofdm",
+      "family": "A",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "radiotap.channel.freq",
+      "family": "A",
+      "kind": "numeric",
+      "offset": 2412.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "radiotap.datarate",
+      "family": "U",
+      "kind": "numeric",
+      "offset": 1.0,
+      "missing_awid3": 0.000255,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "radiotap.dbm_antsignal",
+      "family": "C",
+      "kind": "text",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "radiotap.length",
+      "family": "A",
+      "kind": "numeric",
+      "offset": 26.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "radiotap.mactime",
+      "family": "A",
+      "kind": "numeric",
+      "offset": 2101598203.0,
+      "missing_awid3": 0.000255,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "radiotap.present.tsft",
+      "family": "A",
+      "kind": "text",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.duration",
+      "family": "U",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.bssid",
+      "family": "A",
+      "kind": "text",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.da",
+      "family": "A",
+      "kind": "text",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fc.ds",
+      "family": "S",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fc.frag",
+      "family": "U",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fc.order",
+      "family": "U",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fc.moredata",
+      "family": "U",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fc.protected",
+      "family": "S",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fc.pwrmgt",
+      "family": "U",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fc.type",
+      "family": "S",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fc.retry",
+      "family": "U",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fc.subtype",
+      "family": "S",
+      "kind": "numeric",
+      "offset": 5.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fixed.beacon",
+      "family": "C",
+      "kind": "numeric",
+      "offset": 100.0,
+      "missing_awid3": 0.000255,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fixed.capabilities.ess",
+      "family": "S",
+      "kind": "numeric",
+      "offset": 1.0,
+      "missing_awid3": 0.000255,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fixed.capabilities.ibss",
+      "family": "S",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.000255,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.fixed.reason_code",
+      "family": "S",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 1.0,
+      "missing_awid2": 1.0
+    },
+    {
+      "name": "wlan.fixed.timestamp",
+      "family": "U",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.000255,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.ra",
+      "family": "A",
+      "kind": "text",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.sa",
+      "family": "A",
+      "kind": "text",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.seq",
+      "family": "U",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.ssid",
+      "family": "C",
+      "kind": "text",
+      "offset": 0.0,
+      "missing_awid3": 0.000255,
+      "missing_awid2": 0.037991
+    },
+    {
+      "name": "wlan.ta",
+      "family": "A",
+      "kind": "text",
+      "offset": 0.0,
+      "missing_awid3": 0.0,
+      "missing_awid2": 0.0
+    },
+    {
+      "name": "wlan.rsn.capabilities.mfpc",
+      "family": "S",
+      "kind": "numeric",
+      "offset": 0.0,
+      "missing_awid3": 0.000255,
+      "missing_awid2": 0.466641
+    },
+    {
+      "name": "data.len",
+      "family": "U",
+      "kind": "numeric",
+      "offset": 1518.0,
+      "missing_awid3": 0.999745,
+      "missing_awid2": 1.0
+    }
+  ],
+  "results": {
+    "configurations": {
+      "AWID2->AWID3 | F-all | DT": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 0.9974,
+        "G": 0.8329,
+        "Gc": 1.0,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "wlan.fixed.timestamp|frame.len|wlan.seq",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-all | LR": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.8333,
+        "Gc": 1.0,
+        "distinct_target_scores": 1,
+        "ars": 0.1755,
+        "top_source_fields": "wlan.fixed.timestamp|wlan.ssid|frame.len",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-all | MLP": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.8333,
+        "Gc": 1.0,
+        "distinct_target_scores": 1,
+        "ars": null,
+        "top_source_fields": "",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-all | RF": {
+        "pr_auc_s2t": 0.3701,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.6299,
+        "Gc": 0.756,
+        "distinct_target_scores": 51,
+        "ars": 0.2855,
+        "top_source_fields": "wlan.fixed.timestamp|radiotap.dbm_antsignal|frame.len",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-all | XGB": {
+        "pr_auc_s2t": 0.2812,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.7188,
+        "Gc": 0.8626,
+        "distinct_target_scores": 17,
+        "ars": 0.1106,
+        "top_source_fields": "wlan.fixed.timestamp|wlan.ssid|frame.time_relative",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-chatz | DT": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.8333,
+        "Gc": 1.0,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "frame.len|radiotap.dbm_antsignal|wlan.duration",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-chatz | LR": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.8333,
+        "Gc": 1.0,
+        "distinct_target_scores": 1,
+        "ars": 0.0006,
+        "top_source_fields": "frame.len|radiotap.dbm_antsignal|wlan.duration",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-chatz | MLP": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.8333,
+        "Gc": 1.0,
+        "distinct_target_scores": 1,
+        "ars": null,
+        "top_source_fields": "",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-chatz | RF": {
+        "pr_auc_s2t": 0.2843,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.7157,
+        "Gc": 0.8588,
+        "distinct_target_scores": 20,
+        "ars": 0.0008,
+        "top_source_fields": "frame.len|radiotap.dbm_antsignal|wlan.duration",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-chatz | XGB": {
+        "pr_auc_s2t": 0.2847,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.7153,
+        "Gc": 0.8584,
+        "distinct_target_scores": 18,
+        "ars": 0.0,
+        "top_source_fields": "frame.len|radiotap.dbm_antsignal|wlan.duration",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-noA | DT": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.8333,
+        "Gc": 1.0,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "wlan.fixed.timestamp|frame.len|radiotap.datarate",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-noA | LR": {
+        "pr_auc_s2t": 0.5595,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.4405,
+        "Gc": 0.5286,
+        "distinct_target_scores": 7833,
+        "ars": 0.0,
+        "top_source_fields": "wlan.fixed.timestamp|wlan.ssid|radiotap.dbm_antsignal",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-noA | MLP": {
+        "pr_auc_s2t": 0.3838,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.6162,
+        "Gc": 0.7394,
+        "distinct_target_scores": 7741,
+        "ars": null,
+        "top_source_fields": "",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-noA | RF": {
+        "pr_auc_s2t": 0.2377,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.7623,
+        "Gc": 0.9148,
+        "distinct_target_scores": 42,
+        "ars": 0.0,
+        "top_source_fields": "wlan.fixed.timestamp|frame.len|radiotap.dbm_antsignal",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-noA | XGB": {
+        "pr_auc_s2t": 0.2846,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 1.0,
+        "G": 0.7154,
+        "Gc": 0.8586,
+        "distinct_target_scores": 9,
+        "ars": 0.0,
+        "top_source_fields": "wlan.fixed.timestamp|wlan.ssid|radiotap.dbm_antsignal",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-sem | DT": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 0.4314,
+        "G": 0.6136,
+        "Gc": null,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "wlan.fc.subtype",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-sem | LR": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 0.4314,
+        "G": 0.6136,
+        "Gc": null,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "wlan.fc.subtype",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-sem | MLP": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 0.4314,
+        "G": 0.6136,
+        "Gc": null,
+        "distinct_target_scores": 3,
+        "ars": null,
+        "top_source_fields": "",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-sem | RF": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 0.4314,
+        "G": 0.6136,
+        "Gc": null,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "wlan.fc.subtype",
+        "transfers": false
+      },
+      "AWID2->AWID3 | F-sem | XGB": {
+        "pr_auc_s2t": 0.1667,
+        "prevalence_target": 0.1667,
+        "pr_auc_t2t": 0.4314,
+        "G": 0.6136,
+        "Gc": null,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "wlan.fc.subtype",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-all | DT": {
+        "pr_auc_s2t": 0.0145,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.0105,
+        "G": -0.3907,
+        "Gc": null,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "frame.len|wlan.duration|wlan.seq",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-all | LR": {
+        "pr_auc_s2t": 0.0156,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.9507,
+        "G": 0.9836,
+        "Gc": 1.0,
+        "distinct_target_scores": 1,
+        "ars": 0.2412,
+        "top_source_fields": "wlan.fixed.timestamp|wlan.rsn.capabilities.mfpc|frame.len",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-all | MLP": {
+        "pr_auc_s2t": 0.0156,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.9551,
+        "G": 0.9837,
+        "Gc": 1.0,
+        "distinct_target_scores": 1,
+        "ars": null,
+        "top_source_fields": "",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-all | RF": {
+        "pr_auc_s2t": 0.7839,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 1.0,
+        "G": 0.2161,
+        "Gc": 0.2195,
+        "distinct_target_scores": 145,
+        "ars": 0.3279,
+        "top_source_fields": "frame.len|wlan.fixed.timestamp|wlan.rsn.capabilities.mfpc",
+        "transfers": true
+      },
+      "AWID3->AWID2 | F-all | XGB": {
+        "pr_auc_s2t": 0.3402,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.9999,
+        "G": 0.6597,
+        "Gc": 0.6702,
+        "distinct_target_scores": 58,
+        "ars": 0.0749,
+        "top_source_fields": "frame.len|wlan.duration|wlan.fixed.timestamp",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-chatz | DT": {
+        "pr_auc_s2t": 0.0145,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.9903,
+        "G": 0.9853,
+        "Gc": 1.001,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "frame.len|wlan.duration|radiotap.dbm_antsignal",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-chatz | LR": {
+        "pr_auc_s2t": 0.4906,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.3198,
+        "G": -0.534,
+        "Gc": null,
+        "distinct_target_scores": 769,
+        "ars": 0.0001,
+        "top_source_fields": "frame.len|wlan.fc.subtype|wlan.duration",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-chatz | MLP": {
+        "pr_auc_s2t": 0.2323,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.9729,
+        "G": 0.7613,
+        "Gc": 0.7737,
+        "distinct_target_scores": 1016,
+        "ars": null,
+        "top_source_fields": "",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-chatz | RF": {
+        "pr_auc_s2t": 0.4632,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.9998,
+        "G": 0.5367,
+        "Gc": 0.5452,
+        "distinct_target_scores": 15,
+        "ars": 0.0,
+        "top_source_fields": "frame.len|radiotap.dbm_antsignal|wlan.fc.subtype",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-chatz | XGB": {
+        "pr_auc_s2t": 0.0144,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.9995,
+        "G": 0.9856,
+        "Gc": 1.0012,
+        "distinct_target_scores": 3,
+        "ars": 0.0,
+        "top_source_fields": "frame.len|wlan.duration|radiotap.dbm_antsignal",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-noA | DT": {
+        "pr_auc_s2t": 0.0145,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 1.0,
+        "G": 0.9855,
+        "Gc": 1.001,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "frame.len|wlan.duration|radiotap.dbm_antsignal",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-noA | LR": {
+        "pr_auc_s2t": 0.1825,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.9571,
+        "G": 0.8093,
+        "Gc": 0.8227,
+        "distinct_target_scores": 50588,
+        "ars": 0.0,
+        "top_source_fields": "wlan.rsn.capabilities.mfpc|wlan.fixed.timestamp|frame.len",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-noA | MLP": {
+        "pr_auc_s2t": 0.0666,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.9969,
+        "G": 0.9332,
+        "Gc": 0.948,
+        "distinct_target_scores": 156937,
+        "ars": null,
+        "top_source_fields": "",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-noA | RF": {
+        "pr_auc_s2t": 0.0401,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 1.0,
+        "G": 0.9599,
+        "Gc": 0.9751,
+        "distinct_target_scores": 85,
+        "ars": 0.0,
+        "top_source_fields": "frame.len|wlan.fixed.timestamp|wlan.rsn.capabilities.mfpc",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-noA | XGB": {
+        "pr_auc_s2t": 0.1973,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 1.0,
+        "G": 0.8027,
+        "Gc": 0.8154,
+        "distinct_target_scores": 51,
+        "ars": 0.0,
+        "top_source_fields": "frame.len|wlan.duration|wlan.fixed.timestamp",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-sem | DT": {
+        "pr_auc_s2t": 0.0147,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.025,
+        "G": 0.4128,
+        "Gc": null,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "wlan.rsn.capabilities.mfpc|wlan.fc.subtype|wlan.fc.protected",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-sem | LR": {
+        "pr_auc_s2t": 0.0142,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.025,
+        "G": 0.4339,
+        "Gc": null,
+        "distinct_target_scores": 4,
+        "ars": 0.0,
+        "top_source_fields": "wlan.rsn.capabilities.mfpc|wlan.fc.subtype|wlan.fc.protected",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-sem | MLP": {
+        "pr_auc_s2t": 0.0141,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.0235,
+        "G": 0.3977,
+        "Gc": null,
+        "distinct_target_scores": 8,
+        "ars": null,
+        "top_source_fields": "",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-sem | RF": {
+        "pr_auc_s2t": 0.0147,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.025,
+        "G": 0.4128,
+        "Gc": null,
+        "distinct_target_scores": 3,
+        "ars": 0.0,
+        "top_source_fields": "wlan.rsn.capabilities.mfpc|wlan.fc.subtype|wlan.fc.protected",
+        "transfers": false
+      },
+      "AWID3->AWID2 | F-sem | XGB": {
+        "pr_auc_s2t": 0.0147,
+        "prevalence_target": 0.0156,
+        "pr_auc_t2t": 0.025,
+        "G": 0.4128,
+        "Gc": null,
+        "distinct_target_scores": 2,
+        "ars": 0.0,
+        "top_source_fields": "wlan.rsn.capabilities.mfpc|wlan.fc.subtype|wlan.fc.protected",
+        "transfers": false
+      }
+    },
+    "reading": {
+      "AWID2->AWID3": {
+        "configurations": 20,
+        "transfer": 0,
+        "reading": "no"
+      },
+      "AWID3->AWID2": {
+        "configurations": 20,
+        "transfer": 1,
+        "reading": "no"
+      }
+    },
+    "s5_evil_twin_announcements_for_comparison": {
+      "AWID2->AWID3 | F-all | DT": {
+        "pr_auc_ET-B": 0.2659,
+        "pr_auc_ET-B_t2t": 0.943,
+        "G_ET-B": 0.718
+      },
+      "AWID2->AWID3 | F-all | LR": {
+        "pr_auc_ET-B": 0.2659,
+        "pr_auc_ET-B_t2t": 0.978,
+        "G_ET-B": 0.7281
+      },
+      "AWID2->AWID3 | F-all | MLP": {
+        "pr_auc_ET-B": 0.2659,
+        "pr_auc_ET-B_t2t": 0.9539,
+        "G_ET-B": 0.7211
+      },
+      "AWID2->AWID3 | F-all | RF": {
+        "pr_auc_ET-B": 0.4108,
+        "pr_auc_ET-B_t2t": 0.9576,
+        "G_ET-B": 0.5709
+      },
+      "AWID2->AWID3 | F-all | XGB": {
+        "pr_auc_ET-B": 0.2812,
+        "pr_auc_ET-B_t2t": 0.9469,
+        "G_ET-B": 0.7031
+      },
+      "AWID2->AWID3 | F-chatz | DT": {
+        "pr_auc_ET-B": 0.2307,
+        "pr_auc_ET-B_t2t": 0.9568,
+        "G_ET-B": 0.7589
+      },
+      "AWID2->AWID3 | F-chatz | LR": {
+        "pr_auc_ET-B": 0.2659,
+        "pr_auc_ET-B_t2t": 0.7525,
+        "G_ET-B": 0.6466
+      },
+      "AWID2->AWID3 | F-chatz | MLP": {
+        "pr_auc_ET-B": 0.2659,
+        "pr_auc_ET-B_t2t": 0.992,
+        "G_ET-B": 0.7319
+      },
+      "AWID2->AWID3 | F-chatz | RF": {
+        "pr_auc_ET-B": 0.3093,
+        "pr_auc_ET-B_t2t": 0.928,
+        "G_ET-B": 0.6667
+      },
+      "AWID2->AWID3 | F-chatz | XGB": {
+        "pr_auc_ET-B": 0.5892,
+        "pr_auc_ET-B_t2t": 0.99,
+        "G_ET-B": 0.4049
+      },
+      "AWID2->AWID3 | F-noA | DT": {
+        "pr_auc_ET-B": 0.2659,
+        "pr_auc_ET-B_t2t": 0.9609,
+        "G_ET-B": 0.7232
+      },
+      "AWID2->AWID3 | F-noA | LR": {
+        "pr_auc_ET-B": 0.286,
+        "pr_auc_ET-B_t2t": 0.7523,
+        "G_ET-B": 0.6198
+      },
+      "AWID2->AWID3 | F-noA | MLP": {
+        "pr_auc_ET-B": 0.588,
+        "pr_auc_ET-B_t2t": 0.9276,
+        "G_ET-B": 0.3664
+      },
+      "AWID2->AWID3 | F-noA | RF": {
+        "pr_auc_ET-B": 0.3288,
+        "pr_auc_ET-B_t2t": 0.9767,
+        "G_ET-B": 0.6631
+      },
+      "AWID2->AWID3 | F-noA | XGB": {
+        "pr_auc_ET-B": 0.5203,
+        "pr_auc_ET-B_t2t": 0.9441,
+        "G_ET-B": 0.449
+      },
+      "AWID2->AWID3 | F-sem | DT": {
+        "pr_auc_ET-B": 0.2642,
+        "pr_auc_ET-B_t2t": 0.4347,
+        "G_ET-B": 0.3922
+      },
+      "AWID2->AWID3 | F-sem | LR": {
+        "pr_auc_ET-B": 0.2862,
+        "pr_auc_ET-B_t2t": 0.4,
+        "G_ET-B": 0.2845
+      },
+      "AWID2->AWID3 | F-sem | MLP": {
+        "pr_auc_ET-B": 0.2686,
+        "pr_auc_ET-B_t2t": 0.4347,
+        "G_ET-B": 0.3821
+      },
+      "AWID2->AWID3 | F-sem | RF": {
+        "pr_auc_ET-B": 0.2642,
+        "pr_auc_ET-B_t2t": 0.4347,
+        "G_ET-B": 0.3922
+      },
+      "AWID2->AWID3 | F-sem | XGB": {
+        "pr_auc_ET-B": 0.2642,
+        "pr_auc_ET-B_t2t": 0.4347,
+        "G_ET-B": 0.3922
+      },
+      "AWID3->AWID2 | F-all | DT": {
+        "pr_auc_ET-B": 0.0156,
+        "pr_auc_ET-B_t2t": 0.0105,
+        "G_ET-B": -0.4881
+      },
+      "AWID3->AWID2 | F-all | LR": {
+        "pr_auc_ET-B": 0.0156,
+        "pr_auc_ET-B_t2t": 0.3855,
+        "G_ET-B": 0.9597
+      },
+      "AWID3->AWID2 | F-all | MLP": {
+        "pr_auc_ET-B": 0.0156,
+        "pr_auc_ET-B_t2t": 0.1069,
+        "G_ET-B": 0.682
+      },
+      "AWID3->AWID2 | F-all | RF": {
+        "pr_auc_ET-B": 0.0464,
+        "pr_auc_ET-B_t2t": 0.9912,
+        "G_ET-B": 0.9532
+      },
+      "AWID3->AWID2 | F-all | XGB": {
+        "pr_auc_ET-B": 0.0149,
+        "pr_auc_ET-B_t2t": 0.9998,
+        "G_ET-B": 0.9851
+      },
+      "AWID3->AWID2 | F-chatz | DT": {
+        "pr_auc_ET-B": 0.0156,
+        "pr_auc_ET-B_t2t": 0.9308,
+        "G_ET-B": 0.9833
+      },
+      "AWID3->AWID2 | F-chatz | LR": {
+        "pr_auc_ET-B": 0.8848,
+        "pr_auc_ET-B_t2t": 0.9299,
+        "G_ET-B": 0.0485
+      },
+      "AWID3->AWID2 | F-chatz | MLP": {
+        "pr_auc_ET-B": 0.3625,
+        "pr_auc_ET-B_t2t": 0.9321,
+        "G_ET-B": 0.6137
+      },
+      "AWID3->AWID2 | F-chatz | RF": {
+        "pr_auc_ET-B": 0.0751,
+        "pr_auc_ET-B_t2t": 0.9962,
+        "G_ET-B": 0.9246
+      },
+      "AWID3->AWID2 | F-chatz | XGB": {
+        "pr_auc_ET-B": 0.0697,
+        "pr_auc_ET-B_t2t": 0.9977,
+        "G_ET-B": 0.9302
+      },
+      "AWID3->AWID2 | F-noA | DT": {
+        "pr_auc_ET-B": 0.1738,
+        "pr_auc_ET-B_t2t": 0.9385,
+        "G_ET-B": 0.8148
+      },
+      "AWID3->AWID2 | F-noA | LR": {
+        "pr_auc_ET-B": 0.2105,
+        "pr_auc_ET-B_t2t": 0.6758,
+        "G_ET-B": 0.6885
+      },
+      "AWID3->AWID2 | F-noA | MLP": {
+        "pr_auc_ET-B": 0.3791,
+        "pr_auc_ET-B_t2t": 0.9147,
+        "G_ET-B": 0.5871
+      },
+      "AWID3->AWID2 | F-noA | RF": {
+        "pr_auc_ET-B": 0.1976,
+        "pr_auc_ET-B_t2t": 0.9974,
+        "G_ET-B": 0.8019
+      },
+      "AWID3->AWID2 | F-noA | XGB": {
+        "pr_auc_ET-B": 0.0667,
+        "pr_auc_ET-B_t2t": 0.9992,
+        "G_ET-B": 0.9332
+      },
+      "AWID3->AWID2 | F-sem | DT": {
+        "pr_auc_ET-B": 0.0147,
+        "pr_auc_ET-B_t2t": 0.012,
+        "G_ET-B": -0.2281
+      },
+      "AWID3->AWID2 | F-sem | LR": {
+        "pr_auc_ET-B": 0.017,
+        "pr_auc_ET-B_t2t": 0.012,
+        "G_ET-B": -0.4207
+      },
+      "AWID3->AWID2 | F-sem | MLP": {
+        "pr_auc_ET-B": 0.0147,
+        "pr_auc_ET-B_t2t": 0.0106,
+        "G_ET-B": -0.4029
+      },
+      "AWID3->AWID2 | F-sem | RF": {
+        "pr_auc_ET-B": 0.0147,
+        "pr_auc_ET-B_t2t": 0.012,
+        "G_ET-B": -0.2281
+      },
+      "AWID3->AWID2 | F-sem | XGB": {
+        "pr_auc_ET-B": 0.0147,
+        "pr_auc_ET-B_t2t": 0.012,
+        "G_ET-B": -0.2281
+      }
+    }
+  }
+}
