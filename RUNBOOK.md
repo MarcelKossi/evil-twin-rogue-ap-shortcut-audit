@@ -373,3 +373,25 @@ git add results
 git commit -m "Seed-0 prediction dump: results"
 git push
 ```
+
+## 23. Clean-period alarms against the rogue profile (exploratory, plan item 4)
+
+| Command | Output | Time |
+|---|---|---|
+| `python scripts/20_rv6_clean_alarms.py` | `results/RV6_clean_alarms.json` | about 5 min |
+
+Needs the saved scores of section 22. Joins the clean-period alarms of the blocked models with the
+clean-period frames of the Parquet tables and counts the alarms on frames of the rogue profile
+(Evil_Twin: rogue BSSID; Rogue_AP: 263-byte announcements with MFPC 0). Stops if a saved score
+file differs from its SHA-256 in `results/RV5_predictions.json`.
+
+```cmd
+.venv\Scripts\activate.bat
+where python
+git add scripts/20_rv6_clean_alarms.py docs/journal.md RUNBOOK.md README.md
+git commit -m "Clean-period alarms against the rogue profile (exploratory, plan item 4)"
+python scripts/20_rv6_clean_alarms.py
+git add results
+git commit -m "Clean-period alarms against the rogue profile: results"
+git push
+```
