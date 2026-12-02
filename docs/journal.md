@@ -440,3 +440,12 @@ and any deviation from `docs/protocol_v0.3.md`.
   - Evil_Twin reading: yes if, in every fold model with exactly 65 beacon alarms, all 65 are rogue-profile frames; no if fewer than half are in each of them; otherwise partly, with the counts.
   - The other alarms, including the F-sem beacon alarms (584 in Rogue_AP, 535 in Evil_Twin): descriptive, number and share of rogue-profile frames per fold model.
 - **Sensitivity, not a replacement:** per fold model, the clean-period false-positive rate with the rogue-profile frames left out (alarms on the other frames divided by the other frames), next to the stored rate. The stored S3/S4 rates do not change; S8 reports this rate next to them.
+
+## 2026-12-02 - Ran the clean-period alarm check (item 4 of the plan)
+
+- Ran `scripts/20_rv6_clean_alarms.py` at commit ed7e4ff (clean tree, pinned versions); `results/RV6_clean_alarms.json`. Every saved score file matched its SHA-256, the frame numbers matched the saved index, and every clean-period frame is labelled Normal.
+- **Rogue-profile frames in the clean period.** Evil_Twin: 72 frames from the rogue BSSID (65 beacons and 6 probe responses of 241 bytes, 1 deauthentication of 86 bytes), frames 1,349,820 to 1,420,000. Rogue_AP: none.
+- **Evil_Twin reading: yes.** 43 of the 130 blocked fold models raise exactly 65 beacon alarms, and in each of them all 65 are the rogue beacons. Over the 25 F-all fold models, 1,277 of the 1,592 clean-period alarms (80%) are rogue frames; the median F-all fold model flags 65 of the 72 rogue frames.
+- **Sensitivity:** clean-period rate with the rogue frames left out, mean over the 5 folds (stored rate in brackets). F-all: RF 0 (0.00014), XGB 0.000001 (0.00018), DT 0.00003 (0.00021), MLP 0.00007 (0.00031), LR 0.00013 (0.00028). F-noA, F-chatz and F-filter DT3 drop in the same way, except LR, which keeps 60-70% of its rate. F-noFV and F-sem barely change: their alarms are mostly other frames.
+- **Rogue_AP:** no alarm falls on a rogue-profile frame. The 584 beacon alarms of F-sem and the 246-290 of LR (F-noFV, F-noA, F-chatz) are false alarms on other beacons.
+- So on Evil_Twin, most clean-period "false alarms" of the models that use the address and capture fields are the rogue AP announcing itself before the labelled attack period (S1c found it active from frame 1,351,181). The stored clean-period rates of Evil_Twin overstate the false alarms of these models; they stay as registered, and S8 reports the rate without the rogue frames next to them. This ends item 4.

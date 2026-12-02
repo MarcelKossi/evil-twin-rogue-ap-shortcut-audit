@@ -39,6 +39,10 @@ they will be folded into the findings below when these are reworded):
 - **The F-sem models do not tell a rogue announcement from a legitimate one**: on
   announcements their PR-AUC (0.30-0.47 on Evil_Twin) is close to the share of rogue
   frames among them (0.30-0.44), what a random ranking gives.
+- **Most "false alarms" before the Evil_Twin attack are the rogue AP** ([`results/RV6_clean_alarms.json`](results/RV6_clean_alarms.json)).
+  The rogue AP already sends 72 frames, labelled Normal, in the period used to count
+  false alarms. Of the 1,592 alarms raised there by the F-all models, 1,277 (80%) are
+  these frames; without them, the false-alarm rate of RF and XGB is about zero.
 
 ---
 
