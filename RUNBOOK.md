@@ -417,3 +417,23 @@ git add results
 git commit -m "Taxonomy robustness and Saabas vs TreeSHAP: results"
 git push
 ```
+
+## 25. Announcement-level transfer AWID3 Rogue_AP <-> AWID2 evil_twin (exploratory, plan item 7)
+
+| Command | Output | Time |
+|---|---|---|
+| `python scripts/22_rv8_announcement_transfer.py` | `data/interim/rv8_*` (not tracked), `results/RV8_runs.csv`, `results/RV8_announcement_transfer.json` | about 1-1.5 h |
+
+Builds the announcement tables of both datasets with the S5a encoding (one read of the AWID2
+archives and of the Rogue_AP table), then runs the S5 design with seed 0. Finished runs are skipped.
+
+```cmd
+.venv\Scripts\activate.bat
+where python
+git add scripts/22_rv8_announcement_transfer.py docs/journal.md RUNBOOK.md README.md
+git commit -m "Announcement-level transfer Rogue_AP <-> AWID2 evil_twin (exploratory, plan item 7)"
+python scripts/22_rv8_announcement_transfer.py
+git add results
+git commit -m "Announcement-level transfer: results"
+git push
+```
