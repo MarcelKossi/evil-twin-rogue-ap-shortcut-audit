@@ -6,8 +6,8 @@ Advisor: Dr. Rajat Sharma, GD Goenka University
 _Status (2 December 2026): stages S0-S7 of the pre-registered protocol, the
 exploratory stages S4x and S4y and the perturbation test done; the S8 analysis plan
 is written (journal, 22 November); the exploratory checks of the pre-submission
-review are under way (802.11 checks and transfer checks done; the prediction dump
-for the block-bootstrap intervals is written and being run). All results below are **preliminary**._
+review are under way (802.11 checks, transfer checks and the seed-0 prediction dump
+for the block-bootstrap intervals done). All results below are **preliminary**._
 
 **New since 21 November** (exploratory; details in [`docs/journal.md`](docs/journal.md);
 they will be folded into the findings below when these are reworded):
@@ -30,6 +30,15 @@ they will be folded into the findings below when these are reworded):
   threshold on signal strength.
 - **The one transfer that works** (LR on F-chatz, AWID3 to AWID2 announcements,
   PR-AUC 0.88 against 0.016 by chance) rests mostly on frame length.
+- **The random-split advantage on Evil_Twin lies in blocks 3-4** ([`results/RV5_predictions.json`](results/RV5_predictions.json)).
+  Compared on the same frames, block by block, the random split and the blocked
+  protocol give PR-AUCs within 0.02 on blocks 0-2 in all 20 configurations; these blocks
+  hold 98% of the attack frames, mostly the victims' data frames. 13 configurations
+  gain on blocks 3-4 (up to 0.24), where the attack frames are mostly announcements.
+  The F-sem models gain nothing.
+- **The F-sem models do not tell a rogue announcement from a legitimate one**: on
+  announcements their PR-AUC (0.30-0.47 on Evil_Twin) is close to the share of rogue
+  frames among them (0.30-0.44), what a random ranking gives.
 
 ---
 
