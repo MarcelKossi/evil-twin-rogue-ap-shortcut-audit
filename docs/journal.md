@@ -449,3 +449,17 @@ and any deviation from `docs/protocol_v0.3.md`.
 - **Sensitivity:** clean-period rate with the rogue frames left out, mean over the 5 folds (stored rate in brackets). F-all: RF 0 (0.00014), XGB 0.000001 (0.00018), DT 0.00003 (0.00021), MLP 0.00007 (0.00031), LR 0.00013 (0.00028). F-noA, F-chatz and F-filter DT3 drop in the same way, except LR, which keeps 60-70% of its rate. F-noFV and F-sem barely change: their alarms are mostly other frames.
 - **Rogue_AP:** no alarm falls on a rogue-profile frame. The 584 beacon alarms of F-sem and the 246-290 of LR (F-noFV, F-noA, F-chatz) are false alarms on other beacons.
 - So on Evil_Twin, most clean-period "false alarms" of the models that use the address and capture fields are the rogue AP announcing itself before the labelled attack period (S1c found it active from frame 1,351,181). The stored clean-period rates of Evil_Twin overstate the false alarms of these models; they stay as registered, and S8 reports the rate without the rogue frames next to them. This ends item 4.
+
+## 2026-12-02 - Taxonomy robustness and Saabas vs TreeSHAP, item 5 of the plan (before running it)
+
+- **Deviation 13** (decided before any item-5 result): the 76-field blind sample is not annotated by a second human. The only colleague able to do it is busy with examinations until after the preprint. The taxonomy keeps the three-annotator agreement of S2 (Fleiss' kappa 0.876); the preprint states the missing human check as a limitation.
+- Exploratory. `scripts/21_rv7_taxonomy_attribution.py`, output `results/RV7_taxonomy_attribution.json`. Seed 0, blocked protocol, the models of S4 (F-all and F-chatz).
+- **(a) Taxonomy robustness**, from the per-field attributions saved by item 4 (`results/RV5_field_attribution.csv`; LR, DT, RF, XGB; no refit). ARS = share of family A, median over the 5 folds, per capture and model, under:
+  - T0, the registered taxonomy (must give the S4 seed-0 shares within 1e-6);
+  - T1, every non-unanimous field among the kept columns moved to its minority vote (from `results/S2_taxonomy_agreement.json`);
+  - T2, the two signal-strength fields (`radiotap.dbm_antsignal`, `wlan_radio.signal_dbm`) as their own family R; ARS does not change, the C share is reported with and without them;
+  - T3, the airtime field `wlan_radio.duration` moved from A to C, with the frame length.
+  - Reading: robust if, under T1 and T3, every F-all median ARS stays on the same side of 0.25 as under T0 and moves by at most 0.10; otherwise the changes are listed.
+- **(b) Saabas vs TreeSHAP on the same models.** Refit DT, RF and XGB with the stored hyperparameters (seed 0, 5 folds, both captures, F-all and F-chatz: 60 fold models). Saabas of the refit on the S4 evaluation sample must equal the saved per-field values (relative difference at most 1e-6), which shows the refit is the same model. Then, on 2,000 rows of that sample (random, seed = fold number), Saabas and TreeSHAP of the same model: Saabas from the tree paths (DT, RF) or from XGBoost's `approx_contribs` (XGB); TreeSHAP from `shap.TreeExplainer` (DT, RF) or XGBoost's `pred_contribs` (XGB).
+  - A fold model "agrees" if no family share differs by more than 0.05 between the two methods and the top family is the same.
+  - Reading: the two methods agree if at least 90% of the 60 fold models agree; disagree if fewer than 50% do; partly otherwise. The share of `frame.len` under both methods is reported (open question of 2026-11-22).

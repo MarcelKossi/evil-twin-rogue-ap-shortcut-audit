@@ -302,6 +302,7 @@ python scripts/17_rv3_file_format.py
 python scripts/18_rv4_transfer_checks.py
 python scripts/19_rv5_prediction_dump.py
 python scripts/20_rv6_clean_alarms.py
+python scripts/21_rv7_taxonomy_attribution.py
 ```
 
 The whole pipeline takes more than a day on a laptop CPU. The long stages can be

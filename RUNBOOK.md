@@ -395,3 +395,25 @@ git add results
 git commit -m "Clean-period alarms against the rogue profile: results"
 git push
 ```
+
+## 24. Taxonomy robustness and Saabas vs TreeSHAP (exploratory, plan item 5)
+
+| Command | Output | Time |
+|---|---|---|
+| `python scripts/21_rv7_taxonomy_attribution.py` | `results/RV7_taxonomy_attribution.json`, `data/interim/rv7/` (not tracked) | about 30-60 min |
+
+Part (a) recomputes the family shares from `results/RV5_field_attribution.csv` under three
+alternative taxonomies (no refit). Part (b) refits DT, RF and XGB (seed 0, F-all and F-chatz),
+checks that each refit gives the saved attributions, then compares Saabas and TreeSHAP on the same
+models. A finished fold model is skipped on a re-run.
+
+```cmd
+.venv\Scripts\activate.bat
+where python
+git add scripts/21_rv7_taxonomy_attribution.py docs/journal.md RUNBOOK.md README.md
+git commit -m "Taxonomy robustness and Saabas vs TreeSHAP (exploratory, plan item 5)"
+python scripts/21_rv7_taxonomy_attribution.py
+git add results
+git commit -m "Taxonomy robustness and Saabas vs TreeSHAP: results"
+git push
+```
