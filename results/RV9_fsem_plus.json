@@ -1,0 +1,344 @@
+{
+  "meta": {
+    "script": "scripts/23_rv9_fsem_plus.py",
+    "git_commit": "b9fdf37b4a71a72cb02b63feb3629d5a4f8eaea5-dirty",
+    "uncommitted_files": [
+      "README.md"
+    ],
+    "timestamp_utc": "2026-12-02T18:57:21+00:00",
+    "python": "3.11.5",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pyarrow": "17.0.0",
+      "scikit-learn": "1.5.2",
+      "xgboost": "2.1.1"
+    },
+    "inputs_sha256": {
+      "rv9_awid2_derived.npy": "df2357a26d5a756c9159c5dcae59582ea4947265df839a250661eacd44ea32a2",
+      "rv9_awid3_evil_twin_derived.npy": "19d467a3aa1fd4463b9c2cbac641ab083451a301f6a2eb46b65808724e57041e",
+      "rv9_awid3_rogue_ap_derived.npy": "c8dc8adcf4d1f7868983b6d896cda61c8a01dc055ac7c64cff5ca577e2253a52"
+    }
+  },
+  "derived_features": [
+    "d.mfpc",
+    "d.profile_change_ssid",
+    "d.tsf_regress",
+    "d.seq_gap"
+  ],
+  "results": {
+    "in_domain": {
+      "evil_twin RF": {
+        "folds": 5,
+        "pr_auc": [
+          0.9968,
+          0.9998,
+          0.9969,
+          0.7801,
+          0.9739
+        ],
+        "pr_auc_f_sem_s4": [
+          0.9957,
+          0.9997,
+          0.9952,
+          0.4087,
+          0.532
+        ],
+        "pr_auc_ET-B": [
+          1.0,
+          1.0,
+          0.9837,
+          0.7903,
+          0.9996
+        ],
+        "pr_auc_ET-D": [
+          0.9984,
+          0.9998,
+          0.9983,
+          0.8498,
+          0.6314
+        ],
+        "clean_fpr": [
+          0.000299,
+          0.000303,
+          0.000285,
+          0.000303,
+          0.000225
+        ],
+        "clean_fpr_f_sem_s4": [
+          7.7e-05,
+          4.9e-05,
+          0.001944,
+          0.001961,
+          0.001968
+        ],
+        "mean_attribution_derived": {
+          "d.mfpc": 0.003,
+          "d.profile_change_ssid": 0.0162,
+          "d.tsf_regress": 0.0069,
+          "d.seq_gap": 0.0091
+        }
+      },
+      "evil_twin XGB": {
+        "folds": 5,
+        "pr_auc": [
+          0.9982,
+          0.9998,
+          0.9982,
+          0.7942,
+          0.9845
+        ],
+        "pr_auc_f_sem_s4": [
+          0.9969,
+          0.9997,
+          0.9965,
+          0.4026,
+          0.5301
+        ],
+        "pr_auc_ET-B": [
+          1.0,
+          1.0,
+          0.9994,
+          0.8049,
+          1.0
+        ],
+        "pr_auc_ET-D": [
+          0.9982,
+          0.9998,
+          0.9982,
+          0.7972,
+          0.9119
+        ],
+        "clean_fpr": [
+          0.000278,
+          0.000278,
+          0.000306,
+          0.000299,
+          0.000278
+        ],
+        "clean_fpr_f_sem_s4": [
+          4.9e-05,
+          2.1e-05,
+          0.001961,
+          0.001961,
+          0.001961
+        ],
+        "mean_attribution_derived": {
+          "d.mfpc": 0.0057,
+          "d.profile_change_ssid": 0.0118,
+          "d.tsf_regress": 0.0,
+          "d.seq_gap": 0.0023
+        }
+      },
+      "rogue_ap RF": {
+        "folds": 5,
+        "pr_auc": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pr_auc_f_sem_s4": [
+          0.3228,
+          0.4547,
+          0.4539,
+          0.4776,
+          0.4726
+        ],
+        "pr_auc_ET-B": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pr_auc_ET-D": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "clean_fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "clean_fpr_f_sem_s4": [
+          0.0,
+          0.002436,
+          0.0,
+          0.002436,
+          0.002436
+        ],
+        "mean_attribution_derived": {
+          "d.mfpc": 0.1265,
+          "d.profile_change_ssid": 0.3839,
+          "d.tsf_regress": 0.1495,
+          "d.seq_gap": 0.2539
+        }
+      },
+      "rogue_ap XGB": {
+        "folds": 5,
+        "pr_auc": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pr_auc_f_sem_s4": [
+          0.3228,
+          0.4547,
+          0.4539,
+          0.4776,
+          0.4726
+        ],
+        "pr_auc_ET-B": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pr_auc_ET-D": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "clean_fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "clean_fpr_f_sem_s4": [
+          0.0,
+          0.002436,
+          0.0,
+          0.002436,
+          0.002436
+        ],
+        "mean_attribution_derived": {
+          "d.mfpc": 0.0,
+          "d.profile_change_ssid": 0.8327,
+          "d.tsf_regress": 0.0001,
+          "d.seq_gap": 0.1526
+        }
+      }
+    },
+    "transfer": {
+      "RV8 AWID2->AWID3 RF": {
+        "pr_auc_s2t": 0.6085,
+        "pr_auc_t2t": 1.0,
+        "pr_auc_ET-B_s2t": 0.6085,
+        "pr_auc_ET-B_t2t": 1.0,
+        "distinct_target_scores": 262,
+        "fields": "wlan.fc.subtype|d.profile_change_ssid|d.tsf_regress|d.seq_gap",
+        "Gc_ET-B": 0.4699,
+        "transfers": true
+      },
+      "RV8 AWID2->AWID3 XGB": {
+        "pr_auc_s2t": 0.9226,
+        "pr_auc_t2t": 1.0,
+        "pr_auc_ET-B_s2t": 0.9226,
+        "pr_auc_ET-B_t2t": 1.0,
+        "distinct_target_scores": 277,
+        "fields": "wlan.fc.subtype|d.profile_change_ssid|d.tsf_regress|d.seq_gap",
+        "Gc_ET-B": 0.0929,
+        "transfers": true
+      },
+      "RV8 AWID3->AWID2 RF": {
+        "pr_auc_s2t": 0.0196,
+        "pr_auc_t2t": 0.7251,
+        "pr_auc_ET-B_s2t": 0.0196,
+        "pr_auc_ET-B_t2t": 0.7251,
+        "distinct_target_scores": 47,
+        "fields": "wlan.fc.protected|wlan.fc.subtype|wlan.rsn.capabilities.mfpc|d.mfpc|d.profile_change_ssid|d.tsf_regress|d.seq_gap",
+        "Gc_ET-B": 0.9944,
+        "transfers": false
+      },
+      "RV8 AWID3->AWID2 XGB": {
+        "pr_auc_s2t": 0.7508,
+        "pr_auc_t2t": 0.7983,
+        "pr_auc_ET-B_s2t": 0.7508,
+        "pr_auc_ET-B_t2t": 0.7983,
+        "distinct_target_scores": 47,
+        "fields": "wlan.fc.protected|wlan.fc.subtype|wlan.rsn.capabilities.mfpc|d.mfpc|d.profile_change_ssid|d.tsf_regress|d.seq_gap",
+        "Gc_ET-B": 0.062,
+        "transfers": true
+      },
+      "S5 AWID2->AWID3 RF": {
+        "pr_auc_s2t": 0.0356,
+        "pr_auc_t2t": 0.9538,
+        "pr_auc_ET-B_s2t": 0.2677,
+        "pr_auc_ET-B_t2t": 0.9576,
+        "distinct_target_scores": 22,
+        "fields": "wlan.fc.ds|wlan.fc.protected|wlan.fc.type|wlan.fc.subtype|wlan.fixed.reason_code|d.profile_change_ssid|d.tsf_regress|d.seq_gap",
+        "Gc_ET-B": 0.9974,
+        "transfers": false
+      },
+      "S5 AWID2->AWID3 XGB": {
+        "pr_auc_s2t": 0.0749,
+        "pr_auc_t2t": 0.9541,
+        "pr_auc_ET-B_s2t": 0.2674,
+        "pr_auc_ET-B_t2t": 0.9629,
+        "distinct_target_scores": 42,
+        "fields": "wlan.fc.ds|wlan.fc.protected|wlan.fc.type|wlan.fc.subtype|wlan.fixed.reason_code|d.profile_change_ssid|d.tsf_regress|d.seq_gap",
+        "Gc_ET-B": 0.9979,
+        "transfers": false
+      },
+      "S5 AWID3->AWID2 RF": {
+        "pr_auc_s2t": 0.007,
+        "pr_auc_t2t": 0.012,
+        "pr_auc_ET-B_s2t": 0.0147,
+        "pr_auc_ET-B_t2t": 0.012,
+        "distinct_target_scores": 21,
+        "fields": "wlan.fc.ds|wlan.fc.protected|wlan.fc.type|wlan.fc.subtype",
+        "transfers": false
+      },
+      "S5 AWID3->AWID2 XGB": {
+        "pr_auc_s2t": 0.0118,
+        "pr_auc_t2t": 0.012,
+        "pr_auc_ET-B_s2t": 0.0147,
+        "pr_auc_ET-B_t2t": 0.012,
+        "distinct_target_scores": 26,
+        "fields": "wlan.fc.ds|wlan.fc.protected|wlan.fc.type|wlan.fc.subtype",
+        "transfers": false
+      }
+    },
+    "readings": {
+      "in-domain rogue_ap": {
+        "mean_ET-B": {
+          "RF": 1.0,
+          "XGB": 1.0
+        },
+        "reading": "detects"
+      },
+      "in-domain evil_twin": {
+        "mean_ET-B": {
+          "RF": 0.9547,
+          "XGB": 0.9609
+        },
+        "reading": "detects"
+      },
+      "transfer RV8": {
+        "configurations": 4,
+        "transfer": 3,
+        "reading": "yes"
+      },
+      "transfer S5": {
+        "configurations": 4,
+        "transfer": 0,
+        "reading": "no"
+      }
+    }
+  }
+}
