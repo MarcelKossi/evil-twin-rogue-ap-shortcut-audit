@@ -3,11 +3,11 @@
 **Kossi Tamplare**, GD Goenka University  
 Advisor: Dr. Rajat Sharma, GD Goenka University
 
-_Status (27 November 2026): stages S0-S7 of the pre-registered protocol, the
+_Status (2 December 2026): stages S0-S7 of the pre-registered protocol, the
 exploratory stages S4x and S4y and the perturbation test done; the S8 analysis plan
 is written (journal, 22 November); the exploratory checks of the pre-submission
 review are under way (802.11 checks and transfer checks done; the prediction dump
-for the block-bootstrap intervals comes next). All results below are **preliminary**._
+for the block-bootstrap intervals is written and being run). All results below are **preliminary**._
 
 **New since 21 November** (exploratory; details in [`docs/journal.md`](docs/journal.md);
 they will be folded into the findings below when these are reworded):
@@ -287,6 +287,7 @@ python scripts/15_s7_smote.py
 python scripts/16_rv2_80211_checks.py
 python scripts/17_rv3_file_format.py
 python scripts/18_rv4_transfer_checks.py
+python scripts/19_rv5_prediction_dump.py
 ```
 
 The whole pipeline takes more than a day on a laptop CPU. The long stages can be

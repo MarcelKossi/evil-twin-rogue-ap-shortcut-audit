@@ -350,3 +350,26 @@ git add results
 git commit -m "Transfer checks on the S5 results: results"
 git push
 ```
+
+## 22. Prediction dump, seed 0 (exploratory, plan item 4)
+
+| Command | Output | Time |
+|---|---|---|
+| `python scripts/19_rv5_prediction_dump.py` | `data/interim/rv5/` (scores, not tracked, about 0.5 GB), `results/RV5_predictions.json`, `results/RV5_field_attribution.csv` | about 2.5-3 h (Rogue_AP first, about 45 min) |
+| `python scripts/19_rv5_prediction_dump.py --summary-only` | the two result files again, from the saved scores | a few minutes |
+
+Refits the seed-0 models of S3 and S4 with their stored hyperparameters and saves their test
+and clean-period scores, one file per fold model; a saved fold model is skipped on a re-run, so
+the run can be stopped and restarted. The summary first checks that every refit gives the stored
+PR-AUC, clean-period rate, threshold and attribution shares. No S3 or S4 result file changes.
+
+```cmd
+.venv\Scripts\activate.bat
+where python
+git add scripts/19_rv5_prediction_dump.py docs/journal.md RUNBOOK.md README.md
+git commit -m "Seed-0 prediction dump for the block-bootstrap intervals (exploratory, plan item 4)"
+python scripts/19_rv5_prediction_dump.py
+git add results
+git commit -m "Seed-0 prediction dump: results"
+git push
+```
