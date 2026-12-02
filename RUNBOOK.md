@@ -437,3 +437,25 @@ git add results
 git commit -m "Announcement-level transfer: results"
 git push
 ```
+
+## 26. F-sem+ (exploratory, plan item 7)
+
+| Command | Output | Time |
+|---|---|---|
+| `python scripts/23_rv9_fsem_plus.py` | `data/interim/rv9_*_derived.npy` (not tracked), `results/RV9_runs.csv`, `results/RV9_fsem_plus.json` | about 1 h |
+
+Needs the outputs of sections 15 (S5a) and 25 (RV8). Computes four 802.11 consistency features
+per announcement (one read of the two AWID3 tables and of the AWID2 archives), then runs F-sem+
+with RF and XGB in-domain (S4 blocked protocol) and in transfer (S5 and RV8 pairings). Finished
+runs are skipped.
+
+```cmd
+.venv\Scripts\activate.bat
+where python
+git add scripts/23_rv9_fsem_plus.py docs/journal.md RUNBOOK.md README.md
+git commit -m "F-sem+: semantic fields plus 802.11 consistency features (exploratory, plan item 7)"
+python scripts/23_rv9_fsem_plus.py
+git add results
+git commit -m "F-sem+: results"
+git push
+```

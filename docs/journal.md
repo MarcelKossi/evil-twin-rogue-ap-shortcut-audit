@@ -482,3 +482,17 @@ and any deviation from `docs/protocol_v0.3.md`.
 - **Measures:** PR-AUC, target prevalence, G = 1 - T/I, Gc = 1 - kappa(T)/kappa(I) with kappa = (AP - p)/(1 - p) and each AP's own prevalence (in-domain PR-AUC below 0.5: no Gc), the number of distinct target scores, and the three fields with the largest source attribution.
 - **Reading, per direction:** a configuration transfers if its target PR-AUC is at least 0.5 and its Gc at most 0.5. Yes if at least 10 of the 20 configurations transfer; no if at most 2 do; some otherwise. The S5 announcement-level results (ET-B, AWID3 Evil_Twin) are reported next to these, without a test.
 - Labels as in the datasets: the 454 rogue announcements of Rogue_AP labelled Normal (RV2) stay Normal.
+
+## 2026-12-02 - F-sem+, last part of item 7 of the plan (before running it)
+
+- Exploratory, decided before any F-sem+ result. `scripts/23_rv9_fsem_plus.py`, outputs `results/RV9_runs.csv` and `results/RV9_fsem_plus.json`. Question: with only semantic fields, F-sem ranks announcements high but does not tell the rogue ones from the legitimate ones (RV5). Do four 802.11 consistency features, of the kind a wireless IDS computes, close that gap, and do they transfer between datasets?
+- **Features**, per announcement (beacon or probe response), in frame order, from the frames before it in the same capture; missing on other frames:
+  - `d.mfpc`: the MFPC bit, missing when the frame carries no RSN element (S2b dropped this field for its missing rate);
+  - `d.profile_change_ssid`: 1 if the security profile (MFPC value, or no RSN element) differs from the first one announced for the same SSID;
+  - `d.tsf_regress`: 1 if the TSF timestamp is lower than the previous one from the same BSSID;
+  - `d.seq_gap`: sequence-number gap to the previous announcement of the same BSSID (mod 4096).
+  - The AWID3 CSV has no privacy bit, AKM type or element IDs (`wlan.tag` holds counts, not IDs), so the profile uses MFPC only. Time-based features are left out: the AWID3 attack windows are written with whole seconds (RV3).
+- **F-sem+** = the F-sem fields + these four (family S). RF and XGB, seed 0.
+  - (a) In-domain, S4 blocked protocol, Rogue_AP and Evil_Twin: PR-AUC, ET-B and ET-D PR-AUC per block, clean-period rate at the tuned threshold, attribution per field; compared with S4 F-sem seed 0. Reading per capture: detects the rogue announcements if the mean ET-B PR-AUC over the 5 blocks is at least 0.9 for both RF and XGB; does not if it is below 0.6 for both; partly otherwise.
+  - (b) Transfer, seed 0, as S5 (AWID3 Evil_Twin <-> AWID2, all frames) and as RV8 (AWID3 Rogue_AP <-> AWID2, announcements); F-sem fields kept in the source, plus the four features when not more than 99% missing and not constant in the source. A configuration transfers on announcements if its target ET-B PR-AUC is at least 0.5 and its Gc on ET-B at most 0.5. Reading per pairing (2 directions x 2 models): yes if at least 3 of 4; no if none; partly otherwise.
+- The perturbation test of item 7 is not run on F-sem+: it copies frame length and signal strength, and F-sem+ has neither.
