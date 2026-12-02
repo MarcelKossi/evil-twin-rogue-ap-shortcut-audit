@@ -43,6 +43,11 @@ they will be folded into the findings below when these are reworded):
   The rogue AP already sends 72 frames, labelled Normal, in the period used to count
   false alarms. Of the 1,592 alarms raised there by the F-all models, 1,277 (80%) are
   these frames; without them, the false-alarm rate of RF and XGB is about zero.
+- **The artefact share depends on the attribution method, not the conclusion** ([`results/RV7_taxonomy_attribution.json`](results/RV7_taxonomy_attribution.json)).
+  On the same decision trees, TreeSHAP gives the artefact family 0.80-0.90 where the
+  path method used in S4 gives 0.99, mostly because it credits frame length more. Under
+  both methods and under three alternative taxonomies, artefacts stay the largest family
+  of every F-all model, far above the 0.25 threshold.
 
 ---
 
