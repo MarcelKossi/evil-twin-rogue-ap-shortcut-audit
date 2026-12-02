@@ -1,0 +1,3081 @@
+{
+  "meta": {
+    "script": "scripts/21_rv7_taxonomy_attribution.py",
+    "git_commit": "c9f84d38adb3f62c5432897f5625041b032a3e53",
+    "uncommitted_files": [],
+    "timestamp_utc": "2026-12-02T15:26:01+00:00",
+    "python": "3.11.5",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pyarrow": "17.0.0",
+      "scikit-learn": "1.5.2",
+      "xgboost": "2.1.1"
+    },
+    "inputs_sha256": {
+      "RV5_field_attribution.csv": "9c958ed71f8bf6150d576b738361fa4c65e4bc51da3490dd259af8906a76e97d",
+      "S4_runs.csv": "0c99b2229f1a11428ef04588f39970c096a8a27e3d660062ba446103a5c94f4d",
+      "S2_taxonomy_agreement.json": "c94445d16ab2ef94448e43d4db638761df61a174d90da0a61f0011bb401f12ef"
+    }
+  },
+  "results": {
+    "a_taxonomy": {
+      "s4_share_check_max_abs_diff": 0.0,
+      "s4_reproduced": true,
+      "fields_moved_by_T1": {
+        "evil_twin F-all": {
+          "radiotap.datarate": "A",
+          "radiotap.dbm_antsignal": "A",
+          "tcp.ack_raw": "U",
+          "tcp.checksum": "U",
+          "tcp.dstport": "U",
+          "tcp.seq_raw": "U",
+          "udp.dstport": "U",
+          "wlan.fc.pwrmgt": "S",
+          "wlan_radio.data_rate": "A",
+          "wlan_radio.phy": "U",
+          "wlan_radio.signal_dbm": "A"
+        },
+        "evil_twin F-chatz": {
+          "radiotap.dbm_antsignal": "A",
+          "wlan.fc.pwrmgt": "S"
+        },
+        "rogue_ap F-all": {
+          "radiotap.datarate": "A",
+          "radiotap.dbm_antsignal": "A",
+          "tcp.ack_raw": "U",
+          "tcp.checksum": "U",
+          "tcp.dstport": "U",
+          "tcp.seq_raw": "U",
+          "udp.dstport": "U",
+          "wlan.fc.pwrmgt": "S",
+          "wlan_radio.data_rate": "A",
+          "wlan_radio.phy": "U",
+          "wlan_radio.signal_dbm": "A"
+        },
+        "rogue_ap F-chatz": {
+          "radiotap.dbm_antsignal": "A",
+          "wlan.fc.pwrmgt": "S"
+        }
+      },
+      "median_shares": {
+        "evil_twin F-all DT": {
+          "T0": {
+            "S": 0.0003,
+            "A": 0.998612,
+            "C": 0.00037,
+            "U": 0.00018,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.0003,
+            "A": 0.999371,
+            "C": 0.000249,
+            "U": 0.000144,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.0003,
+            "A": 0.998612,
+            "C": 0.000249,
+            "U": 0.00018,
+            "R": 0.000121
+          },
+          "T3": {
+            "S": 0.0003,
+            "A": 0.998612,
+            "C": 0.00037,
+            "U": 0.00018,
+            "R": 0.0
+          }
+        },
+        "evil_twin F-all LR": {
+          "T0": {
+            "S": 0.225146,
+            "A": 0.446039,
+            "C": 0.067238,
+            "U": 0.261234,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.225172,
+            "A": 0.505331,
+            "C": 0.004519,
+            "U": 0.260712,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.225146,
+            "A": 0.446039,
+            "C": 0.004519,
+            "U": 0.261234,
+            "R": 0.062121
+          },
+          "T3": {
+            "S": 0.225146,
+            "A": 0.436654,
+            "C": 0.07792,
+            "U": 0.261234,
+            "R": 0.0
+          }
+        },
+        "evil_twin F-all RF": {
+          "T0": {
+            "S": 0.083399,
+            "A": 0.615026,
+            "C": 0.083001,
+            "U": 0.217126,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.083549,
+            "A": 0.667099,
+            "C": 0.03594,
+            "U": 0.214,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.083399,
+            "A": 0.615026,
+            "C": 0.03594,
+            "U": 0.217126,
+            "R": 0.04661
+          },
+          "T3": {
+            "S": 0.083399,
+            "A": 0.601478,
+            "C": 0.094334,
+            "U": 0.217126,
+            "R": 0.0
+          }
+        },
+        "evil_twin F-all XGB": {
+          "T0": {
+            "S": 0.073419,
+            "A": 0.760926,
+            "C": 0.056457,
+            "U": 0.109598,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.073419,
+            "A": 0.791817,
+            "C": 0.030115,
+            "U": 0.104933,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.073419,
+            "A": 0.760926,
+            "C": 0.030115,
+            "U": 0.109598,
+            "R": 0.033181
+          },
+          "T3": {
+            "S": 0.073419,
+            "A": 0.735681,
+            "C": 0.089181,
+            "U": 0.109598,
+            "R": 0.0
+          }
+        },
+        "evil_twin F-chatz DT": {
+          "T0": {
+            "S": 0.485997,
+            "A": 8.5e-05,
+            "C": 0.51266,
+            "U": 0.000723,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.486162,
+            "A": 0.005506,
+            "C": 0.504778,
+            "U": 0.000559,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.485997,
+            "A": 8.5e-05,
+            "C": 0.504778,
+            "U": 0.000723,
+            "R": 0.005421
+          },
+          "T3": {
+            "S": 0.485997,
+            "A": 8.5e-05,
+            "C": 0.51266,
+            "U": 0.000723,
+            "R": 0.0
+          }
+        },
+        "evil_twin F-chatz LR": {
+          "T0": {
+            "S": 0.808693,
+            "A": 0.093562,
+            "C": 0.098088,
+            "U": 0.001856,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.808836,
+            "A": 0.09656,
+            "C": 0.094743,
+            "U": 0.00173,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.808693,
+            "A": 0.093562,
+            "C": 0.094743,
+            "U": 0.001856,
+            "R": 0.00313
+          },
+          "T3": {
+            "S": 0.808693,
+            "A": 0.093562,
+            "C": 0.098088,
+            "U": 0.001856,
+            "R": 0.0
+          }
+        },
+        "evil_twin F-chatz RF": {
+          "T0": {
+            "S": 0.521726,
+            "A": 0.096953,
+            "C": 0.326449,
+            "U": 0.05022,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.522234,
+            "A": 0.250795,
+            "C": 0.179749,
+            "U": 0.049662,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.521726,
+            "A": 0.096953,
+            "C": 0.179749,
+            "U": 0.05022,
+            "R": 0.146699
+          },
+          "T3": {
+            "S": 0.521726,
+            "A": 0.096953,
+            "C": 0.326449,
+            "U": 0.05022,
+            "R": 0.0
+          }
+        },
+        "evil_twin F-chatz XGB": {
+          "T0": {
+            "S": 0.421045,
+            "A": 0.101001,
+            "C": 0.429411,
+            "U": 0.057066,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.422883,
+            "A": 0.334258,
+            "C": 0.21627,
+            "U": 0.055228,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.421045,
+            "A": 0.101001,
+            "C": 0.21627,
+            "U": 0.057066,
+            "R": 0.228159
+          },
+          "T3": {
+            "S": 0.421045,
+            "A": 0.101001,
+            "C": 0.429411,
+            "U": 0.057066,
+            "R": 0.0
+          }
+        },
+        "rogue_ap F-all DT": {
+          "T0": {
+            "S": 0.0,
+            "A": 0.99647,
+            "C": 0.00353,
+            "U": 0.0,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.0,
+            "A": 0.99647,
+            "C": 0.00353,
+            "U": 0.0,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.0,
+            "A": 0.99647,
+            "C": 0.00353,
+            "U": 0.0,
+            "R": 0.0
+          },
+          "T3": {
+            "S": 0.0,
+            "A": 0.991509,
+            "C": 0.008491,
+            "U": 0.0,
+            "R": 0.0
+          }
+        },
+        "rogue_ap F-all LR": {
+          "T0": {
+            "S": 0.328865,
+            "A": 0.45458,
+            "C": 0.085561,
+            "U": 0.12154,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.329362,
+            "A": 0.530807,
+            "C": 0.014559,
+            "U": 0.108916,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.328865,
+            "A": 0.45458,
+            "C": 0.014559,
+            "U": 0.12154,
+            "R": 0.071002
+          },
+          "T3": {
+            "S": 0.328865,
+            "A": 0.39571,
+            "C": 0.139304,
+            "U": 0.12154,
+            "R": 0.0
+          }
+        },
+        "rogue_ap F-all RF": {
+          "T0": {
+            "S": 0.100038,
+            "A": 0.640813,
+            "C": 0.086655,
+            "U": 0.171364,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.100038,
+            "A": 0.714573,
+            "C": 0.05983,
+            "U": 0.124428,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.100038,
+            "A": 0.640813,
+            "C": 0.05983,
+            "U": 0.171364,
+            "R": 0.024336
+          },
+          "T3": {
+            "S": 0.100038,
+            "A": 0.532046,
+            "C": 0.195539,
+            "U": 0.171364,
+            "R": 0.0
+          }
+        },
+        "rogue_ap F-all XGB": {
+          "T0": {
+            "S": 0.005097,
+            "A": 0.710142,
+            "C": 0.263647,
+            "U": 0.020146,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.005097,
+            "A": 0.757374,
+            "C": 0.214736,
+            "U": 0.020146,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.005097,
+            "A": 0.710142,
+            "C": 0.214736,
+            "U": 0.020146,
+            "R": 0.054588
+          },
+          "T3": {
+            "S": 0.005097,
+            "A": 0.527235,
+            "C": 0.444854,
+            "U": 0.020146,
+            "R": 0.0
+          }
+        },
+        "rogue_ap F-chatz DT": {
+          "T0": {
+            "S": 0.845613,
+            "A": 0.0,
+            "C": 0.004672,
+            "U": 0.149715,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.845613,
+            "A": 0.0,
+            "C": 0.004672,
+            "U": 0.149715,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.845613,
+            "A": 0.0,
+            "C": 0.004672,
+            "U": 0.149715,
+            "R": 0.0
+          },
+          "T3": {
+            "S": 0.845613,
+            "A": 0.0,
+            "C": 0.004672,
+            "U": 0.149715,
+            "R": 0.0
+          }
+        },
+        "rogue_ap F-chatz LR": {
+          "T0": {
+            "S": 0.507351,
+            "A": 0.125897,
+            "C": 0.249309,
+            "U": 0.090777,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.50753,
+            "A": 0.31197,
+            "C": 0.072502,
+            "U": 0.088598,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.507351,
+            "A": 0.125897,
+            "C": 0.072502,
+            "U": 0.090777,
+            "R": 0.186073
+          },
+          "T3": {
+            "S": 0.507351,
+            "A": 0.125897,
+            "C": 0.249309,
+            "U": 0.090777,
+            "R": 0.0
+          }
+        },
+        "rogue_ap F-chatz RF": {
+          "T0": {
+            "S": 0.474085,
+            "A": 0.042728,
+            "C": 0.259261,
+            "U": 0.223628,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.47414,
+            "A": 0.124228,
+            "C": 0.177194,
+            "U": 0.223567,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.474085,
+            "A": 0.042728,
+            "C": 0.177194,
+            "U": 0.223628,
+            "R": 0.084001
+          },
+          "T3": {
+            "S": 0.474085,
+            "A": 0.042728,
+            "C": 0.259261,
+            "U": 0.223628,
+            "R": 0.0
+          }
+        },
+        "rogue_ap F-chatz XGB": {
+          "T0": {
+            "S": 0.371082,
+            "A": 0.0,
+            "C": 0.339562,
+            "U": 0.289356,
+            "R": 0.0
+          },
+          "T1": {
+            "S": 0.371082,
+            "A": 0.087764,
+            "C": 0.248992,
+            "U": 0.289356,
+            "R": 0.0
+          },
+          "T2": {
+            "S": 0.371082,
+            "A": 0.0,
+            "C": 0.248992,
+            "U": 0.289356,
+            "R": 0.087764
+          },
+          "T3": {
+            "S": 0.371082,
+            "A": 0.0,
+            "C": 0.339562,
+            "U": 0.289356,
+            "R": 0.0
+          }
+        }
+      },
+      "f_all_ars_changes": [
+        {
+          "config": "rogue_ap RF",
+          "taxonomy": "T3",
+          "ars_T0": 0.640813,
+          "ars": 0.532046
+        },
+        {
+          "config": "rogue_ap XGB",
+          "taxonomy": "T3",
+          "ars_T0": 0.710142,
+          "ars": 0.527235
+        }
+      ],
+      "reading": "changes listed"
+    },
+    "b_saabas_vs_treeshap": {
+      "fold_models": 60,
+      "refits_reproduced": true,
+      "agreeing": 10,
+      "reading": "disagree",
+      "disagreeing": [
+        "rogue_ap F-all DT 0",
+        "rogue_ap F-all DT 1",
+        "rogue_ap F-all DT 2",
+        "rogue_ap F-all DT 3",
+        "rogue_ap F-all DT 4",
+        "rogue_ap F-all RF 0",
+        "rogue_ap F-all RF 1",
+        "rogue_ap F-all RF 2",
+        "rogue_ap F-all RF 3",
+        "rogue_ap F-all RF 4",
+        "rogue_ap F-all XGB 0",
+        "rogue_ap F-all XGB 1",
+        "rogue_ap F-all XGB 2",
+        "rogue_ap F-all XGB 3",
+        "rogue_ap F-all XGB 4",
+        "rogue_ap F-chatz DT 0",
+        "rogue_ap F-chatz DT 1",
+        "rogue_ap F-chatz DT 2",
+        "rogue_ap F-chatz DT 3",
+        "rogue_ap F-chatz DT 4",
+        "rogue_ap F-chatz RF 0",
+        "rogue_ap F-chatz RF 1",
+        "rogue_ap F-chatz RF 2",
+        "rogue_ap F-chatz RF 3",
+        "rogue_ap F-chatz RF 4",
+        "rogue_ap F-chatz XGB 0",
+        "rogue_ap F-chatz XGB 1",
+        "rogue_ap F-chatz XGB 2",
+        "rogue_ap F-chatz XGB 3",
+        "rogue_ap F-chatz XGB 4",
+        "evil_twin F-all DT 0",
+        "evil_twin F-all DT 1",
+        "evil_twin F-all DT 2",
+        "evil_twin F-all DT 3",
+        "evil_twin F-all DT 4",
+        "evil_twin F-all RF 1",
+        "evil_twin F-all RF 2",
+        "evil_twin F-all RF 3",
+        "evil_twin F-all XGB 2",
+        "evil_twin F-all XGB 3",
+        "evil_twin F-all XGB 4",
+        "evil_twin F-chatz DT 0",
+        "evil_twin F-chatz DT 1",
+        "evil_twin F-chatz DT 2",
+        "evil_twin F-chatz DT 3",
+        "evil_twin F-chatz DT 4",
+        "evil_twin F-chatz RF 2",
+        "evil_twin F-chatz XGB 1",
+        "evil_twin F-chatz XGB 3",
+        "evil_twin F-chatz XGB 4"
+      ],
+      "per_fold_model": {
+        "rogue_ap F-all DT 0": {
+          "refit_rel_diff": 1.11e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.996017,
+              "C": 0.003983,
+              "U": 0.0
+            },
+            "frame_len_share": 0.003983,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "frame.len",
+              "tcp.flags.syn",
+              "tcp.checksum.status"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.630048,
+              "C": 0.369952,
+              "U": 0.0
+            },
+            "frame_len_share": 0.369952,
+            "top_fields": [
+              "wlan.ra",
+              "frame.len",
+              "wlan_radio.duration",
+              "tcp.flags.syn",
+              "tcp.checksum.status"
+            ]
+          },
+          "max_share_diff": 0.365968,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all DT 1": {
+          "refit_rel_diff": 1.91e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.996927,
+              "C": 0.003073,
+              "U": 0.0
+            },
+            "frame_len_share": 0.003073,
+            "top_fields": [
+              "wlan.ra",
+              "frame.len",
+              "wlan_radio.duration",
+              "tcp.flags.syn",
+              "tcp.checksum.status"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.928888,
+              "C": 0.071112,
+              "U": 0.0
+            },
+            "frame_len_share": 0.071112,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "frame.len",
+              "tcp.flags.syn",
+              "tcp.checksum.status"
+            ]
+          },
+          "max_share_diff": 0.068039,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all DT 2": {
+          "refit_rel_diff": 1.17e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.995981,
+              "C": 0.004019,
+              "U": 0.0
+            },
+            "frame_len_share": 0.004019,
+            "top_fields": [
+              "wlan.ra",
+              "frame.len",
+              "wlan_radio.duration",
+              "tcp.flags.syn",
+              "tcp.checksum.status"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.90907,
+              "C": 0.09093,
+              "U": 0.0
+            },
+            "frame_len_share": 0.09093,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "frame.len",
+              "frame.time_delta_displayed",
+              "tcp.flags.syn"
+            ]
+          },
+          "max_share_diff": 0.086911,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all DT 3": {
+          "refit_rel_diff": 1.11e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.995033,
+              "C": 0.004967,
+              "U": 0.0
+            },
+            "frame_len_share": 0.004967,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "frame.len",
+              "tcp.flags.syn",
+              "tcp.checksum.status"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.62781,
+              "C": 0.37219,
+              "U": 0.0
+            },
+            "frame_len_share": 0.37219,
+            "top_fields": [
+              "wlan.ra",
+              "frame.len",
+              "wlan_radio.duration",
+              "tcp.flags.syn",
+              "tcp.checksum.status"
+            ]
+          },
+          "max_share_diff": 0.367223,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all DT 4": {
+          "refit_rel_diff": 1.87e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.996911,
+              "C": 0.003089,
+              "U": 0.0
+            },
+            "frame_len_share": 0.003089,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "frame.len",
+              "tcp.flags.syn",
+              "tcp.checksum.status"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.903448,
+              "C": 0.096552,
+              "U": 0.0
+            },
+            "frame_len_share": 0.096552,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "frame.len",
+              "tcp.flags.syn",
+              "tcp.checksum.status"
+            ]
+          },
+          "max_share_diff": 0.093463,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all RF 0": {
+          "refit_rel_diff": 1.1e-15,
+          "saabas": {
+            "shares": {
+              "S": 0.082134,
+              "A": 0.680422,
+              "C": 0.071461,
+              "U": 0.165983
+            },
+            "frame_len_share": 0.047371,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan.duration",
+              "wlan.da",
+              "wlan.fc.type"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.080499,
+              "A": 0.62472,
+              "C": 0.154167,
+              "U": 0.140615
+            },
+            "frame_len_share": 0.086853,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan.da",
+              "frame.len",
+              "wlan.duration"
+            ]
+          },
+          "max_share_diff": 0.082706,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all RF 1": {
+          "refit_rel_diff": 9.04e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.101059,
+              "A": 0.641952,
+              "C": 0.084623,
+              "U": 0.172366
+            },
+            "frame_len_share": 0.058378,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan.da",
+              "wlan.duration",
+              "wlan.fc.type"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.09302,
+              "A": 0.612609,
+              "C": 0.151019,
+              "U": 0.143352
+            },
+            "frame_len_share": 0.105183,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan.da",
+              "frame.len",
+              "wlan.duration"
+            ]
+          },
+          "max_share_diff": 0.066396,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all RF 2": {
+          "refit_rel_diff": 9.3e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.099824,
+              "A": 0.653336,
+              "C": 0.074816,
+              "U": 0.172024
+            },
+            "frame_len_share": 0.050077,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan.da",
+              "wlan.duration",
+              "wlan.fc.type"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.097388,
+              "A": 0.617184,
+              "C": 0.143794,
+              "U": 0.141634
+            },
+            "frame_len_share": 0.097037,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan.da",
+              "frame.len",
+              "wlan.duration"
+            ]
+          },
+          "max_share_diff": 0.068977,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all RF 3": {
+          "refit_rel_diff": 9.32e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.108411,
+              "A": 0.635724,
+              "C": 0.091375,
+              "U": 0.16449
+            },
+            "frame_len_share": 0.067718,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan.da",
+              "wlan.duration",
+              "wlan.fc.type"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.096309,
+              "A": 0.617791,
+              "C": 0.150928,
+              "U": 0.134972
+            },
+            "frame_len_share": 0.103281,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan.da",
+              "frame.len",
+              "wlan.duration"
+            ]
+          },
+          "max_share_diff": 0.059553,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all RF 4": {
+          "refit_rel_diff": 1.04e-15,
+          "saabas": {
+            "shares": {
+              "S": 0.096866,
+              "A": 0.635401,
+              "C": 0.092319,
+              "U": 0.175414
+            },
+            "frame_len_share": 0.066106,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan.da",
+              "wlan.duration",
+              "frame.len"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.094896,
+              "A": 0.607677,
+              "C": 0.14695,
+              "U": 0.150477
+            },
+            "frame_len_share": 0.099746,
+            "top_fields": [
+              "wlan.ra",
+              "wlan.da",
+              "wlan_radio.duration",
+              "frame.len",
+              "wlan.duration"
+            ]
+          },
+          "max_share_diff": 0.054631,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all XGB 0": {
+          "refit_rel_diff": 1.54e-17,
+          "saabas": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.932757,
+              "C": 0.043062,
+              "U": 0.024181
+            },
+            "frame_len_share": 0.022434,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "radiotap.mactime",
+              "wlan.seq",
+              "wlan_radio.start_tsf"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.0,
+              "A": 0.715525,
+              "C": 0.258496,
+              "U": 0.025979
+            },
+            "frame_len_share": 0.203852,
+            "top_fields": [
+              "wlan.ra",
+              "frame.len",
+              "wlan_radio.duration",
+              "radiotap.mactime",
+              "wlan_radio.signal_dbm"
+            ]
+          },
+          "max_share_diff": 0.217232,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all XGB 1": {
+          "refit_rel_diff": 1.41e-17,
+          "saabas": {
+            "shares": {
+              "S": 0.015201,
+              "A": 0.934326,
+              "C": 0.029323,
+              "U": 0.021151
+            },
+            "frame_len_share": 0.012357,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan.seq",
+              "frame.time_delta",
+              "wlan.fc.type"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.014852,
+              "A": 0.701816,
+              "C": 0.263315,
+              "U": 0.020017
+            },
+            "frame_len_share": 0.220628,
+            "top_fields": [
+              "wlan.ra",
+              "frame.len",
+              "wlan_radio.duration",
+              "wlan_radio.signal_dbm",
+              "wlan.seq"
+            ]
+          },
+          "max_share_diff": 0.233993,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all XGB 2": {
+          "refit_rel_diff": 7.41e-17,
+          "saabas": {
+            "shares": {
+              "S": 0.00433,
+              "A": 0.909194,
+              "C": 0.054482,
+              "U": 0.031995
+            },
+            "frame_len_share": 0.010813,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan.seq",
+              "radiotap.dbm_antsignal",
+              "radiotap.mactime"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.004272,
+              "A": 0.697242,
+              "C": 0.26431,
+              "U": 0.034176
+            },
+            "frame_len_share": 0.208284,
+            "top_fields": [
+              "wlan.ra",
+              "frame.len",
+              "wlan_radio.duration",
+              "wlan.seq",
+              "wlan_radio.signal_dbm"
+            ]
+          },
+          "max_share_diff": 0.211952,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all XGB 3": {
+          "refit_rel_diff": 1.49e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.005105,
+              "A": 0.939133,
+              "C": 0.050791,
+              "U": 0.00497
+            },
+            "frame_len_share": 0.016778,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "radiotap.dbm_antsignal",
+              "frame.len",
+              "wlan_radio.signal_dbm"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.005075,
+              "A": 0.711828,
+              "C": 0.27804,
+              "U": 0.005057
+            },
+            "frame_len_share": 0.21421,
+            "top_fields": [
+              "wlan.ra",
+              "frame.len",
+              "wlan_radio.duration",
+              "wlan_radio.signal_dbm",
+              "radiotap.dbm_antsignal"
+            ]
+          },
+          "max_share_diff": 0.227306,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-all XGB 4": {
+          "refit_rel_diff": 7.47e-17,
+          "saabas": {
+            "shares": {
+              "S": 0.0105,
+              "A": 0.951571,
+              "C": 0.029657,
+              "U": 0.008272
+            },
+            "frame_len_share": 0.012766,
+            "top_fields": [
+              "wlan.ra",
+              "wlan_radio.duration",
+              "wlan_radio.start_tsf",
+              "frame.len",
+              "radiotap.dbm_antsignal"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.010212,
+              "A": 0.711348,
+              "C": 0.270103,
+              "U": 0.008338
+            },
+            "frame_len_share": 0.223091,
+            "top_fields": [
+              "wlan.ra",
+              "frame.len",
+              "wlan_radio.duration",
+              "wlan_radio.signal_dbm",
+              "wlan_radio.start_tsf"
+            ]
+          },
+          "max_share_diff": 0.240446,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz DT 0": {
+          "refit_rel_diff": 1.63e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.863998,
+              "A": 0.0,
+              "C": 0.003517,
+              "U": 0.132484
+            },
+            "frame_len_share": 0.003517,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.516996,
+              "A": 0.0,
+              "C": 0.068273,
+              "U": 0.414732
+            },
+            "frame_len_share": 0.068273,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.347003,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz DT 1": {
+          "refit_rel_diff": 1.71e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.816801,
+              "A": 0.0,
+              "C": 0.003375,
+              "U": 0.179823
+            },
+            "frame_len_share": 0.002546,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.400837,
+              "A": 0.0,
+              "C": 0.20496,
+              "U": 0.394202
+            },
+            "frame_len_share": 0.060216,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "radiotap.dbm_antsignal",
+              "frame.len",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.415964,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz DT 2": {
+          "refit_rel_diff": 1.68e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.818041,
+              "A": 0.0,
+              "C": 0.003332,
+              "U": 0.178627
+            },
+            "frame_len_share": 0.003332,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.533882,
+              "A": 0.0,
+              "C": 0.078228,
+              "U": 0.387889
+            },
+            "frame_len_share": 0.078228,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.284159,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz DT 3": {
+          "refit_rel_diff": 1.96e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.833539,
+              "A": 0.0,
+              "C": 0.006805,
+              "U": 0.159656
+            },
+            "frame_len_share": 0.006805,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.522498,
+              "A": 0.0,
+              "C": 0.073812,
+              "U": 0.403691
+            },
+            "frame_len_share": 0.073812,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.311042,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz DT 4": {
+          "refit_rel_diff": 1.68e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.870497,
+              "A": 0.0,
+              "C": 0.004491,
+              "U": 0.125012
+            },
+            "frame_len_share": 0.002726,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.41864,
+              "A": 0.0,
+              "C": 0.229925,
+              "U": 0.351436
+            },
+            "frame_len_share": 0.087285,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "radiotap.dbm_antsignal",
+              "frame.len",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.451857,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz RF 0": {
+          "refit_rel_diff": 4.99e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.474952,
+              "A": 0.044006,
+              "C": 0.257198,
+              "U": 0.223845
+            },
+            "frame_len_share": 0.172737,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.dbm_antsignal"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.352457,
+              "A": 0.030279,
+              "C": 0.37095,
+              "U": 0.246314
+            },
+            "frame_len_share": 0.251427,
+            "top_fields": [
+              "frame.len",
+              "wlan.duration",
+              "wlan.fc.type",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype"
+            ]
+          },
+          "max_share_diff": 0.122494,
+          "top_family": [
+            "S",
+            "C"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz RF 1": {
+          "refit_rel_diff": 5.58e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.47712,
+              "A": 0.036515,
+              "C": 0.26539,
+              "U": 0.220975
+            },
+            "frame_len_share": 0.181151,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.dbm_antsignal"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.361268,
+              "A": 0.021149,
+              "C": 0.365289,
+              "U": 0.252294
+            },
+            "frame_len_share": 0.276183,
+            "top_fields": [
+              "frame.len",
+              "wlan.duration",
+              "wlan.fc.type",
+              "wlan.fc.subtype",
+              "radiotap.dbm_antsignal"
+            ]
+          },
+          "max_share_diff": 0.115851,
+          "top_family": [
+            "S",
+            "C"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz RF 2": {
+          "refit_rel_diff": 4.79e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.46804,
+              "A": 0.042108,
+              "C": 0.267241,
+              "U": 0.22261
+            },
+            "frame_len_share": 0.179022,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.dbm_antsignal"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.352459,
+              "A": 0.032144,
+              "C": 0.390627,
+              "U": 0.22477
+            },
+            "frame_len_share": 0.283951,
+            "top_fields": [
+              "frame.len",
+              "wlan.duration",
+              "wlan.fc.type",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype"
+            ]
+          },
+          "max_share_diff": 0.123386,
+          "top_family": [
+            "S",
+            "C"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz RF 3": {
+          "refit_rel_diff": 4.35e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.479407,
+              "A": 0.042217,
+              "C": 0.262897,
+              "U": 0.215478
+            },
+            "frame_len_share": 0.179759,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.dbm_antsignal"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.35987,
+              "A": 0.032869,
+              "C": 0.376887,
+              "U": 0.230374
+            },
+            "frame_len_share": 0.283195,
+            "top_fields": [
+              "frame.len",
+              "wlan.duration",
+              "wlan.fc.type",
+              "wlan.fc.subtype",
+              "radiotap.dbm_antsignal"
+            ]
+          },
+          "max_share_diff": 0.119538,
+          "top_family": [
+            "S",
+            "C"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz RF 4": {
+          "refit_rel_diff": 4.3e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.486933,
+              "A": 0.042711,
+              "C": 0.244193,
+              "U": 0.226163
+            },
+            "frame_len_share": 0.166356,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.dbm_antsignal"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.354632,
+              "A": 0.030359,
+              "C": 0.376013,
+              "U": 0.238996
+            },
+            "frame_len_share": 0.269112,
+            "top_fields": [
+              "frame.len",
+              "wlan.duration",
+              "wlan.fc.type",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype"
+            ]
+          },
+          "max_share_diff": 0.132301,
+          "top_family": [
+            "S",
+            "C"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz XGB 0": {
+          "refit_rel_diff": 0.0,
+          "saabas": {
+            "shares": {
+              "S": 0.705916,
+              "A": 0.0,
+              "C": 0.104344,
+              "U": 0.18974
+            },
+            "frame_len_share": 0.064692,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.403865,
+              "A": 0.0,
+              "C": 0.294802,
+              "U": 0.301333
+            },
+            "frame_len_share": 0.206824,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.30205,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz XGB 1": {
+          "refit_rel_diff": 0.0,
+          "saabas": {
+            "shares": {
+              "S": 0.672438,
+              "A": 0.0,
+              "C": 0.121085,
+              "U": 0.206477
+            },
+            "frame_len_share": 0.074803,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.371398,
+              "A": 0.0,
+              "C": 0.336236,
+              "U": 0.292367
+            },
+            "frame_len_share": 0.238149,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.301041,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz XGB 2": {
+          "refit_rel_diff": 0.0,
+          "saabas": {
+            "shares": {
+              "S": 0.663662,
+              "A": 0.0,
+              "C": 0.132223,
+              "U": 0.204115
+            },
+            "frame_len_share": 0.083662,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.369193,
+              "A": 0.0,
+              "C": 0.350625,
+              "U": 0.280182
+            },
+            "frame_len_share": 0.26354,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.294469,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz XGB 3": {
+          "refit_rel_diff": 0.0,
+          "saabas": {
+            "shares": {
+              "S": 0.679656,
+              "A": 0.0,
+              "C": 0.133068,
+              "U": 0.187276
+            },
+            "frame_len_share": 0.086262,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.371292,
+              "A": 0.0,
+              "C": 0.350066,
+              "U": 0.278641
+            },
+            "frame_len_share": 0.258758,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.308364,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "rogue_ap F-chatz XGB 4": {
+          "refit_rel_diff": 0.0,
+          "saabas": {
+            "shares": {
+              "S": 0.701063,
+              "A": 0.0,
+              "C": 0.106812,
+              "U": 0.192124
+            },
+            "frame_len_share": 0.066216,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.367134,
+              "A": 0.0,
+              "C": 0.337231,
+              "U": 0.295635
+            },
+            "frame_len_share": 0.24999,
+            "top_fields": [
+              "wlan.fc.type",
+              "wlan.duration",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.33393,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-all DT 0": {
+          "refit_rel_diff": 1.93e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.000919,
+              "A": 0.998964,
+              "C": 8e-05,
+              "U": 3.6e-05
+            },
+            "frame_len_share": 7e-05,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.ta",
+              "wlan.ra",
+              "wlan.fc.subtype",
+              "wlan.da"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.057211,
+              "A": 0.839515,
+              "C": 0.103234,
+              "U": 4.1e-05
+            },
+            "frame_len_share": 0.102862,
+            "top_fields": [
+              "wlan.bssid",
+              "frame.len",
+              "wlan.fc.protected",
+              "wlan.da",
+              "wlan.ra"
+            ]
+          },
+          "max_share_diff": 0.159449,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-all DT 1": {
+          "refit_rel_diff": 1.65e-16,
+          "saabas": {
+            "shares": {
+              "S": 4.3e-05,
+              "A": 0.998965,
+              "C": 0.000165,
+              "U": 0.000827
+            },
+            "frame_len_share": 4.9e-05,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.da",
+              "wlan_radio.data_rate",
+              "wlan.ra",
+              "frame.time_epoch"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.036167,
+              "A": 0.836521,
+              "C": 0.090124,
+              "U": 0.037188
+            },
+            "frame_len_share": 0.080133,
+            "top_fields": [
+              "wlan.bssid",
+              "frame.len",
+              "wlan.da",
+              "wlan.fc.protected",
+              "radiotap.timestamp.ts"
+            ]
+          },
+          "max_share_diff": 0.162444,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-all DT 2": {
+          "refit_rel_diff": 1.1e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.002146,
+              "A": 0.997526,
+              "C": 0.000209,
+              "U": 0.000119
+            },
+            "frame_len_share": 7e-05,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.fc.subtype",
+              "wlan.fc.protected",
+              "wlan.ra",
+              "radiotap.dbm_antsignal"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.098115,
+              "A": 0.789397,
+              "C": 0.108191,
+              "U": 0.004296
+            },
+            "frame_len_share": 0.102196,
+            "top_fields": [
+              "wlan.bssid",
+              "frame.len",
+              "wlan.fc.protected",
+              "wlan.ra",
+              "radiotap.dbm_antsignal"
+            ]
+          },
+          "max_share_diff": 0.208129,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-all DT 3": {
+          "refit_rel_diff": 1.21e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.001392,
+              "A": 0.998291,
+              "C": 0.000224,
+              "U": 9.3e-05
+            },
+            "frame_len_share": 0.000105,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.ra",
+              "wlan.fc.subtype",
+              "frame.time",
+              "wlan.fc.protected"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.096568,
+              "A": 0.738785,
+              "C": 0.163048,
+              "U": 0.001599
+            },
+            "frame_len_share": 0.16175,
+            "top_fields": [
+              "wlan.bssid",
+              "frame.len",
+              "wlan.fc.protected",
+              "frame.time",
+              "wlan.ra"
+            ]
+          },
+          "max_share_diff": 0.259506,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-all DT 4": {
+          "refit_rel_diff": 1.82e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.000223,
+              "A": 0.999265,
+              "C": 0.000208,
+              "U": 0.000304
+            },
+            "frame_len_share": 1.2e-05,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan_radio.end_tsf",
+              "wlan.ra",
+              "radiotap.mactime",
+              "frame.time_relative"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.031318,
+              "A": 0.802121,
+              "C": 0.166313,
+              "U": 0.000249
+            },
+            "frame_len_share": 0.165275,
+            "top_fields": [
+              "wlan.bssid",
+              "frame.len",
+              "frame.time_relative",
+              "radiotap.mactime",
+              "frame.number"
+            ]
+          },
+          "max_share_diff": 0.197144,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-all RF 0": {
+          "refit_rel_diff": 9.09e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.082214,
+              "A": 0.64845,
+              "C": 0.073271,
+              "U": 0.196065
+            },
+            "frame_len_share": 0.034201,
+            "top_fields": [
+              "wlan.bssid",
+              "ip.dst",
+              "wlan.ta",
+              "ip.ttl",
+              "wlan.sa"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.110403,
+              "A": 0.649878,
+              "C": 0.078085,
+              "U": 0.161634
+            },
+            "frame_len_share": 0.030659,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.fc.protected",
+              "ip.dst",
+              "wlan.ta",
+              "wlan.sa"
+            ]
+          },
+          "max_share_diff": 0.034431,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": true
+        },
+        "evil_twin F-all RF 1": {
+          "refit_rel_diff": 1.06e-15,
+          "saabas": {
+            "shares": {
+              "S": 0.093535,
+              "A": 0.615481,
+              "C": 0.077676,
+              "U": 0.213308
+            },
+            "frame_len_share": 0.030827,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.ta",
+              "ip.dst",
+              "wlan.sa",
+              "wlan.da"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.119175,
+              "A": 0.64192,
+              "C": 0.076215,
+              "U": 0.16269
+            },
+            "frame_len_share": 0.027537,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.fc.protected",
+              "wlan.ta",
+              "ip.dst",
+              "wlan.sa"
+            ]
+          },
+          "max_share_diff": 0.050618,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-all RF 2": {
+          "refit_rel_diff": 1.09e-15,
+          "saabas": {
+            "shares": {
+              "S": 0.08305,
+              "A": 0.61687,
+              "C": 0.082808,
+              "U": 0.217271
+            },
+            "frame_len_share": 0.036192,
+            "top_fields": [
+              "wlan.bssid",
+              "ip.dst",
+              "wlan.ta",
+              "wlan.sa",
+              "ip.ttl"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.121883,
+              "A": 0.633733,
+              "C": 0.081249,
+              "U": 0.163135
+            },
+            "frame_len_share": 0.034817,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.fc.protected",
+              "wlan.ta",
+              "ip.dst",
+              "wlan.sa"
+            ]
+          },
+          "max_share_diff": 0.054136,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-all RF 3": {
+          "refit_rel_diff": 9.72e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.083677,
+              "A": 0.612652,
+              "C": 0.084255,
+              "U": 0.219416
+            },
+            "frame_len_share": 0.037188,
+            "top_fields": [
+              "wlan.bssid",
+              "ip.dst",
+              "wlan.ta",
+              "wlan.sa",
+              "ip.ttl"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.123524,
+              "A": 0.622945,
+              "C": 0.087199,
+              "U": 0.166332
+            },
+            "frame_len_share": 0.029889,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.fc.protected",
+              "ip.dst",
+              "wlan.ta",
+              "wlan.sa"
+            ]
+          },
+          "max_share_diff": 0.053084,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-all RF 4": {
+          "refit_rel_diff": 9.36e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.08724,
+              "A": 0.599514,
+              "C": 0.084702,
+              "U": 0.228544
+            },
+            "frame_len_share": 0.037185,
+            "top_fields": [
+              "wlan.bssid",
+              "ip.dst",
+              "wlan.ta",
+              "ip.ttl",
+              "wlan.da"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.116919,
+              "A": 0.621848,
+              "C": 0.080367,
+              "U": 0.180866
+            },
+            "frame_len_share": 0.025233,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.fc.protected",
+              "ip.dst",
+              "ip.src",
+              "wlan.da"
+            ]
+          },
+          "max_share_diff": 0.047678,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": true
+        },
+        "evil_twin F-all XGB 0": {
+          "refit_rel_diff": 9.51e-18,
+          "saabas": {
+            "shares": {
+              "S": 0.057374,
+              "A": 0.791182,
+              "C": 0.042399,
+              "U": 0.109045
+            },
+            "frame_len_share": 0.010139,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.seq",
+              "wlan_radio.duration",
+              "llc",
+              "wlan.fc.protected"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.072418,
+              "A": 0.779631,
+              "C": 0.038642,
+              "U": 0.109309
+            },
+            "frame_len_share": 0.009063,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.seq",
+              "wlan_radio.duration",
+              "wlan.fc.protected",
+              "llc"
+            ]
+          },
+          "max_share_diff": 0.015044,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": true
+        },
+        "evil_twin F-all XGB 1": {
+          "refit_rel_diff": 9.7e-18,
+          "saabas": {
+            "shares": {
+              "S": 0.024006,
+              "A": 0.853378,
+              "C": 0.033562,
+              "U": 0.089053
+            },
+            "frame_len_share": 0.004486,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan_radio.duration",
+              "wlan.da",
+              "wlan.ra",
+              "llc"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.03202,
+              "A": 0.823605,
+              "C": 0.046543,
+              "U": 0.097831
+            },
+            "frame_len_share": 0.01326,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan_radio.duration",
+              "llc",
+              "wlan.ra",
+              "wlan.da"
+            ]
+          },
+          "max_share_diff": 0.029773,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": true
+        },
+        "evil_twin F-all XGB 2": {
+          "refit_rel_diff": 1.4e-17,
+          "saabas": {
+            "shares": {
+              "S": 0.055145,
+              "A": 0.813556,
+              "C": 0.04202,
+              "U": 0.08928
+            },
+            "frame_len_share": 0.01763,
+            "top_fields": [
+              "wlan.bssid",
+              "frame.time_epoch",
+              "ip.dst",
+              "wlan.da",
+              "wlan.fc.protected"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.07245,
+              "A": 0.759553,
+              "C": 0.057487,
+              "U": 0.110511
+            },
+            "frame_len_share": 0.030533,
+            "top_fields": [
+              "wlan.bssid",
+              "frame.time_epoch",
+              "wlan.da",
+              "radiotap.mactime",
+              "wlan.fc.protected"
+            ]
+          },
+          "max_share_diff": 0.054003,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-all XGB 3": {
+          "refit_rel_diff": 2.68e-17,
+          "saabas": {
+            "shares": {
+              "S": 0.089848,
+              "A": 0.783847,
+              "C": 0.040802,
+              "U": 0.085503
+            },
+            "frame_len_share": 0.012992,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.fc.protected",
+              "wlan.seq",
+              "wlan_radio.duration",
+              "wlan.da"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.111548,
+              "A": 0.704209,
+              "C": 0.074013,
+              "U": 0.110229
+            },
+            "frame_len_share": 0.04019,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.fc.protected",
+              "wlan.da",
+              "wlan_radio.duration",
+              "frame.len"
+            ]
+          },
+          "max_share_diff": 0.079637,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-all XGB 4": {
+          "refit_rel_diff": 1.01e-17,
+          "saabas": {
+            "shares": {
+              "S": 0.064679,
+              "A": 0.784462,
+              "C": 0.059435,
+              "U": 0.091423
+            },
+            "frame_len_share": 0.010619,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.fc.protected",
+              "wlan.seq",
+              "wlan_radio.signal_dbm",
+              "wlan.da"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.104144,
+              "A": 0.679312,
+              "C": 0.084349,
+              "U": 0.132195
+            },
+            "frame_len_share": 0.038882,
+            "top_fields": [
+              "wlan.bssid",
+              "wlan.fc.protected",
+              "wlan.seq",
+              "frame.len",
+              "ip.version"
+            ]
+          },
+          "max_share_diff": 0.10515,
+          "top_family": [
+            "A",
+            "A"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-chatz DT 0": {
+          "refit_rel_diff": 3.19e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.483659,
+              "A": 0.000112,
+              "C": 0.515851,
+              "U": 0.000379
+            },
+            "frame_len_share": 0.509437,
+            "top_fields": [
+              "frame.len",
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.ds",
+              "wlan.fc.type"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.409247,
+              "A": 0.000103,
+              "C": 0.583681,
+              "U": 0.006969
+            },
+            "frame_len_share": 0.438223,
+            "top_fields": [
+              "frame.len",
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.ds",
+              "wlan.duration"
+            ]
+          },
+          "max_share_diff": 0.074412,
+          "top_family": [
+            "C",
+            "C"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-chatz DT 1": {
+          "refit_rel_diff": 2.52e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.505847,
+              "A": 4.1e-05,
+              "C": 0.493482,
+              "U": 0.00063
+            },
+            "frame_len_share": 0.4842,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.ds",
+              "wlan.fc.pwrmgt"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.437944,
+              "A": 3.7e-05,
+              "C": 0.54741,
+              "U": 0.014609
+            },
+            "frame_len_share": 0.390537,
+            "top_fields": [
+              "frame.len",
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.ds",
+              "wlan.duration"
+            ]
+          },
+          "max_share_diff": 0.067903,
+          "top_family": [
+            "S",
+            "C"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-chatz DT 2": {
+          "refit_rel_diff": 3.28e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.495093,
+              "A": 8.5e-05,
+              "C": 0.504822,
+              "U": 0.0
+            },
+            "frame_len_share": 0.500871,
+            "top_fields": [
+              "frame.len",
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.ds",
+              "wlan.fc.subtype"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.496776,
+              "A": 7.5e-05,
+              "C": 0.4899,
+              "U": 0.013249
+            },
+            "frame_len_share": 0.34268,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype",
+              "wlan.fc.ds"
+            ]
+          },
+          "max_share_diff": 0.014922,
+          "top_family": [
+            "C",
+            "S"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-chatz DT 3": {
+          "refit_rel_diff": 2.71e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.486699,
+              "A": 6e-06,
+              "C": 0.511415,
+              "U": 0.001881
+            },
+            "frame_len_share": 0.505574,
+            "top_fields": [
+              "frame.len",
+              "wlan.fc.protected",
+              "wlan.fc.ds",
+              "radiotap.dbm_antsignal",
+              "wlan.duration"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.375604,
+              "A": 4.6e-05,
+              "C": 0.613323,
+              "U": 0.011027
+            },
+            "frame_len_share": 0.376052,
+            "top_fields": [
+              "frame.len",
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.ds",
+              "wlan.duration"
+            ]
+          },
+          "max_share_diff": 0.111095,
+          "top_family": [
+            "C",
+            "C"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-chatz DT 4": {
+          "refit_rel_diff": 2.77e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.461029,
+              "A": 1e-05,
+              "C": 0.536763,
+              "U": 0.002198
+            },
+            "frame_len_share": 0.532862,
+            "top_fields": [
+              "frame.len",
+              "wlan.fc.protected",
+              "wlan.fc.ds",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.369351,
+              "A": 4.5e-05,
+              "C": 0.629654,
+              "U": 0.000951
+            },
+            "frame_len_share": 0.39065,
+            "top_fields": [
+              "frame.len",
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.ds",
+              "wlan.fc.type"
+            ]
+          },
+          "max_share_diff": 0.092891,
+          "top_family": [
+            "C",
+            "C"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-chatz RF 0": {
+          "refit_rel_diff": 6.72e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.458303,
+              "A": 0.124268,
+              "C": 0.366748,
+              "U": 0.05068
+            },
+            "frame_len_share": 0.187375,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.496116,
+              "A": 0.12003,
+              "C": 0.34244,
+              "U": 0.041414
+            },
+            "frame_len_share": 0.17858,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.037813,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": true
+        },
+        "evil_twin F-chatz RF 1": {
+          "refit_rel_diff": 7.64e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.484843,
+              "A": 0.074002,
+              "C": 0.392325,
+              "U": 0.048829
+            },
+            "frame_len_share": 0.199659,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype",
+              "wlan.fc.type"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.531327,
+              "A": 0.074602,
+              "C": 0.362854,
+              "U": 0.031217
+            },
+            "frame_len_share": 0.182173,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.type",
+              "wlan.fc.subtype"
+            ]
+          },
+          "max_share_diff": 0.046483,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": true
+        },
+        "evil_twin F-chatz RF 2": {
+          "refit_rel_diff": 6.73e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.522943,
+              "A": 0.086036,
+              "C": 0.32535,
+              "U": 0.065671
+            },
+            "frame_len_share": 0.180788,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype",
+              "wlan.fc.type"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.581901,
+              "A": 0.072125,
+              "C": 0.306216,
+              "U": 0.039757
+            },
+            "frame_len_share": 0.168077,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype",
+              "wlan.fc.ds"
+            ]
+          },
+          "max_share_diff": 0.058958,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-chatz RF 3": {
+          "refit_rel_diff": 4.69e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.548868,
+              "A": 0.096302,
+              "C": 0.309039,
+              "U": 0.045791
+            },
+            "frame_len_share": 0.17128,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype",
+              "wlan.fc.type"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.57011,
+              "A": 0.092748,
+              "C": 0.29405,
+              "U": 0.043093
+            },
+            "frame_len_share": 0.14095,
+            "top_fields": [
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "frame.len",
+              "wlan.fc.ds",
+              "wlan.fc.type"
+            ]
+          },
+          "max_share_diff": 0.021242,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": true
+        },
+        "evil_twin F-chatz RF 4": {
+          "refit_rel_diff": 5.81e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.529137,
+              "A": 0.106511,
+              "C": 0.314072,
+              "U": 0.05028
+            },
+            "frame_len_share": 0.172732,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype",
+              "wlan.fc.type"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.54894,
+              "A": 0.102087,
+              "C": 0.307448,
+              "U": 0.041526
+            },
+            "frame_len_share": 0.151135,
+            "top_fields": [
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "frame.len",
+              "wlan.fc.ds",
+              "wlan.fc.type"
+            ]
+          },
+          "max_share_diff": 0.019802,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": true
+        },
+        "evil_twin F-chatz XGB 0": {
+          "refit_rel_diff": 6.8e-17,
+          "saabas": {
+            "shares": {
+              "S": 0.391213,
+              "A": 0.098213,
+              "C": 0.439534,
+              "U": 0.07104
+            },
+            "frame_len_share": 0.263336,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length",
+              "wlan.duration"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.388983,
+              "A": 0.135037,
+              "C": 0.42834,
+              "U": 0.04764
+            },
+            "frame_len_share": 0.227678,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "radiotap.length",
+              "wlan.fc.ds"
+            ]
+          },
+          "max_share_diff": 0.036825,
+          "top_family": [
+            "C",
+            "C"
+          ],
+          "agrees": true
+        },
+        "evil_twin F-chatz XGB 1": {
+          "refit_rel_diff": 3.36e-17,
+          "saabas": {
+            "shares": {
+              "S": 0.575365,
+              "A": 0.105681,
+              "C": 0.239789,
+              "U": 0.079166
+            },
+            "frame_len_share": 0.056853,
+            "top_fields": [
+              "wlan.fc.protected",
+              "wlan.fc.subtype",
+              "radiotap.dbm_antsignal",
+              "radiotap.length",
+              "wlan.duration"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.516505,
+              "A": 0.142977,
+              "C": 0.273569,
+              "U": 0.066949
+            },
+            "frame_len_share": 0.066767,
+            "top_fields": [
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype",
+              "radiotap.length",
+              "wlan.fc.ds"
+            ]
+          },
+          "max_share_diff": 0.058859,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-chatz XGB 2": {
+          "refit_rel_diff": 1.2e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.407883,
+              "A": 0.051234,
+              "C": 0.510128,
+              "U": 0.030754
+            },
+            "frame_len_share": 0.307851,
+            "top_fields": [
+              "frame.len",
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.ds",
+              "radiotap.length"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.409975,
+              "A": 0.069385,
+              "C": 0.477312,
+              "U": 0.043328
+            },
+            "frame_len_share": 0.246528,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.ds",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.032816,
+          "top_family": [
+            "C",
+            "C"
+          ],
+          "agrees": true
+        },
+        "evil_twin F-chatz XGB 3": {
+          "refit_rel_diff": 2.19e-17,
+          "saabas": {
+            "shares": {
+              "S": 0.558068,
+              "A": 0.052921,
+              "C": 0.296889,
+              "U": 0.092122
+            },
+            "frame_len_share": 0.125617,
+            "top_fields": [
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.subtype",
+              "frame.len",
+              "wlan.duration"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.465132,
+              "A": 0.101288,
+              "C": 0.365906,
+              "U": 0.067674
+            },
+            "frame_len_share": 0.132613,
+            "top_fields": [
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "frame.len",
+              "wlan.fc.subtype",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.092936,
+          "top_family": [
+            "S",
+            "S"
+          ],
+          "agrees": false
+        },
+        "evil_twin F-chatz XGB 4": {
+          "refit_rel_diff": 2.11e-16,
+          "saabas": {
+            "shares": {
+              "S": 0.480685,
+              "A": 0.046239,
+              "C": 0.412803,
+              "U": 0.060273
+            },
+            "frame_len_share": 0.246867,
+            "top_fields": [
+              "wlan.fc.protected",
+              "frame.len",
+              "radiotap.dbm_antsignal",
+              "wlan.fc.ds",
+              "wlan.fc.subtype"
+            ]
+          },
+          "treeshap": {
+            "shares": {
+              "S": 0.421625,
+              "A": 0.077355,
+              "C": 0.444109,
+              "U": 0.05691
+            },
+            "frame_len_share": 0.219542,
+            "top_fields": [
+              "wlan.fc.protected",
+              "radiotap.dbm_antsignal",
+              "frame.len",
+              "wlan.fc.ds",
+              "radiotap.length"
+            ]
+          },
+          "max_share_diff": 0.05906,
+          "top_family": [
+            "S",
+            "C"
+          ],
+          "agrees": false
+        }
+      }
+    }
+  }
+}
