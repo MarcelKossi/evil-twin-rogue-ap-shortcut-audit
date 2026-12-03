@@ -3,12 +3,12 @@
 **Kossi Tamplare**, GD Goenka University  
 Advisor: Dr. Rajat Sharma, GD Goenka University
 
-_Status (3 December 2026): stages S0-S7 of the pre-registered protocol, the
+_Status (4 December 2026): stages S0-S7 of the pre-registered protocol, the
 exploratory stages S4x and S4y and the perturbation test done; the S8 analysis plan
 is written (journal, 22 November); the exploratory checks of the pre-submission
 review are done (802.11 checks, transfer checks, seed-0 prediction dump, clean-period
-alarms, taxonomy and attribution robustness, announcement-level transfer), F-sem+ is
-running. All results below are **preliminary**._
+alarms, taxonomy and attribution robustness, announcement-level transfer, F-sem+).
+All results below are **preliminary**._
 
 **New since 21 November** (exploratory; details in [`docs/journal.md`](docs/journal.md);
 they will be folded into the findings below when these are reworded):
@@ -54,6 +54,13 @@ they will be folded into the findings below when these are reworded):
   and are labelled on their announcements. Trained on the announcements of one dataset,
   1 of 40 detectors finds the rogue announcements of the other; 23 give the target
   frames almost a single score, so their PR-AUC equals the share of rogue frames.
+- **Four 802.11 consistency features change both pictures** ([`results/RV9_fsem_plus.json`](results/RV9_fsem_plus.json)).
+  Added to the semantic fields, they compare each announcement with the earlier ones of
+  the same network: security profile change for the same SSID, TSF clock going back and
+  sequence-number gap for the same BSSID, and the MFPC bit. In-domain, the semantic model
+  goes from 0.32-0.48 to 1.00 on Rogue_AP and from 0.41-0.53 to 0.78-0.99 in the last
+  two Evil_Twin blocks. Between Rogue_AP and AWID2, 3 of 4 models transfer (up to 0.92).
+  Exploratory, seed 0; on Rogue_AP the models also learn that only beacons are labelled.
 
 ---
 
@@ -316,6 +323,7 @@ python scripts/20_rv6_clean_alarms.py
 python scripts/21_rv7_taxonomy_attribution.py
 python scripts/22_rv8_announcement_transfer.py
 python scripts/23_rv9_fsem_plus.py
+python scripts/24_s8_statistics.py
 ```
 
 The whole pipeline takes more than a day on a laptop CPU. The long stages can be

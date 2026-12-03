@@ -459,3 +459,24 @@ git add results
 git commit -m "F-sem+: results"
 git push
 ```
+
+## 27. Stage S8 - statistics
+
+| Command | Output | Time |
+|---|---|---|
+| `python scripts/24_s8_statistics.py` | `results/S8_statistics.json`, `results/S8_bootstrap.csv` | about 1 h |
+
+Needs the run files of S3-S7 and the saved scores of section 22. One p-value and one verdict per
+confirmatory hypothesis, Holm over the six of them, effect sizes, the ARS-without-U sensitivity
+analysis and the block-bootstrap intervals (journal, 22 November and 4 December).
+
+```cmd
+.venv\Scripts\activate.bat
+where python
+git add scripts/24_s8_statistics.py docs/journal.md RUNBOOK.md README.md
+git commit -m "S8 statistics"
+python scripts/24_s8_statistics.py
+git add results
+git commit -m "S8 statistics: results"
+git push
+```
