@@ -1,9 +1,9 @@
 {
   "meta": {
     "script": "scripts/25_figures.py",
-    "git_commit": "dae4cc22b58b0b316d733d3be3bcb3e19e142375",
+    "git_commit": "cfa19542be2ea68d017d8e9c49f8462cb5e17016",
     "uncommitted_files": [],
-    "timestamp_utc": "2026-12-04T08:37:40+00:00",
+    "timestamp_utc": "2026-12-04T10:01:21+00:00",
     "python": "3.11.5",
     "platform": "Windows-10-10.0.26100-SP0",
     "packages": {
@@ -79,20 +79,39 @@
     },
     "fig_transfer": {
       "configurations_without_Gc": {
-        "all frames F-all": 1,
+        "all frames F-all": 3,
+        "all frames F-chatz": 1,
+        "all frames F-noA": 1,
+        "all frames F-sem": 5,
         "announcements F-sem": 10,
         "announcements F-all": 1,
         "announcements F-chatz": 1
-      }
+      },
+      "rv4_left_out": 10
     },
     "fig_ars_vs_gap": {
       "configurations": 32,
       "rho_recomputed": 0.30896,
       "rho_s8": 0.30896,
-      "rho_matches": true
+      "rho_matches": true,
+      "marked_in_domain_below_0.5": [
+        "AWID3->AWID2 | F-all | DT",
+        "AWID3->AWID2 | F-all | LR",
+        "AWID3->AWID2 | F-chatz | LR",
+        "AWID3->AWID2 | F-noA | LR",
+        "AWID3->AWID2 | F-sem | DT",
+        "AWID3->AWID2 | F-sem | LR",
+        "AWID3->AWID2 | F-sem | RF",
+        "AWID3->AWID2 | F-sem | XGB"
+      ],
+      "marked_match_rv4_left_out": true
     },
     "figA_saabas_treeshap": {
-      "fold_models": 60
+      "fold_models": 60,
+      "per_feature_set": {
+        "F-all": 30,
+        "F-chatz": 30
+      }
     }
   }
 }

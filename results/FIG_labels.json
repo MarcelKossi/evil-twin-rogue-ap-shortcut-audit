@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "script": "scripts/26_label_figures.py",
+    "git_commit": "cfa19542be2ea68d017d8e9c49f8462cb5e17016",
+    "uncommitted_files": [],
+    "timestamp_utc": "2026-12-04T10:04:54+00:00",
+    "python": "3.11.5",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pyarrow": "17.0.0",
+      "scikit-learn": "1.5.2",
+      "xgboost": "2.1.1"
+    },
+    "matplotlib": "3.9.2",
+    "inputs_sha256": {
+      "awid3_rogue_ap.parquet": "f37c101bd7f974de5dab96c38a6ed32831ebda396b17104460ccd706db207a02",
+      "awid3_evil_twin.parquet": "b2fa76db40baf0abd7b148104c477e146b9152a5e70d42c169e6c164bb6fa112",
+      "S1d_figure_data.json": "aa2e85028a881800172712359fcdd4fb088c91469c9976db072a4052a6e3b34b"
+    }
+  },
+  "outputs": [
+    "manuscript/figures/fig_labels_rogue_ap.pdf",
+    "manuscript/figures/fig_labels_rogue_ap.png",
+    "manuscript/figures/fig_labels_evil_twin.pdf",
+    "manuscript/figures/fig_labels_evil_twin.png"
+  ],
+  "checks": {
+    "parquet_sha256_match_s1d": true,
+    "Rogue_AP_s1d_values_reproduced": true,
+    "Evil_Twin_s1d_values_reproduced": true
+  },
+  "outside_plotted_range": {
+    "Rogue_AP": {
+      "beacons": 2,
+      "lengths": [
+        1618
+      ]
+    },
+    "Evil_Twin": {
+      "beacons": 0,
+      "lengths": []
+    }
+  }
+}
