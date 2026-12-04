@@ -1,9 +1,9 @@
 {
   "meta": {
     "script": "scripts/26_label_figures.py",
-    "git_commit": "cfa19542be2ea68d017d8e9c49f8462cb5e17016",
+    "git_commit": "2a80529d9b5bc79aa55c5794ca1998c97e976c2a",
     "uncommitted_files": [],
-    "timestamp_utc": "2026-12-04T10:04:54+00:00",
+    "timestamp_utc": "2026-12-04T18:18:19+00:00",
     "python": "3.11.5",
     "platform": "Windows-10-10.0.26100-SP0",
     "packages": {
@@ -29,7 +29,15 @@
   "checks": {
     "parquet_sha256_match_s1d": true,
     "Rogue_AP_s1d_values_reproduced": true,
-    "Evil_Twin_s1d_values_reproduced": true
+    "fig_labels_rogue_ap_artwork": {
+      "min_font_pt": 8.0,
+      "font": "arial"
+    },
+    "Evil_Twin_s1d_values_reproduced": true,
+    "fig_labels_evil_twin_artwork": {
+      "min_font_pt": 8.0,
+      "font": "arial"
+    }
   },
   "outside_plotted_range": {
     "Rogue_AP": {

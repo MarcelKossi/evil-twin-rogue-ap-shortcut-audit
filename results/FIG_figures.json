@@ -1,9 +1,9 @@
 {
   "meta": {
     "script": "scripts/25_figures.py",
-    "git_commit": "cfa19542be2ea68d017d8e9c49f8462cb5e17016",
+    "git_commit": "2a80529d9b5bc79aa55c5794ca1998c97e976c2a",
     "uncommitted_files": [],
-    "timestamp_utc": "2026-12-04T10:01:21+00:00",
+    "timestamp_utc": "2026-12-04T18:13:47+00:00",
     "python": "3.11.5",
     "platform": "Windows-10-10.0.26100-SP0",
     "packages": {
@@ -50,8 +50,14 @@
     "manuscript/tables/hypotheses.tex"
   ],
   "checks": {
+    "fig_protocol": {
+      "min_font_pt": 8.0,
+      "font": "arial"
+    },
     "fig_feature_sets": {
-      "f_all_s3_vs_s4_max_abs_diff": 0.0
+      "f_all_s3_vs_s4_max_abs_diff": 0.0,
+      "min_font_pt": 8.0,
+      "font": "arial"
     },
     "fig_ars": {
       "ars_per_model": {
@@ -67,7 +73,13 @@
           "RF": 0.624,
           "XGB": 0.7495
         }
-      }
+      },
+      "min_font_pt": 8.0,
+      "font": "arial"
+    },
+    "fig_attr_vs_ablation": {
+      "min_font_pt": 8.0,
+      "font": "arial"
     },
     "fig_random_vs_blocked": {
       "rogue_ap": {
@@ -75,7 +87,9 @@
       },
       "evil_twin": {
         "differences_at_least_0.05": 13
-      }
+      },
+      "min_font_pt": 8.0,
+      "font": "arial"
     },
     "fig_transfer": {
       "configurations_without_Gc": {
@@ -87,7 +101,9 @@
         "announcements F-all": 1,
         "announcements F-chatz": 1
       },
-      "rv4_left_out": 10
+      "rv4_left_out": 10,
+      "min_font_pt": 8.0,
+      "font": "arial"
     },
     "fig_ars_vs_gap": {
       "configurations": 32,
@@ -104,14 +120,26 @@
         "AWID3->AWID2 | F-sem | RF",
         "AWID3->AWID2 | F-sem | XGB"
       ],
-      "marked_match_rv4_left_out": true
+      "marked_match_rv4_left_out": true,
+      "min_font_pt": 8.0,
+      "font": "arial"
+    },
+    "fig_fsem_plus": {
+      "min_font_pt": 8.0,
+      "font": "arial"
+    },
+    "figA_clean_alarms": {
+      "min_font_pt": 8.0,
+      "font": "arial"
     },
     "figA_saabas_treeshap": {
       "fold_models": 60,
       "per_feature_set": {
         "F-all": 30,
         "F-chatz": 30
-      }
+      },
+      "min_font_pt": 8.0,
+      "font": "arial"
     }
   }
 }
