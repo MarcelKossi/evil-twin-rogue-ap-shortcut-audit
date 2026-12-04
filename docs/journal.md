@@ -552,3 +552,14 @@ and any deviation from `docs/protocol_v0.3.md`.
 - **H3a**: rho = 0.31 (CI -0.03 to 0.67), p = 0.065. **H3b**: F-sem part p = 0.053 (median G 0.63 against 0.97, rank-biserial 0.6); rule part p = 0.002 (exploratory, deviation 9). **H4**: p(i) = 0.63, p(iii) = 0.88, (ii) holds (mean dG 0.007, CI -0.005 to 0.027).
 - **ARS without U**: median ARS 0.74 and 0.82, H2b ARS parts p = 0.42 and 0.73. No verdict changes; the conclusions do not depend on the U fields.
 - **Descriptive intervals** (`S8_bootstrap.csv`): every blocked configuration with its PR-AUC, ET-B, ET-D and clean-period rate and their block-bootstrap CIs. Random minus blocked per block, Evil_Twin: in blocks 0-2 every difference is below 0.01 (some CIs exclude 0, with differences of 0.0001-0.007); the differences of 0.05-0.24 are in blocks 3-4, as in item 4.
+
+
+## 2026-12-04 - Wording of the three-of-five rule
+
+- **Wording correction to the S8 plan of 2026-11-22** (the rule itself does not change): the plan justifies p = min(1, 3 x p3) by "the union bound". The exact argument is Markov's inequality: with m0 >= 3 families without the effect, p3 <= u needs at least m0 - 2 of them with p <= u, which has probability at most m0 u / (m0 - 2) <= 3u. The factor 3, the validity whatever the dependence and every S8 verdict stand. The paper uses the Markov argument.
+- The definitions and proofs for the paper are kept in a local `manuscript/` folder, not tracked until the preprint.
+
+## 2026-12-04 - Target journal (no analysis involved)
+
+- Computers & Security has had, since early 2024, a moratorium on submissions that feature AI or ML as significant components (journal description page, read on 2026-12-04). This study audits ML detectors, so Computers & Security is dropped. The change is about the venue only; no analysis, result or verdict depends on it.
+- Target now: arXiv preprint (cs.CR), then the International Journal of Information Security (Springer; no publication fee on the subscription route). Fallback: Cybersecurity (SpringerOpen, open access). Both use the Springer Nature LaTeX template.
