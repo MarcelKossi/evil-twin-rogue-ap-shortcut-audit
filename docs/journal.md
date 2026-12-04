@@ -531,3 +531,24 @@ and any deviation from `docs/protocol_v0.3.md`.
   - Effect sizes: matched-pairs rank-biserial correlation and the median paired difference with a 95% bootstrap CI over units (2,000 resamples, seed 0).
   - ARS without U: possible for H2a (median ARS) and the ARS part of H2b only. S5 and S7 stored the A share alone, so H3a and H4 (iii) cannot be recomputed without refitting; not done.
   - Descriptive, with block-bootstrap CIs, for every blocked configuration saved by item 4: PR-AUC (mean over blocks) on all frames, ET-B and ET-D; clean-period false-positive rate (chunks of 1,000 frames of the clean period, its own draws); random minus blocked PR-AUC per block on the random-test frames.
+
+## 2026-12-04 - Ran S8 statistics
+
+- Ran `scripts/24_s8_statistics.py` at commit a2c4076 (clean tree, pinned versions); `results/S8_statistics.json`, `results/S8_bootstrap.csv`. The five stored seed-level values were reproduced exactly, the weighted average precision equals the one on resampled frames (largest difference 0), no block draw had to be redrawn.
+- **Verdicts after Holm (m = 6): none of the six confirmatory hypotheses is supported.**
+
+| | p | Holm p | Thresholds | Verdict |
+|---|---|---|---|---|
+| H1c | 1 | 1 | no | not supported |
+| H2a | 1 | 1 | no | not supported |
+| H2b | 0.903 | 1 | yes | not supported |
+| H3a | 0.065 | 0.325 | no | not supported |
+| H3b | 0.053 | 0.316 | yes | not supported |
+| H4 | 0.875 | 1 | yes | not supported |
+
+- **H1c** (removing the filter fields costs at least 20%, in at least 3 of 5 families). Rogue_AP: 1 family qualifies (LR, drop 0.76, CI 0.74-0.77); DT, RF and XGB lose nothing (drops between -0.002 and 0.0001). Evil_Twin: 3 families qualify (LR 0.46, DT 0.34, MLP 0.21, CI 0.19-0.23), p = 0.0015. With seed means, S3 counted 2 for Evil_Twin (MLP 0.17); on the seed-0 predictions MLP passes 0.20. The intersection over captures gives p = 1.
+- **H2a** (artefacts: median ARS at least 0.25 and removing A costs at least 10% in at least 3 families). Median ARS 0.67 (Rogue_AP) and 0.69 (Evil_Twin); 1 family qualifies in each capture (LR: 0.24 and 0.15).
+- **H2b** (random split inflates PR-AUC and ARS). Evil_Twin PR-AUC: 20 of 20 configurations higher with the random split, mean 0.998 against 0.881 (one value per configuration), median difference 0.089 (CI 0.043-0.211), rank-biserial 1.0, p = 9.5e-7. Rogue_AP PR-AUC: no difference (mean 0.8033 against 0.8033, p = 0.90). ARS: p = 0.50 and 0.63. The highlighted 0.898 of the README is 0.881 with one value per configuration.
+- **H3a**: rho = 0.31 (CI -0.03 to 0.67), p = 0.065. **H3b**: F-sem part p = 0.053 (median G 0.63 against 0.97, rank-biserial 0.6); rule part p = 0.002 (exploratory, deviation 9). **H4**: p(i) = 0.63, p(iii) = 0.88, (ii) holds (mean dG 0.007, CI -0.005 to 0.027).
+- **ARS without U**: median ARS 0.74 and 0.82, H2b ARS parts p = 0.42 and 0.73. No verdict changes; the conclusions do not depend on the U fields.
+- **Descriptive intervals** (`S8_bootstrap.csv`): every blocked configuration with its PR-AUC, ET-B, ET-D and clean-period rate and their block-bootstrap CIs. Random minus blocked per block, Evil_Twin: in blocks 0-2 every difference is below 0.01 (some CIs exclude 0, with differences of 0.0001-0.007); the differences of 0.05-0.24 are in blocks 3-4, as in item 4.

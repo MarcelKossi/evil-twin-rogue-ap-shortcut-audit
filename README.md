@@ -8,7 +8,9 @@ exploratory stages S4x and S4y and the perturbation test done; the S8 analysis p
 is written (journal, 22 November); the exploratory checks of the pre-submission
 review are done (802.11 checks, transfer checks, seed-0 prediction dump, clean-period
 alarms, taxonomy and attribution robustness, announcement-level transfer, F-sem+).
-All results below are **preliminary**._
+S8 statistics done: after Holm, none of the six confirmatory hypotheses is supported
+([`results/S8_statistics.json`](results/S8_statistics.json)). The findings below are
+being reworded with the final numbers._
 
 **New since 21 November** (exploratory; details in [`docs/journal.md`](docs/journal.md);
 they will be folded into the findings below when these are reworded):
