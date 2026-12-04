@@ -490,7 +490,9 @@ git push
 Reads the result files only (S3, S4, S5, S8, RV4, RV6-RV9); no model is trained. Three checks must
 pass: the Spearman rho of H3a recomputed from `S5_transfer.json` equals the S8 value, the F-all blocked
 PR-AUC is the same in S3 and S4, and the configurations marked in the H3a figure (in-domain PR-AUC
-below 0.5) are those RV4 leaves out of Gc. The script prints "checks passed" or "CHECK FAILED".
+below 0.5) are those RV4 leaves out of Gc. Every figure must also follow the IJIS artwork rules
+(no text below 8 pt; the smallest size and the font are recorded per figure). The script prints
+"checks passed" or "CHECK FAILED".
 
 ```cmd
 .venv\Scripts\activate.bat
@@ -511,8 +513,9 @@ git push
 | `python scripts/26_label_figures.py` | `manuscript/figures/fig_labels_*.pdf and *.png` (not tracked), `results/FIG_labels.json` | about 5 min |
 
 Reads the Parquet tables of S1 through script 04 and draws the S1d figures in the style of section 28.
-The S1d outputs are not touched. Two checks must pass: the Parquet SHA-256 equal those recorded in
-`results/S1d_figure_data.json`, and every count stored there is recomputed and equal. The script prints
+The S1d outputs are not touched. Three checks must pass: the Parquet SHA-256 equal those recorded in
+`results/S1d_figure_data.json`, every count stored there is recomputed and equal, and no text is
+below 8 pt. The script prints
 "checks passed" or "CHECK FAILED".
 
 ```cmd

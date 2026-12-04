@@ -1,8 +1,8 @@
 """Publication versions of the S1d label-structure figures (Rogue_AP and Evil_Twin captures).
 
 Reads the same Parquet tables as scripts/04_figures_labels.py, through its collect() function, and
-draws them in the style of scripts/25_figures.py: no title inside the figure, panel letters,
-colour-vision-safe colours, PDF and PNG. The S1d outputs (figures/*.png and
+draws them in the style of scripts/25_figures.py (IJIS artwork rules: Arial or Helvetica, text of at
+least 8 pt, information readable in greyscale): no title inside the figure, panel letters, PDF and PNG. The S1d outputs (figures/*.png and
 results/S1d_figure_data.json) are not touched. Two checks: the Parquet SHA-256 equal the ones S1d
 recorded, and every count S1d stored is recomputed and equal. Beacons whose length falls outside the
 plotted range are counted and named in the figure, not dropped silently.
@@ -46,7 +46,7 @@ FIGS = load_script("figs", "25_figures.py")        # style, widths, panel letter
 plt.rcdefaults()                                   # drop the screen style that script 04 sets on import
 
 FIG_DIR = ROOT / "manuscript" / "figures"
-C_NORMAL, C_ATTACK, C_MISSED, C_DATA = "#0072B2", "#D55E00", "#009E73", "#56B4E9"
+C_NORMAL, C_ATTACK, C_MISSED, C_DATA = "#0072B2", "#D55E00", "#000000", "#56B4E9"  # missed: black, greyscale-safe
 ROGUE_YLIM, ET_YLIM = (200, 400), (120, 450)
 
 
@@ -64,7 +64,7 @@ def outside_note(ax, info: dict) -> None:
     if info["beacons"]:
         lengths = ", ".join(f"{v:,}" for v in info["lengths"])
         ax.text(0.01, 0.97, f"{info['beacons']:,} beacons of {lengths} bytes lie outside the range shown",
-                transform=ax.transAxes, ha="left", va="top", fontsize=7, color=FIGS.INK_2)
+                transform=ax.transAxes, ha="left", va="top", fontsize=8, color=FIGS.INK_2)
 
 
 def rogue_stats(data: dict) -> dict:
@@ -194,6 +194,7 @@ def main() -> None:
         if diff:
             checks[f"{cap}_differences"] = diff
         fig, ranges[cap] = draw(data)
+        checks[f"{name}_artwork"] = FIGS.artwork(fig)
         for ext in ("pdf", "png"):
             path = FIG_DIR / f"{name}.{ext}"
             fig.savefig(path, dpi=300 if ext == "png" else None)
@@ -204,7 +205,8 @@ def main() -> None:
                         inputs_sha256={**sha, "S1d_figure_data.json": sha256_file(ROOT / "results" / "S1d_figure_data.json")})
     write_result("FIG_labels", {"outputs": outputs, "checks": checks, "outside_plotted_range": ranges}, meta)
     ok = checks["parquet_sha256_match_s1d"] and checks["Rogue_AP_s1d_values_reproduced"] and \
-        checks["Evil_Twin_s1d_values_reproduced"]
+        checks["Evil_Twin_s1d_values_reproduced"] and \
+        all(v["min_font_pt"] >= 8 for k, v in checks.items() if k.endswith("_artwork"))
     print("checks passed" if ok else "CHECK FAILED: see results/FIG_labels.json", flush=True)
 
 

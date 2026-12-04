@@ -14,13 +14,81 @@ are kept in the local `manuscript/` folder, which is not tracked until the prepr
   LaTeX template: Springer Nature (`sn-jnl`), so that the same source serves both.
 - **Register.** Scientific English in every document of the repository: precise terms,
   no colloquial phrasing, claims limited to what the evidence shows, confirmatory and
-  exploratory results kept apart. The README and `RESULTS.md` use impersonal
-  constructions; the journal remains a dated record of the work.
+  exploratory results kept apart. The manuscript uses "we", with "this study" where the
+  study itself is the subject (the paper will have two or three co-authors); the README
+  and `RESULTS.md` use impersonal constructions; the journal remains a dated record of
+  the work.
 - **Verdicts.** "Supported" or "not supported", never "rejected": a test that does not
   reach its criterion is not evidence for the opposite claim.
 - **IJIS requirements to check before submission:** abstract of 150–250 words, data
   availability statement, statement on the use of generative AI tools (the taxonomy
   annotation, deviation 2), competing interests, funding.
+
+## IJIS: what its published articles show and what it requires (reviewed 2026-12-04)
+
+Eight IJIS articles were read for their abstracts, the interpretation of their results,
+their figures and their statistics: Wangen et al. 2018 (10.1007/s10207-017-0382-0),
+Talukder et al. 2024 (10.1007/s10207-024-00833-z), Thankappan et al. 2024
+(10.1007/s10207-024-00899-9), Solpan et al. 2026 (10.1007/s10207-026-01224-2), Maseno et
+al. 2026 (10.1007/s10207-026-01299-x), Shehzad et al. 2026 (10.1007/s10207-026-01349-4),
+Safdar et al. 2026 (10.1007/s10207-026-01282-6) and Afrifah et al. 2026
+(10.1007/s10207-026-01340-z).
+
+**Observed practice**
+
+- *Abstracts*: about 200–230 words in six to eleven sentences (one exceeds the limit at
+  about 300); context, gap, method, numerical results, conclusion; headline numbers are
+  given in the abstract.
+- *Voice*: "we" in six of the eight; Maseno et al. are impersonal throughout.
+- *Interpretation*: the strongest articles (Maseno, Shehzad, Afrifah) hedge their
+  statements ("suggests", "indicates"), attach caveats to claims, state what is not
+  claimed and report negative results and corrected errors openly. To avoid: restating
+  every number of a table in the text (Talukder) and promotional wording (Safdar).
+- *Statistics*: mostly mean ± SD over three to five seeds; confidence intervals and
+  tests are rare (unpaired t-tests on folds in Solpan; a paired t-test with three seeds in
+  Safdar). The statistics of this study (block bootstrap, intersection–union tests,
+  Holm) exceed this practice and must be explained in plain terms in the main text,
+  with the formal treatment in an appendix.
+- *Figures and tables*: 2–13 figures (median about 5) and 5–18 tables; articles are
+  table-heavy; 20–38 pages; 40–82 references. Target for this paper: eight or nine
+  figures in the main text, three in the appendix (`fig_ars`, `figA_clean_alarms`,
+  `figA_saabas_treeshap`), and tables for the main results.
+- *Evaluation practice in IJIS on the same problem*: Solpan et al. (AWID3) use a
+  stratified random 80/20 split of windows that overlap by half; Talukder et al. apply
+  SMOTE-Tomek before cross-validation. The paper addresses these protocols factually:
+  describe the protocol, quantify its effect, no value judgement.
+
+**Requirements (submission guidelines)**
+
+- Abstract of 150–250 words without undefined abbreviations; 4–6 keywords.
+- "Statements and Declarations" before the references: competing interests (mandatory),
+  funding, data availability (mandatory for original research), author contributions
+  (CRediT recommended).
+- Numbered citations in square brackets, with DOIs; at most three levels of headings;
+  LaTeX with the Springer Nature macros (`sn-jnl`, two-column option for IJIS).
+- Use of large language models documented in the Methods section (here: the taxonomy
+  annotation, deviation 2); AI-assisted copy editing need not be declared.
+- Related preprint to cite: El-Mahmoud et al., "Protocol-Aware Auditing of Domain-Blind
+  Feature Attribution in Network Intrusion Detection", arXiv:2611.16018 (13 November
+  2026); no overlap with this study (no Wi-Fi data, label provenance, temporal split or
+  transfer).
+
+## Artwork rules (apply to every figure of this work)
+
+From the IJIS artwork guidelines, applied in `scripts/25_figures.py` and
+`scripts/26_label_figures.py` and to any later figure:
+
+- Width 84 mm (one column) or 174 mm (two columns); height at most 234 mm; included at
+  natural size, without `width=`, so that sizes are final.
+- Lettering in Arial or Helvetica, 8–12 pt at final size (9 and 8 pt here); no text below
+  8 pt. The scripts record the smallest text size and the font of each figure in their
+  manifest, and their final check fails below 8 pt.
+- Lines at least 0.3 pt wide.
+- The main information must remain readable in greyscale: marker shape and fill carry
+  the categories (shape = model or feature set; filled or open = capture or transfer
+  direction), colour is redundant; hatching where areas would otherwise share a grey.
+- Vector PDF with embedded fonts for the manuscript; PNG at 300 dpi for checking.
+- Captions in the manuscript text, beginning with a bold "Fig." and the number.
 
 ## Title (decided 2026-11-20)
 

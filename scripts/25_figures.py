@@ -60,19 +60,28 @@ ATTRIBUTED = ["LR", "DT", "RF", "XGB"]
 # Okabe-Ito colours (colour-vision safe); one colour per model family in every figure.
 MODEL_C = {"LR": "#0072B2", "DT": "#E69F00", "RF": "#009E73", "XGB": "#CC79A7", "MLP": "#56B4E9", "DT3": "#000000"}
 FAMILY_C = {"A": "#D55E00", "S": "#0072B2", "C": "#8C8C8C", "U": "#D9D9D9"}
+FAMILY_HATCH = {"A": "////", "S": None, "C": None, "U": None}
 FAMILY_NAME = {"A": "artefact (A)", "S": "semantic (S)", "C": "context (C)", "U": "ambiguous (U)"}
 FSET_C = {"F-all": "#000000", "F-noA": "#E69F00", "F-chatz": "#56B4E9", "F-sem": "#009E73", "F-sem+": "#D55E00"}
-CAP_MARKER = {"rogue_ap": "o", "evil_twin": "s"}
+MODEL_MARKER = {"LR": "o", "DT": "s", "RF": "^", "XGB": "P", "MLP": "v", "DT3": "D"}
+FSET_MARKER = {"F-all": "o", "F-noA": "s", "F-chatz": "^", "F-sem": "D", "F-sem+": "P"}
+FILLED_CAP = "rogue_ap"            # filled marker = Rogue_AP, open marker = Evil_Twin
+FILLED_DIR = "AWID3->AWID2"        # filled marker = AWID3 -> AWID2, open marker = AWID2 -> AWID3
 DIR_MARKER = {"AWID3->AWID2": "o", "AWID2->AWID3": "^"}
 DIR_NAME = {"AWID3->AWID2": "AWID3 → AWID2", "AWID2->AWID3": "AWID2 → AWID3"}
 INK, INK_2, GRID = "#111111", "#555555", "#E6E6E6"
 
 
 def style() -> None:
-    """Three text sizes (9, 8, 7 pt), open frame, outward ticks, embedded TrueType fonts."""
+    """IJIS artwork rules: Arial or Helvetica, text 8-12 pt at final size (9 and 8 pt here), lines at
+    least 0.3 pt, information readable in greyscale (marker shape and fill, not colour alone); open frame,
+    outward ticks, embedded TrueType fonts. Liberation Sans has the metrics of Arial where Arial is absent."""
     plt.rcParams.update({
-        "font.family": "DejaVu Sans", "font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9,
-        "legend.fontsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
+        "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
+        "mathtext.fontset": "custom", "mathtext.rm": "sans", "mathtext.it": "sans:italic", "mathtext.bf": "sans:bold",
+        "mathtext.cal": "sans:italic",
+        "font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9,
+        "legend.fontsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8,
         "axes.titleweight": "normal", "axes.titlelocation": "left",
         "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": INK_2,
         "axes.labelcolor": INK, "xtick.color": INK_2, "ytick.color": INK_2, "xtick.direction": "out",
@@ -81,6 +90,16 @@ def style() -> None:
         "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.dpi": 400, "savefig.bbox": "tight",
         "savefig.pad_inches": 0.02, "figure.dpi": 100,
     })
+
+
+def mk(color: str, filled: bool) -> dict:
+    """Marker colours: filled or open, same edge colour."""
+    return {"color": color, "mfc": color if filled else "white", "mec": color}
+
+
+def fill_handles(filled_label: str, open_label: str, size: float = 4.5) -> list:
+    return [Line2D([], [], marker="o", ls="none", ms=size, label=filled_label, **mk(INK_2, True)),
+            Line2D([], [], marker="o", ls="none", ms=size, label=open_label, mew=0.9, **mk(INK_2, False))]
 
 
 def letter(ax, text: str, dx: float = -0.12, dy: float = 1.04) -> None:
@@ -108,12 +127,12 @@ def fig_protocol():
     clean0 = pre1 - 0.07
     blocks = np.linspace(w0, w1, 6)
     k, h = 2, 0.15
-    train_c, test_c, val_c, clean_c, unused_c = "#BFD7EA", "#D55E00", "#E69F00", "#009E73", "#EDEDED"
+    train_c, test_c, val_c, clean_c, unused_c = "#BFD7EA", "#D55E00", "#E69F00", "#00533C", "#EDEDED"
 
     def box(x0, x1, y, color, label=None, text_color=INK):
         ax.add_patch(Rectangle((x0, y), x1 - x0, h, facecolor=color, edgecolor="white", linewidth=0.8))
         if label:
-            ax.text((x0 + x1) / 2, y + h / 2, label, ha="center", va="center", fontsize=7, color=text_color)
+            ax.text((x0 + x1) / 2, y + h / 2, label, ha="center", va="center", fontsize=8, color=text_color)
 
     def purge(x, y):
         ax.add_patch(Rectangle((x - 0.006, y), 0.012, h, facecolor="white", edgecolor=INK_2, hatch="//////",
@@ -133,7 +152,7 @@ def fig_protocol():
         purge(x, yb)
     ax.plot([w0, w0, w1, w1], [yb + h + 0.02, yb + h + 0.05, yb + h + 0.05, yb + h + 0.02], color=INK_2, lw=0.6)
     ax.text((w0 + w1) / 2, yb + h + 0.055, "attack window $W$, cut into 5 consecutive blocks",
-            ha="center", va="bottom", fontsize=7, color=INK_2)
+            ha="center", va="bottom", fontsize=8, color=INK_2)
 
     # random protocol
     yr = 0.10
@@ -154,7 +173,7 @@ def fig_protocol():
                [(train_c, "training"), (val_c, "validation (tuning), then training"), (test_c, "test"),
                 (clean_c, "clean period"), (unused_c, "not used")]] + \
               [Patch(facecolor="white", edgecolor=INK_2, hatch="//////", linewidth=0.3, label="purge (10,000 frames)")]
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.06), ncol=6, fontsize=7,
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.06), ncol=6, fontsize=8,
               handlelength=1.2, columnspacing=0.9)
     return fig, {}
 
@@ -177,7 +196,7 @@ def fig_feature_sets():
                 v = vals.get((cap, fs, m), np.nan)
                 if np.isfinite(v):
                     lo = min(lo, v)
-                    ax.plot(i + (0 if m == "DT3" else offsets[m]), v, marker="D" if m == "DT3" else "o",
+                    ax.plot(i + (0 if m == "DT3" else offsets[m]), v, marker=MODEL_MARKER[m],
                             ms=4.5, color=MODEL_C[m], mec="white", mew=0.4, ls="none", zorder=3)
         ax.set_xticks(range(len(order)), names)
         ax.set_title(cname)
@@ -185,8 +204,9 @@ def fig_feature_sets():
         letter(ax, lt)
     axes[0].set_ylabel("PR-AUC, blocked protocol")
     axes[0].set_ylim(max(0.0, lo - 0.05), 1.02)
-    handles = [Line2D([], [], marker="D", ls="none", color=MODEL_C["DT3"], ms=4.5, label="depth-3 tree")] + \
-              [Line2D([], [], marker="o", ls="none", color=MODEL_C[m], ms=4.5, label=m) for m in MODELS]
+    handles = [Line2D([], [], marker=MODEL_MARKER["DT3"], ls="none", color=MODEL_C["DT3"], ms=4.5,
+                      label="depth-3 tree")] + \
+              [Line2D([], [], marker=MODEL_MARKER[m], ls="none", color=MODEL_C[m], ms=4.5, label=m) for m in MODELS]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.12), ncol=6, handletextpad=0.2)
     return fig, {"f_all_s3_vs_s4_max_abs_diff": round(check, 6)}
 
@@ -202,11 +222,12 @@ def fig_ars():
         left = np.zeros(len(ATTRIBUTED))
         for f in fams:
             v = np.array([sh[f][(cap, m)] for m in ATTRIBUTED])
-            ax.barh(range(len(ATTRIBUTED)), v, left=left, color=FAMILY_C[f], height=0.62, edgecolor="white", lw=0.4)
+            ax.barh(range(len(ATTRIBUTED)), v, left=left, color=FAMILY_C[f], height=0.62, edgecolor="white", lw=0.4,
+                    hatch=FAMILY_HATCH[f])
             if f == "A":
                 for j, x in enumerate(v):
-                    ax.text(0.015, j, f"{x:.3f}" if x > 0.99 else f"{x:.2f}", ha="left", va="center", fontsize=7,
-                            color="white")
+                    ax.text(0.015, j, f"{x:.3f}" if x > 0.99 else f"{x:.2f}", ha="left", va="center", fontsize=8,
+                            color="white", bbox={"facecolor": FAMILY_C["A"], "edgecolor": "none", "pad": 0.6})
                 out[cap] = {m: round(float(x), 4) for m, x in zip(ATTRIBUTED, v)}
             left += v
         ax.axvline(0.25, color=INK, lw=0.7, ls=(0, (3, 2)))
@@ -216,7 +237,8 @@ def fig_ars():
         ax.set_title(cname)
         ax.set_xlabel("share of mean |attribution|")
         letter(ax, lt, dx=-0.08)
-    handles = [Patch(facecolor=FAMILY_C[f], label=FAMILY_NAME[f]) for f in fams] + \
+    handles = [Patch(facecolor=FAMILY_C[f], edgecolor="white", hatch=FAMILY_HATCH[f], label=FAMILY_NAME[f])
+               for f in fams] + \
               [Line2D([], [], color=INK, lw=0.7, ls=(0, (3, 2)), label="ARS = 0.25 (H2a threshold)")]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.30), ncol=5, handlelength=1.2)
     return fig, {"ars_per_model": out}
@@ -234,11 +256,11 @@ def fig_attr_vs_ablation():
             d = s8["H1c"][cap]["families"][m]
             x = j + (-0.12 if c == 0 else 0.12)
             ax.errorbar(x, d["drop"], yerr=[[d["drop"] - d["ci95"][0]], [d["ci95"][1] - d["drop"]]],
-                        fmt=CAP_MARKER[cap], ms=4.5, color=MODEL_C[m], mfc=MODEL_C[m] if c == 0 else "white",
-                        mew=0.9, elinewidth=0.8, capsize=0)
+                        fmt=MODEL_MARKER[m], ms=4.5, mew=0.9, elinewidth=0.8, capsize=0,
+                        **mk(MODEL_C[m], cap == FILLED_CAP))
     ax.axhline(0.20, color=INK, lw=0.7, ls=(0, (3, 2)))
     ax.axhline(0, color=GRID, lw=0.8, zorder=0)
-    ax.text(2.5, 0.235, "H1c threshold", ha="center", va="bottom", fontsize=7, color=INK_2)
+    ax.text(2.5, 0.235, "H1c threshold", ha="center", va="bottom", fontsize=8, color=INK_2)
     ax.set_xticks(range(5), MODELS)
     ax.set_ylabel("relative PR-AUC drop,\nfilter fields removed (F-noFV)")
     ax.set_title("H1c: removing the filter fields")
@@ -248,13 +270,13 @@ def fig_attr_vs_ablation():
         for m in ATTRIBUTED:
             d = s8["H2a"][cap]["families"][m]
             ax.errorbar(ars[(cap, m)], d["drop"], yerr=[[d["drop"] - d["ci95"][0]], [d["ci95"][1] - d["drop"]]],
-                        fmt=CAP_MARKER[cap], ms=4.5, color=MODEL_C[m], mfc=MODEL_C[m] if c == 0 else "white",
-                        mew=0.9, elinewidth=0.8, capsize=0)
+                        fmt=MODEL_MARKER[m], ms=4.5, mew=0.9, elinewidth=0.8, capsize=0,
+                        **mk(MODEL_C[m], cap == FILLED_CAP))
     ax.axhline(0.10, color=INK, lw=0.7, ls=(0, (3, 2)))
     ax.axvline(0.25, color=INK, lw=0.7, ls=(0, (1, 2)))
     ax.axhline(0, color=GRID, lw=0.8, zorder=0)
-    ax.text(1.0, 0.135, "drop threshold", ha="right", va="bottom", fontsize=7, color=INK_2)
-    ax.text(0.23, 0.30, "ARS\nthreshold", ha="right", va="top", fontsize=7, color=INK_2)
+    ax.text(1.0, 0.135, "drop threshold", ha="right", va="bottom", fontsize=8, color=INK_2)
+    ax.text(0.23, 0.30, "ARS\nthreshold", ha="right", va="top", fontsize=8, color=INK_2)
     ax.set_xlim(0, 1.02)
     ax.set_xlabel("artefact reliance score (ARS)")
     ax.set_ylabel("relative PR-AUC drop,\nfamily A removed (F-noA)")
@@ -262,9 +284,8 @@ def fig_attr_vs_ablation():
     letter(ax, "b", dx=-0.16)
     for a in axes:
         a.margins(y=0.08)
-    handles = [Line2D([], [], marker="o", ls="none", color=MODEL_C[m], ms=4.5, label=m) for m in MODELS] + \
-              [Line2D([], [], marker="o", ls="none", color=INK_2, ms=4.5, label="Rogue_AP"),
-               Line2D([], [], marker="s", ls="none", color=INK_2, mfc="white", ms=4.5, label="Evil_Twin")]
+    handles = [Line2D([], [], marker=MODEL_MARKER[m], ls="none", color=MODEL_C[m], ms=4.5, label=m) for m in MODELS] + \
+              fill_handles("Rogue_AP (filled)", "Evil_Twin (open)")
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.13), ncol=7, handletextpad=0.2)
     return fig, {}
 
@@ -281,7 +302,7 @@ def fig_random_vs_blocked():
             for k, r in enumerate(rows):
                 x = k + rng.uniform(-0.22, 0.22)
                 ax.plot([x, x], r["ci95"], color=FSET_C[fs], lw=0.6, alpha=0.7)
-                ax.plot(x, r["d"], "o", ms=3, color=FSET_C[fs], mec="white", mew=0.3)
+                ax.plot(x, r["d"], FSET_MARKER[fs], ms=3.4, color=FSET_C[fs], mec="white", mew=0.3)
                 big += int(r["d"] >= 0.05)
         out[cap] = {"differences_at_least_0.05": big}
         ax.axhline(0, color=INK_2, lw=0.6)
@@ -290,7 +311,7 @@ def fig_random_vs_blocked():
         ax.set_title(cname)
         letter(ax, lt, dx=-0.08)
     axes[0].set_ylabel("PR-AUC difference,\nrandom minus blocked")
-    handles = [Line2D([], [], marker="o", ls="none", color=FSET_C[f], ms=3.5, label=f)
+    handles = [Line2D([], [], marker=FSET_MARKER[f], ls="none", color=FSET_C[f], ms=3.8, label=f)
                for f in ["F-all", "F-noA", "F-chatz", "F-sem"]]
     axes[0].legend(handles=handles, loc="upper left", ncol=2, handletextpad=0.2)
     return fig, out
@@ -316,8 +337,7 @@ def fig_transfer():
             return
         hi, lo = max(hi, gc), min(lo, gc)
         x = orders[panel.split(",")[0]].index(fs) + offsets[m] + (-0.04 if direction == "AWID3->AWID2" else 0.04)
-        ax.plot(x, gc, DIR_MARKER[direction], ms=4.2, color=MODEL_C[m],
-                mfc=MODEL_C[m] if direction == "AWID3->AWID2" else "white", mew=0.9)
+        ax.plot(x, gc, MODEL_MARKER[m], ms=4.2, mew=0.9, ls="none", **mk(MODEL_C[m], direction == FILLED_DIR))
 
     axes[0].set_title("All frames")
     axes[1].set_title("Announcements (beacons and probe responses)")
@@ -339,14 +359,13 @@ def fig_transfer():
         letter(ax, lt, dx=-0.08)
         for (pn, fs), n in missing.items():
             if pn.split(",")[0] == panel and n == len(MODELS) * len(DIR_MARKER):
-                ax.text(order.index(fs), 0.75, "n.d.", ha="center", va="center", fontsize=7, color=INK_2)
-    axes[1].text(3.0, 0.48, "transfer\ncriterion", ha="center", va="top", fontsize=7, color=INK_2)
-    axes[1].text(3.0, 1.02, "chance", ha="center", va="bottom", fontsize=7, color=INK_2)
+                ax.text(order.index(fs), 0.75, "n.d.", ha="center", va="center", fontsize=8, color=INK_2)
+    axes[1].text(3.0, 0.48, "transfer\ncriterion", ha="center", va="top", fontsize=8, color=INK_2)
+    axes[1].text(3.0, 1.02, "chance", ha="center", va="bottom", fontsize=8, color=INK_2)
     axes[0].set_ylabel("chance-corrected transfer gap $G_c$")
     axes[0].set_ylim(lo - 0.06, hi + 0.08)
-    handles = [Line2D([], [], marker="o", ls="none", color=MODEL_C[m], ms=4.2, label=m) for m in MODELS] + \
-              [Line2D([], [], marker="o", ls="none", color=INK_2, ms=4.2, label=DIR_NAME["AWID3->AWID2"]),
-               Line2D([], [], marker="^", ls="none", color=INK_2, mfc="white", ms=4.2, label=DIR_NAME["AWID2->AWID3"])]
+    handles = [Line2D([], [], marker=MODEL_MARKER[m], ls="none", color=MODEL_C[m], ms=4.2, label=m) for m in MODELS] + \
+              fill_handles(DIR_NAME["AWID3->AWID2"] + " (filled)", DIR_NAME["AWID2->AWID3"] + " (open)", 4.2)
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.14), ncol=7, handletextpad=0.2)
     return fig, {"configurations_without_Gc": {f"{k[0]} {k[1]}": v for k, v in missing.items()},
                  "rv4_left_out": len(left_out)}
@@ -365,24 +384,25 @@ def fig_ars_vs_gap():
     fig, ax = plt.subplots(figsize=(SINGLE, 3.3))
     for _, r in df.iterrows():
         c = FSET_C[r["feature_set"]]
+        ax.plot(r["ars"], r["G"], FSET_MARKER[r["feature_set"]], ms=4.6, mew=0.9, ls="none",
+                **mk(c, r["direction"] == FILLED_DIR))
         if r["weak"]:
-            ax.plot(r["ars"], r["G"], "X", ms=5, color=c, mec="white", mew=0.3, zorder=3)
-        else:
-            ax.plot(r["ars"], r["G"], DIR_MARKER[r["direction"]], ms=4.2, color=c,
-                    mfc=c if r["direction"] == "AWID3->AWID2" else "white", mew=0.9)
+            ax.plot(r["ars"], r["G"], "x", ms=3.2, mew=0.9, color="white", zorder=3)
     ax.set_xlabel("source ARS")
     ax.set_ylabel("transfer gap $G = 1 - T/I$")
     num = lambda v: f"{v:.2f}".replace("-", "\u2212")  # noqa: E731
     ax.text(0.55, 0.10, f"Spearman ρ = {num(h3a['rho'])}, all {len(df)} configurations\n"
             f"95% CI {num(h3a['ci95'][0])} to {num(h3a['ci95'][1])}",
-            transform=ax.transAxes, ha="center", va="bottom", fontsize=7, color=INK_2)
+            transform=ax.transAxes, ha="center", va="bottom", fontsize=8, color=INK_2)
     ax.margins(0.06)
-    handles = [Line2D([], [], marker="o", ls="none", color=FSET_C[f], ms=4.2, label=f)
+    handles = [Line2D([], [], marker=FSET_MARKER[f], ls="none", color=FSET_C[f], ms=4.6, label=f)
                for f in ["F-all", "F-noA", "F-chatz", "F-sem"]] + \
-              [Line2D([], [], marker="o", ls="none", color=INK_2, ms=4.2, label=DIR_NAME["AWID3->AWID2"]),
-               Line2D([], [], marker="^", ls="none", color=INK_2, mfc="white", ms=4.2, label=DIR_NAME["AWID2->AWID3"]),
-               Line2D([], [], marker="X", ls="none", color=INK_2, ms=5, label="in-domain PR-AUC < 0.5")]
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, handletextpad=0.2, columnspacing=0.8)
+              fill_handles(DIR_NAME["AWID3->AWID2"] + " (filled)", DIR_NAME["AWID2->AWID3"] + " (open)", 4.6) + \
+              [(Line2D([], [], marker="o", ls="none", ms=4.6, **mk(INK_2, True)),
+                Line2D([], [], marker="x", ls="none", ms=3.2, mew=0.9, color="white"))]
+    labels = [h.get_label() for h in handles[:-1]] + ["in-domain PR-AUC < 0.5"]
+    ax.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, handletextpad=0.3,
+              columnspacing=0.8)
     weak = sorted(df.loc[df["weak"], "key"])
     return fig, {"configurations": int(len(df)), "rho_recomputed": round(rho, 6), "rho_s8": h3a["rho"],
                  "rho_matches": bool(abs(rho - h3a["rho"]) < 1e-5), "marked_in_domain_below_0.5": weak,
@@ -396,7 +416,7 @@ def fig_fsem_plus():
         for m, ls in (("RF", "-"), ("XGB", "--")):
             r = ind[f"{cap} {m}"]
             ax.plot(range(5), r["pr_auc_f_sem_s4"], ls, marker="o", ms=3.5, color=FSET_C["F-sem"], lw=0.9)
-            ax.plot(range(5), r["pr_auc"], ls, marker="o", ms=3.5, color=FSET_C["F-sem+"], lw=0.9)
+            ax.plot(range(5), r["pr_auc"], ls, marker="s", ms=3.5, color=FSET_C["F-sem+"], lw=0.9)
         ax.set_xticks(range(5), [f"$B_{k}$" for k in range(5)])
         ax.set_xlabel("test block")
         ax.set_title(cname)
@@ -404,7 +424,7 @@ def fig_fsem_plus():
         letter(ax, lt, dx=-0.08)
     axes[0].set_ylabel("PR-AUC, blocked protocol")
     handles = [Line2D([], [], color=FSET_C["F-sem"], marker="o", ms=3.5, label="F-sem"),
-               Line2D([], [], color=FSET_C["F-sem+"], marker="o", ms=3.5, label="F-sem+ (consistency features)"),
+               Line2D([], [], color=FSET_C["F-sem+"], marker="s", ms=3.5, label="F-sem+ (consistency features)"),
                Line2D([], [], color=INK_2, ls="-", label="RF"), Line2D([], [], color=INK_2, ls="--", label="XGB")]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.2), ncol=4)
     return fig, {}
@@ -433,23 +453,31 @@ def figA_saabas_treeshap():
     fig, ax = plt.subplots(figsize=(SINGLE, 2.9))
     for k, v in pf.items():
         cap, fs, m, _ = k.split()
-        ax.plot(v["treeshap"]["shares"]["A"], v["saabas"]["shares"]["A"], CAP_MARKER[cap], ms=4, color=MODEL_C[m],
-                mfc=MODEL_C[m] if cap == "rogue_ap" else "white", mew=0.9, alpha=0.9)
+        ax.plot(v["treeshap"]["shares"]["A"], v["saabas"]["shares"]["A"], MODEL_MARKER[m], ms=4, mew=0.9,
+                alpha=0.9, ls="none", **mk(MODEL_C[m], cap == FILLED_CAP))
     ax.plot([0, 1], [0, 1], color=INK_2, lw=0.6, ls=(0, (3, 2)))
     ax.set_xlim(-0.03, 1.03)
     ax.set_ylim(-0.03, 1.03)
     ax.set_aspect("equal")
-    ax.text(0.17, 0.02, "F-chatz", fontsize=7, color=INK_2, ha="left", va="bottom")
-    ax.text(0.55, 0.97, "F-all", fontsize=7, color=INK_2, ha="right", va="center")
+    ax.text(0.17, 0.02, "F-chatz", fontsize=8, color=INK_2, ha="left", va="bottom")
+    ax.text(0.55, 0.97, "F-all", fontsize=8, color=INK_2, ha="right", va="center")
     ax.set_xlabel("artefact share, TreeSHAP")
     ax.set_ylabel("artefact share, Saabas")
     models = sorted({k.split()[2] for k in pf}, key=MODELS.index)
-    handles = [Line2D([], [], marker="o", ls="none", color=MODEL_C[m], ms=4, label=m) for m in models] + \
-              [Line2D([], [], marker="o", ls="none", color=INK_2, ms=4, label="Rogue_AP"),
-               Line2D([], [], marker="s", ls="none", color=INK_2, mfc="white", ms=4, label="Evil_Twin")]
+    handles = [Line2D([], [], marker=MODEL_MARKER[m], ls="none", color=MODEL_C[m], ms=4, label=m) for m in models] + \
+              fill_handles("Rogue_AP (filled)", "Evil_Twin (open)", 4)
     ax.legend(handles=handles, loc="lower right", handletextpad=0.2)
     sets = sorted({k.split()[1] for k in pf})
     return fig, {"fold_models": len(pf), "per_feature_set": {f: sum(k.split()[1] == f for k in pf) for f in sets}}
+
+
+def artwork(fig) -> dict:
+    """Smallest text size in the figure (IJIS: at least 8 pt) and the font family resolved for it."""
+    from matplotlib import font_manager
+    from matplotlib.text import Text
+    sizes = [t.get_fontsize() for t in fig.findobj(Text) if t.get_visible() and t.get_text().strip()]
+    font = Path(font_manager.findfont(font_manager.FontProperties())).stem
+    return {"min_font_pt": round(min(sizes), 2), "font": font}
 
 
 # ---------------------------------------------------------------- table
@@ -505,8 +533,8 @@ def main() -> None:
             fig.savefig(path, dpi=300 if ext == "png" else None)
             outputs.append(str(path.relative_to(ROOT)).replace("\\", "/"))
         plt.close(fig)
-        if info:
-            checks[build.__name__] = info
+        info = dict(info or {}, **artwork(fig))
+        checks[build.__name__] = info
         print(f"  {build.__name__}: {info}", flush=True)
     tab = TAB_DIR / "hypotheses.tex"
     tab.write_text(hypotheses_table(), encoding="utf-8")
@@ -514,7 +542,10 @@ def main() -> None:
     meta = run_metadata("scripts/25_figures.py", matplotlib=matplotlib.__version__,
                         inputs_sha256={n: sha256_file(RES / n) for n in INPUTS})
     write_result("FIG_figures", {"outputs": outputs, "checks": checks}, meta)
-    ok = checks.get("fig_ars_vs_gap", {}).get("rho_matches") and \
+    small = {k: v["min_font_pt"] for k, v in checks.items() if v.get("min_font_pt", 99) < 8}
+    if small:
+        print(f"  text below 8 pt: {small}", flush=True)
+    ok = not small and checks.get("fig_ars_vs_gap", {}).get("rho_matches") and \
         checks.get("fig_ars_vs_gap", {}).get("marked_match_rv4_left_out") and \
         checks.get("fig_feature_sets", {}).get("f_all_s3_vs_s4_max_abs_diff", 1) < 1e-6
     print("checks passed" if ok else "CHECK FAILED: see results/FIG_figures.json", flush=True)
