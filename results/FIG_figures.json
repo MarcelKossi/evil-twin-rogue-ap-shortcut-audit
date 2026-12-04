@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "script": "scripts/25_figures.py",
+    "git_commit": "dae4cc22b58b0b316d733d3be3bcb3e19e142375",
+    "uncommitted_files": [],
+    "timestamp_utc": "2026-12-04T08:37:40+00:00",
+    "python": "3.11.5",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pyarrow": "17.0.0",
+      "scikit-learn": "1.5.2",
+      "xgboost": "2.1.1"
+    },
+    "matplotlib": "3.9.2",
+    "inputs_sha256": {
+      "S3_runs.csv": "6ffcb19a3dd96e7152a5f9fe9ea66bd2c9c39c900a871d1ed31c14db6b70f696",
+      "S4_runs.csv": "0c99b2229f1a11428ef04588f39970c096a8a27e3d660062ba446103a5c94f4d",
+      "S5_transfer.json": "01cb21aed0514f423fb27b68740775d044efcea12695c59dd5b170361d492dd9",
+      "S8_statistics.json": "0f247b06bcdd3fe675d9c799c889f9456e6adc0c31826f401f1916f7e7faa6a1",
+      "RV4_transfer.json": "8f63f1b4fb3cf1d18613be3c5252b6a80650f319af59250858c11d4f5145e938",
+      "RV6_clean_alarms.json": "023c6164e6cd04b2838e0bb5af644bf85223d21031bafac5f2f0c1c09de96e95",
+      "RV7_taxonomy_attribution.json": "2d589a4cc7ef6a0ac66e354d70a6f2e7ed1533e4236083cb5c1ac1f7a1f333a0",
+      "RV8_announcement_transfer.json": "4d708ac31297e954e6fc18bcb5fa2452789e22d081e7c54ec86003af709673cd",
+      "RV9_fsem_plus.json": "056a2541bf1e96255335012aaf6060f589c02dcd638410f0e65fd32b45da9b7f"
+    }
+  },
+  "outputs": [
+    "manuscript/figures/fig_protocol.pdf",
+    "manuscript/figures/fig_protocol.png",
+    "manuscript/figures/fig_feature_sets.pdf",
+    "manuscript/figures/fig_feature_sets.png",
+    "manuscript/figures/fig_ars.pdf",
+    "manuscript/figures/fig_ars.png",
+    "manuscript/figures/fig_attr_vs_ablation.pdf",
+    "manuscript/figures/fig_attr_vs_ablation.png",
+    "manuscript/figures/fig_random_vs_blocked.pdf",
+    "manuscript/figures/fig_random_vs_blocked.png",
+    "manuscript/figures/fig_transfer.pdf",
+    "manuscript/figures/fig_transfer.png",
+    "manuscript/figures/fig_ars_vs_gap.pdf",
+    "manuscript/figures/fig_ars_vs_gap.png",
+    "manuscript/figures/fig_fsem_plus.pdf",
+    "manuscript/figures/fig_fsem_plus.png",
+    "manuscript/figures/figA_clean_alarms.pdf",
+    "manuscript/figures/figA_clean_alarms.png",
+    "manuscript/figures/figA_saabas_treeshap.pdf",
+    "manuscript/figures/figA_saabas_treeshap.png",
+    "manuscript/tables/hypotheses.tex"
+  ],
+  "checks": {
+    "fig_feature_sets": {
+      "f_all_s3_vs_s4_max_abs_diff": 0.0
+    },
+    "fig_ars": {
+      "ars_per_model": {
+        "rogue_ap": {
+          "LR": 0.4571,
+          "DT": 0.9965,
+          "RF": 0.6423,
+          "XGB": 0.707
+        },
+        "evil_twin": {
+          "LR": 0.4385,
+          "DT": 0.9984,
+          "RF": 0.624,
+          "XGB": 0.7495
+        }
+      }
+    },
+    "fig_random_vs_blocked": {
+      "rogue_ap": {
+        "differences_at_least_0.05": 4
+      },
+      "evil_twin": {
+        "differences_at_least_0.05": 13
+      }
+    },
+    "fig_transfer": {
+      "configurations_without_Gc": {
+        "all frames F-all": 1,
+        "announcements F-sem": 10,
+        "announcements F-all": 1,
+        "announcements F-chatz": 1
+      }
+    },
+    "fig_ars_vs_gap": {
+      "configurations": 32,
+      "rho_recomputed": 0.30896,
+      "rho_s8": 0.30896,
+      "rho_matches": true
+    },
+    "figA_saabas_treeshap": {
+      "fold_models": 60
+    }
+  }
+}
