@@ -487,9 +487,10 @@ git push
 |---|---|---|
 | `python scripts/25_figures.py` | `manuscript/figures/*.pdf and *.png`, `manuscript/tables/hypotheses.tex` (not tracked), `results/FIG_figures.json` | under 1 min |
 
-Reads the result files only (S3, S4, S5, S8, RV4, RV6-RV9); no model is trained. Two checks must pass:
-the Spearman rho of H3a recomputed from `S5_transfer.json` equals the S8 value, and the F-all blocked
-PR-AUC is the same in S3 and S4. The script prints "checks passed" or "CHECK FAILED".
+Reads the result files only (S3, S4, S5, S8, RV4, RV6-RV9); no model is trained. Three checks must
+pass: the Spearman rho of H3a recomputed from `S5_transfer.json` equals the S8 value, the F-all blocked
+PR-AUC is the same in S3 and S4, and the configurations marked in the H3a figure (in-domain PR-AUC
+below 0.5) are those RV4 leaves out of Gc. The script prints "checks passed" or "CHECK FAILED".
 
 ```cmd
 .venv\Scripts\activate.bat
@@ -500,5 +501,30 @@ git commit -m "Figures script"
 python scripts/25_figures.py
 git add results/FIG_figures.json
 git commit -m "Figures: manifest"
+git push
+```
+
+## 29. Label-structure figures in publication form
+
+| Command | Output | Time |
+|---|---|---|
+| `python scripts/26_label_figures.py` | `manuscript/figures/fig_labels_*.pdf and *.png` (not tracked), `results/FIG_labels.json` | about 5 min |
+
+Reads the Parquet tables of S1 through script 04 and draws the S1d figures in the style of section 28.
+The S1d outputs are not touched. Two checks must pass: the Parquet SHA-256 equal those recorded in
+`results/S1d_figure_data.json`, and every count stored there is recomputed and equal. The script prints
+"checks passed" or "CHECK FAILED".
+
+```cmd
+.venv\Scripts\activate.bat
+where python
+git status
+git add scripts/25_figures.py scripts/26_label_figures.py docs/journal.md RUNBOOK.md README.md
+git commit -m "Figures: Gc exclusion in the transfer figure, layout, label figures"
+git status
+python scripts/25_figures.py
+python scripts/26_label_figures.py
+git add results/FIG_figures.json results/FIG_labels.json
+git commit -m "Figures: manifests"
 git push
 ```

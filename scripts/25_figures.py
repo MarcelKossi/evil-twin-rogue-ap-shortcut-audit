@@ -2,7 +2,9 @@
 
 No model is trained and no statistic is recomputed: every plotted value is read from
 results/*.json|csv. Two values are recomputed only as checks (they must equal the stored ones):
-the Spearman rho of H3a and the F-all blocked PR-AUC, which S3 and S4 both store.
+the Spearman rho of H3a and the F-all blocked PR-AUC, which S3 and S4 both store. A third check
+ties the two transfer figures: the configurations marked in fig_ars_vs_gap (in-domain PR-AUC
+below 0.5 in S5) must be the ones RV4 leaves out of Gc.
 Configuration values follow deviation 11: mean over the 5 blocks, then over seeds.
 
 Figures (PDF for the manuscript, PNG for a quick look), in manuscript/figures/ (not tracked):
@@ -11,8 +13,10 @@ Figures (PDF for the manuscript, PNG for a quick look), in manuscript/figures/ (
   fig_ars                  attribution shares of the four families, F-all, blocked (S4)
   fig_attr_vs_ablation     H1c and H2a drops with their CIs, and ARS against the drop without A (S4, S8)
   fig_random_vs_blocked    random minus blocked PR-AUC on the same frames, per block (S8)
-  fig_transfer             chance-corrected transfer gap Gc, all frames and announcements (RV4, RV8, RV9)
-  fig_ars_vs_gap           source ARS against the transfer gap G, H3a (S5, S8)
+  fig_transfer             chance-corrected transfer gap Gc, all frames and announcements (RV4, RV8, RV9);
+                           configurations with an in-domain PR-AUC below 0.5 have no Gc (S8 note, 22 Nov)
+  fig_ars_vs_gap           source ARS against the transfer gap G, H3a (S5, S8); all 32 registered
+                           configurations, those with an in-domain PR-AUC below 0.5 marked
   fig_fsem_plus            per-block PR-AUC of F-sem and F-sem+ (RV9)
   figA_clean_alarms        Evil_Twin clean-period alarm rate with and without the rogue frames (RV6)
   figA_saabas_treeshap     artefact share under Saabas and TreeSHAP, per fold model (RV7)
@@ -133,8 +137,8 @@ def fig_protocol():
 
     # random protocol
     yr = 0.10
-    ax.text(0, yr + h + 0.05, "Random protocol (stratified 80/20 split of the window)", fontsize=9, ha="left",
-            va="bottom")
+    ax.text(0, yr + h + 0.05, "Random protocol (stratified 80/20 split of the window's frames, frame by frame)",
+            fontsize=9, ha="left", va="bottom")
     box(0, clean0, yr, train_c, label="before the window")
     box(clean0, pre1, yr, clean_c, label="clean", text_color="white")
     for x in (clean0, pre1):
@@ -147,11 +151,11 @@ def fig_protocol():
                                facecolor=test_c if test[j] else train_c, edgecolor="none"))
     box(w1, 1.0, yr, unused_c, label="unused")
     handles = [Patch(facecolor=c, label=l) for c, l in
-               [(train_c, "training"), (val_c, "validation"), (test_c, "test"), (clean_c, "clean period"),
-                (unused_c, "not used")]] + \
+               [(train_c, "training"), (val_c, "validation (tuning), then training"), (test_c, "test"),
+                (clean_c, "clean period"), (unused_c, "not used")]] + \
               [Patch(facecolor="white", edgecolor=INK_2, hatch="//////", linewidth=0.3, label="purge (10,000 frames)")]
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.06), ncol=6, fontsize=7,
-              handlelength=1.2, columnspacing=1.0)
+              handlelength=1.2, columnspacing=0.9)
     return fig, {}
 
 
@@ -201,7 +205,8 @@ def fig_ars():
             ax.barh(range(len(ATTRIBUTED)), v, left=left, color=FAMILY_C[f], height=0.62, edgecolor="white", lw=0.4)
             if f == "A":
                 for j, x in enumerate(v):
-                    ax.text(x / 2, j, f"{x:.3f}" if x > 0.99 else f"{x:.2f}", ha="center", va="center", fontsize=7, color="white")
+                    ax.text(0.015, j, f"{x:.3f}" if x > 0.99 else f"{x:.2f}", ha="left", va="center", fontsize=7,
+                            color="white")
                 out[cap] = {m: round(float(x), 4) for m, x in zip(ATTRIBUTED, v)}
             left += v
         ax.axvline(0.25, color=INK, lw=0.7, ls=(0, (3, 2)))
@@ -235,8 +240,8 @@ def fig_attr_vs_ablation():
     ax.axhline(0, color=GRID, lw=0.8, zorder=0)
     ax.text(2.5, 0.235, "H1c threshold", ha="center", va="bottom", fontsize=7, color=INK_2)
     ax.set_xticks(range(5), MODELS)
-    ax.set_ylabel("relative PR-AUC drop")
-    ax.set_title("Removing the filter fields")
+    ax.set_ylabel("relative PR-AUC drop,\nfilter fields removed (F-noFV)")
+    ax.set_title("H1c: removing the filter fields")
     letter(ax, "a", dx=-0.16)
     ax = axes[1]
     for c, (cap, cname) in enumerate(CAPTURES.items()):
@@ -249,11 +254,11 @@ def fig_attr_vs_ablation():
     ax.axvline(0.25, color=INK, lw=0.7, ls=(0, (1, 2)))
     ax.axhline(0, color=GRID, lw=0.8, zorder=0)
     ax.text(1.0, 0.135, "drop threshold", ha="right", va="bottom", fontsize=7, color=INK_2)
-    ax.text(0.27, 0.30, "ARS\nthreshold", ha="left", va="top", fontsize=7, color=INK_2)
+    ax.text(0.23, 0.30, "ARS\nthreshold", ha="right", va="top", fontsize=7, color=INK_2)
     ax.set_xlim(0, 1.02)
     ax.set_xlabel("artefact reliance score (ARS)")
-    ax.set_ylabel("relative PR-AUC drop")
-    ax.set_title("Attribution to artefacts vs removing them")
+    ax.set_ylabel("relative PR-AUC drop,\nfamily A removed (F-noA)")
+    ax.set_title("H2a: attribution vs removing family A")
     letter(ax, "b", dx=-0.16)
     for a in axes:
         a.margins(y=0.08)
@@ -292,7 +297,8 @@ def fig_random_vs_blocked():
 
 
 def fig_transfer():
-    rv4 = read_json("RV4_transfer.json")["results"]["a_chance_corrected_gap"]["all"]["configurations"]
+    rv4_all = read_json("RV4_transfer.json")["results"]["a_chance_corrected_gap"]["all"]
+    rv4, left_out = rv4_all["configurations"], set(rv4_all["left_out_in_domain_below_0.5"])
     rv8 = read_json("RV8_announcement_transfer.json")["results"]["configurations"]
     rv9 = read_json("RV9_fsem_plus.json")["results"]["transfer"]
     orders = {"all frames": ["F-all", "F-noA", "F-chatz", "F-sem"],
@@ -313,10 +319,11 @@ def fig_transfer():
         ax.plot(x, gc, DIR_MARKER[direction], ms=4.2, color=MODEL_C[m],
                 mfc=MODEL_C[m] if direction == "AWID3->AWID2" else "white", mew=0.9)
 
-    axes[0].set_title("All frames (S5)")
+    axes[0].set_title("All frames")
     axes[1].set_title("Announcements (beacons and probe responses)")
     for k, v in rv4.items():
-        put(axes[0], "all frames", tuple(k.split(" | ")), v.get("Gc"))
+        # RV4 stores a Gc for every configuration; the S8 note leaves out those with an in-domain PR-AUC below 0.5
+        put(axes[0], "all frames", tuple(k.split(" | ")), None if k in left_out else v.get("Gc"))
     for k, v in rv8.items():
         put(axes[1], "announcements", tuple(k.split(" | ")), v.get("Gc"))
     for k, v in rv9.items():
@@ -341,31 +348,45 @@ def fig_transfer():
               [Line2D([], [], marker="o", ls="none", color=INK_2, ms=4.2, label=DIR_NAME["AWID3->AWID2"]),
                Line2D([], [], marker="^", ls="none", color=INK_2, mfc="white", ms=4.2, label=DIR_NAME["AWID2->AWID3"])]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.14), ncol=7, handletextpad=0.2)
-    return fig, {"configurations_without_Gc": {f"{k[0]} {k[1]}": v for k, v in missing.items()}}
+    return fig, {"configurations_without_Gc": {f"{k[0]} {k[1]}": v for k, v in missing.items()},
+                 "rv4_left_out": len(left_out)}
 
 
 def fig_ars_vs_gap():
     cfg = read_json("S5_transfer.json")["results"]["configurations"]
     h3a = read_json("S8_statistics.json")["hypotheses"]["H3a"]
-    rows = [(*k.split(" | "), v.get("ars"), v.get("G")) for k, v in cfg.items()]
-    df = pd.DataFrame(rows, columns=["direction", "feature_set", "model", "ars", "G"]).dropna()
+    left_out = set(read_json("RV4_transfer.json")["results"]["a_chance_corrected_gap"]["all"]
+                   ["left_out_in_domain_below_0.5"])
+    rows = [(k, *k.split(" | "), v.get("ars"), v.get("G"), v.get("pr_auc_t2t")) for k, v in cfg.items()]
+    df = pd.DataFrame(rows, columns=["key", "direction", "feature_set", "model", "ars", "G", "in_domain"])
+    df = df.dropna(subset=["ars", "G"])
     rho = float(spearmanr(df["ars"], df["G"]).statistic)
+    df["weak"] = df["in_domain"] < 0.5
     fig, ax = plt.subplots(figsize=(SINGLE, 3.3))
     for _, r in df.iterrows():
-        ax.plot(r["ars"], r["G"], DIR_MARKER[r["direction"]], ms=4.2, color=FSET_C[r["feature_set"]],
-                mfc=FSET_C[r["feature_set"]] if r["direction"] == "AWID3->AWID2" else "white", mew=0.9)
+        c = FSET_C[r["feature_set"]]
+        if r["weak"]:
+            ax.plot(r["ars"], r["G"], "X", ms=5, color=c, mec="white", mew=0.3, zorder=3)
+        else:
+            ax.plot(r["ars"], r["G"], DIR_MARKER[r["direction"]], ms=4.2, color=c,
+                    mfc=c if r["direction"] == "AWID3->AWID2" else "white", mew=0.9)
     ax.set_xlabel("source ARS")
     ax.set_ylabel("transfer gap $G = 1 - T/I$")
-    ax.text(0.55, 0.10, f"Spearman ρ = {h3a['rho']:.2f}\n95% CI {h3a['ci95'][0]:.2f} to {h3a['ci95'][1]:.2f}",
+    num = lambda v: f"{v:.2f}".replace("-", "\u2212")  # noqa: E731
+    ax.text(0.55, 0.10, f"Spearman ρ = {num(h3a['rho'])}, all {len(df)} configurations\n"
+            f"95% CI {num(h3a['ci95'][0])} to {num(h3a['ci95'][1])}",
             transform=ax.transAxes, ha="center", va="bottom", fontsize=7, color=INK_2)
     ax.margins(0.06)
     handles = [Line2D([], [], marker="o", ls="none", color=FSET_C[f], ms=4.2, label=f)
                for f in ["F-all", "F-noA", "F-chatz", "F-sem"]] + \
               [Line2D([], [], marker="o", ls="none", color=INK_2, ms=4.2, label=DIR_NAME["AWID3->AWID2"]),
-               Line2D([], [], marker="^", ls="none", color=INK_2, mfc="white", ms=4.2, label=DIR_NAME["AWID2->AWID3"])]
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, handletextpad=0.2, columnspacing=0.8)
+               Line2D([], [], marker="^", ls="none", color=INK_2, mfc="white", ms=4.2, label=DIR_NAME["AWID2->AWID3"]),
+               Line2D([], [], marker="X", ls="none", color=INK_2, ms=5, label="in-domain PR-AUC < 0.5")]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, handletextpad=0.2, columnspacing=0.8)
+    weak = sorted(df.loc[df["weak"], "key"])
     return fig, {"configurations": int(len(df)), "rho_recomputed": round(rho, 6), "rho_s8": h3a["rho"],
-                 "rho_matches": bool(abs(rho - h3a["rho"]) < 1e-5)}
+                 "rho_matches": bool(abs(rho - h3a["rho"]) < 1e-5), "marked_in_domain_below_0.5": weak,
+                 "marked_match_rv4_left_out": weak == sorted(k for k in left_out if k in set(df["key"]))}
 
 
 def fig_fsem_plus():
@@ -394,14 +415,14 @@ def figA_clean_alarms():
     keys = [k for k in pf if k.split()[0] in ("F-filter", "F-all", "F-noA")]
     stored = np.array([np.mean([r["rate_stored"] for r in pf[k]]) for k in keys]) * 1e4
     without = np.array([np.mean([r["rate_without_rogue"] for r in pf[k]]) for k in keys]) * 1e4
-    fig, ax = plt.subplots(figsize=(SINGLE, 2.9))
+    fig, ax = plt.subplots(figsize=(SINGLE * 0.86, 2.9))
     y = np.arange(len(keys))
     ax.hlines(y, without, stored, color=GRID, lw=1.6, zorder=1)
     ax.plot(stored, y, "o", ms=4, color="#D55E00", label="all clean-period frames", zorder=2)
     ax.plot(without, y, "o", ms=4, color=INK, mfc="white", mew=0.9, label="rogue-AP frames left out", zorder=3)
-    ax.set_yticks(y, keys)
+    ax.set_yticks(y, [k.replace("F-filter DT3", "F-filter depth-3 tree") for k in keys])
     ax.invert_yaxis()
-    ax.set_xlim(left=0)
+    ax.set_xlim(left=-0.25)
     ax.set_xlabel("false-alarm rate (per 10,000 frames)")
     ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.18), ncol=1)
     return fig, {}
@@ -415,9 +436,11 @@ def figA_saabas_treeshap():
         ax.plot(v["treeshap"]["shares"]["A"], v["saabas"]["shares"]["A"], CAP_MARKER[cap], ms=4, color=MODEL_C[m],
                 mfc=MODEL_C[m] if cap == "rogue_ap" else "white", mew=0.9, alpha=0.9)
     ax.plot([0, 1], [0, 1], color=INK_2, lw=0.6, ls=(0, (3, 2)))
-    ax.set_xlim(0, 1.02)
-    ax.set_ylim(0, 1.02)
+    ax.set_xlim(-0.03, 1.03)
+    ax.set_ylim(-0.03, 1.03)
     ax.set_aspect("equal")
+    ax.text(0.17, 0.02, "F-chatz", fontsize=7, color=INK_2, ha="left", va="bottom")
+    ax.text(0.55, 0.97, "F-all", fontsize=7, color=INK_2, ha="right", va="center")
     ax.set_xlabel("artefact share, TreeSHAP")
     ax.set_ylabel("artefact share, Saabas")
     models = sorted({k.split()[2] for k in pf}, key=MODELS.index)
@@ -425,14 +448,24 @@ def figA_saabas_treeshap():
               [Line2D([], [], marker="o", ls="none", color=INK_2, ms=4, label="Rogue_AP"),
                Line2D([], [], marker="s", ls="none", color=INK_2, mfc="white", ms=4, label="Evil_Twin")]
     ax.legend(handles=handles, loc="lower right", handletextpad=0.2)
-    return fig, {"fold_models": len(pf)}
+    sets = sorted({k.split()[1] for k in pf})
+    return fig, {"fold_models": len(pf), "per_feature_set": {f: sum(k.split()[1] == f for k in pf) for f in sets}}
 
 
 # ---------------------------------------------------------------- table
 def hypotheses_table() -> str:
     s8 = read_json("S8_statistics.json")
     h, holm = s8["hypotheses"], s8["holm"]
-    f = lambda v: f"{v:.3g}" if v >= 0.001 else f"{v:.1e}"  # noqa: E731
+    def f(v: float) -> str:
+        if v >= 0.001:
+            return f"{v:.3g}"
+        m, e = f"{v:.1e}".split("e")
+        return f"${m}\\times10^{{{int(e)}}}$"
+
+    def n(v: float, d: int) -> str:
+        return f"${v:.{d}f}$"
+    # H2b and H3b have no effect-size threshold in the protocol (S8 sets thresholds_hold to True for them)
+    no_threshold = {"H2b", "H3b"}
     effect = {
         "H1c": f"qualifying families (drop $\\geq$ 0.20, CI above 0): {h['H1c']['rogue_ap']['qualifying']} (Rogue\\_AP), "
                f"{h['H1c']['evil_twin']['qualifying']} (Evil\\_Twin)",
@@ -441,18 +474,18 @@ def hypotheses_table() -> str:
         "H2b": f"Evil\\_Twin PR-AUC {h['H2b']['evil_twin']['pr_auc']['mean_random']:.3f} vs "
                f"{h['H2b']['evil_twin']['pr_auc']['mean_blocked']:.3f} (p {f(h['H2b']['evil_twin']['pr_auc']['p'])}); "
                f"Rogue\\_AP and ARS: no difference",
-        "H3a": f"$\\rho$ = {h['H3a']['rho']:.2f} (95\\% CI {h['H3a']['ci95'][0]:.2f} to {h['H3a']['ci95'][1]:.2f})",
+        "H3a": f"$\\rho$ = {n(h['H3a']['rho'], 2)} (95\\% CI {n(h['H3a']['ci95'][0], 2)} to {n(h['H3a']['ci95'][1], 2)})",
         "H3b": f"median $G$ {h['H3b']['f_sem_part']['median_G_f_sem']:.2f} (F-sem) vs "
                f"{h['H3b']['f_sem_part']['median_G_f_all']:.2f} (F-all)",
-        "H4": f"mean $\\Delta G$ {h['H4']['ii']['mean_dG']:.3f} (95\\% CI {h['H4']['ii']['ci95'][0]:.3f} to "
-              f"{h['H4']['ii']['ci95'][1]:.3f}); (i) p {f(h['H4']['i']['p'])}, (iii) p {f(h['H4']['iii']['p'])}",
+        "H4": f"mean $\\Delta G$ {n(h['H4']['ii']['mean_dG'], 3)} (95\\% CI {n(h['H4']['ii']['ci95'][0], 3)} to "
+              f"{n(h['H4']['ii']['ci95'][1], 3)}); (i) p {f(h['H4']['i']['p'])}, (iii) p {f(h['H4']['iii']['p'])}",
     }
-    lines = ["\\begin{tabular}{llllp{0.45\\linewidth}}", "\\hline",
-             "Hypothesis & $p$ & Holm $p$ & Thresholds met & Main effect \\\\", "\\hline"]
+    lines = ["\\begin{tabular}{llllp{0.45\\linewidth}}", "\\toprule",
+             "Hypothesis & $p$ & Holm $p$ & Threshold met & Main effect \\\\", "\\midrule"]
     for k in ["H1c", "H2a", "H2b", "H3a", "H3b", "H4"]:
-        lines.append(f"{k} & {f(holm[k]['p'])} & {f(holm[k]['p_holm'])} & "
-                     f"{'yes' if holm[k]['thresholds_hold'] else 'no'} & {effect[k]} \\\\")
-    lines += ["\\hline", "\\end{tabular}", ""]
+        met = "none" if k in no_threshold else "yes" if holm[k]["thresholds_hold"] else "no"
+        lines.append(f"{k} & {f(holm[k]['p'])} & {f(holm[k]['p_holm'])} & {met} & {effect[k]} \\\\")
+    lines += ["\\botrule", "\\end{tabular}", ""]
     return "\n".join(lines)
 
 
@@ -482,6 +515,7 @@ def main() -> None:
                         inputs_sha256={n: sha256_file(RES / n) for n in INPUTS})
     write_result("FIG_figures", {"outputs": outputs, "checks": checks}, meta)
     ok = checks.get("fig_ars_vs_gap", {}).get("rho_matches") and \
+        checks.get("fig_ars_vs_gap", {}).get("marked_match_rv4_left_out") and \
         checks.get("fig_feature_sets", {}).get("f_all_s3_vs_s4_max_abs_diff", 1) < 1e-6
     print("checks passed" if ok else "CHECK FAILED: see results/FIG_figures.json", flush=True)
 

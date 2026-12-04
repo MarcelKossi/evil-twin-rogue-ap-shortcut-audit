@@ -9,8 +9,11 @@ is written (journal, 22 November); the exploratory checks of the pre-submission
 review are done (802.11 checks, transfer checks, seed-0 prediction dump, clean-period
 alarms, taxonomy and attribution robustness, announcement-level transfer, F-sem+).
 S8 statistics done: after Holm, none of the six confirmatory hypotheses is supported
-([`results/S8_statistics.json`](results/S8_statistics.json)). The findings below are
-being reworded with the final numbers._
+([`results/S8_statistics.json`](results/S8_statistics.json)). The paper's figures and
+hypothesis table are drawn from the result files only
+([`results/FIG_figures.json`](results/FIG_figures.json), [`results/FIG_labels.json`](results/FIG_labels.json));
+the transfer figure applies the in-domain rule of the S8 plan to all frames, as RV4 does.
+The findings below are being reworded with the final numbers._
 
 **New since 21 November** (exploratory; details in [`docs/journal.md`](docs/journal.md);
 they will be folded into the findings below when these are reworded):
@@ -248,7 +251,7 @@ discarded by a common cleaning step.
 
 ## Next steps
 
-- Statistics, figures and paper (S8).
+- Paper (S8): rewording of the findings with the final numbers, then the preprint.
 - After the preprint: reproduction of published AWID3 pipelines (Ahmad et al.
   2025, Solpan et al. 2026) on their own code.
 
@@ -269,7 +272,7 @@ discarded by a common cleaning step.
 | S6 | H3b - rule baseline | Done |
 | S7 | H4 - imbalance probe | Done |
 | - | 802.11 checks on the raw captures (exploratory) | Done; in the journal, to be reported in RESULTS.md |
-| S8 | Statistics, figures, paper | Analysis plan written (journal, 22 November); not run |
+| S8 | Statistics, figures, paper | Statistics and figures done (4 December); paper in preparation |
 
 ## Quick start
 
@@ -327,6 +330,7 @@ python scripts/22_rv8_announcement_transfer.py
 python scripts/23_rv9_fsem_plus.py
 python scripts/24_s8_statistics.py
 python scripts/25_figures.py
+python scripts/26_label_figures.py
 ```
 
 The whole pipeline takes more than a day on a laptop CPU. The long stages can be
