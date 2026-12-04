@@ -3,276 +3,260 @@
 **Kossi Tamplare**, GD Goenka University  
 Advisor: Dr. Rajat Sharma, GD Goenka University
 
-_Status (4 December 2026): stages S0-S7 of the pre-registered protocol, the
-exploratory stages S4x and S4y and the perturbation test done; the S8 analysis plan
-is written (journal, 22 November); the exploratory checks of the pre-submission
-review are done (802.11 checks, transfer checks, seed-0 prediction dump, clean-period
-alarms, taxonomy and attribution robustness, announcement-level transfer, F-sem+).
-S8 statistics done: after Holm, none of the six confirmatory hypotheses is supported
-([`results/S8_statistics.json`](results/S8_statistics.json)). The paper's figures and
-hypothesis table are drawn from the result files only
-([`results/FIG_figures.json`](results/FIG_figures.json), [`results/FIG_labels.json`](results/FIG_labels.json));
-the transfer figure applies the in-domain rule of the S8 plan to all frames, as RV4 does.
-The findings below are being reworded with the final numbers._
+_Status (4 December 2026): all stages of the pre-registered protocol (S0–S8) and the
+exploratory analyses of the pre-submission review are complete. A preprint is in
+preparation. Every number below is read from a file in [`results/`](results/), which
+records the git commit, the package versions and the SHA-256 of its inputs._
 
-**New since 21 November** (exploratory; details in [`docs/journal.md`](docs/journal.md);
-they will be folded into the findings below when these are reworded):
+## Summary
 
-- **The rogue APs announce different security profiles** ([`results/RV2_pcap.json`](results/RV2_pcap.json)).
-  The legitimate AP announces WPA2-Enterprise. The Rogue_AP rogue AP clones its BSSID
-  but announces WPA2-Personal. The Evil_Twin rogue AP first announces an open
-  network, then WPA2-Enterprise with TKIP as group cipher.
-- **The labels leave out part of the attacks** ([`results/RV2_awid3.json`](results/RV2_awid3.json)):
-  in Rogue_AP, 62,456 deauthentication frames sent from the attacker's position;
-  454 rogue announcements in Rogue_AP and 772 in Evil_Twin.
-- **The AWID3 CSV files were written in two styles** ([`results/RV3_file_format.json`](results/RV3_file_format.json)):
-  the clock in whole seconds or with 6 decimals, integers written `1` or `1.0`. Every
-  file of the attack windows has whole seconds, so the rules R3 and R5 cannot be read
-  on AWID3, and the rule R2 was corrected (deviation 12).
-- **The transfer failure is not a prevalence effect** ([`results/RV4_transfer.json`](results/RV4_transfer.json)):
-  corrected for chance, the gap of every F-all model kept is 0.94-1.00.
-- **The signal-strength field is encoded in text order** (`-10`, `-100`, ..., `-99`),
-  not in the order of signal strength (Spearman 0.37), so a split on it is not a
-  threshold on signal strength.
-- **The one transfer that works** (LR on F-chatz, AWID3 to AWID2 announcements,
-  PR-AUC 0.88 against 0.016 by chance) rests mostly on frame length.
-- **The random-split advantage on Evil_Twin lies in blocks 3-4** ([`results/RV5_predictions.json`](results/RV5_predictions.json)).
-  Compared on the same frames, block by block, the random split and the blocked
-  protocol give PR-AUCs within 0.02 on blocks 0-2 in all 20 configurations; these blocks
-  hold 98% of the attack frames, mostly the victims' data frames. 13 configurations
-  gain on blocks 3-4 (up to 0.24), where the attack frames are mostly announcements.
-  The F-sem models gain nothing.
-- **The F-sem models do not tell a rogue announcement from a legitimate one**: on
-  announcements their PR-AUC (0.30-0.47 on Evil_Twin) is close to the share of rogue
-  frames among them (0.30-0.44), what a random ranking gives.
-- **Most "false alarms" before the Evil_Twin attack are the rogue AP** ([`results/RV6_clean_alarms.json`](results/RV6_clean_alarms.json)).
-  The rogue AP already sends 72 frames, labelled Normal, in the period used to count
-  false alarms. Of the 1,592 alarms raised there by the F-all models, 1,277 (80%) are
-  these frames; without them, the false-alarm rate of RF and XGB is about zero.
-- **The artefact share depends on the attribution method, not the conclusion** ([`results/RV7_taxonomy_attribution.json`](results/RV7_taxonomy_attribution.json)).
-  On the same decision trees, TreeSHAP gives the artefact family 0.80-0.90 where the
-  path method used in S4 gives 0.99, mostly because it credits frame length more. Under
-  both methods and under three alternative taxonomies, artefacts stay the largest family
-  of every F-all model, far above the 0.25 threshold.
-- **Pairing the same kind of attack does not rescue transfer** ([`results/RV8_announcement_transfer.json`](results/RV8_announcement_transfer.json)).
-  AWID3 Rogue_AP and AWID2 evil_twin are both rogue APs that clone the legitimate BSSID
-  and are labelled on their announcements. Trained on the announcements of one dataset,
-  1 of 40 detectors finds the rogue announcements of the other; 23 give the target
-  frames almost a single score, so their PR-AUC equals the share of rogue frames.
-- **Four 802.11 consistency features change both pictures** ([`results/RV9_fsem_plus.json`](results/RV9_fsem_plus.json)).
-  Added to the semantic fields, they compare each announcement with the earlier ones of
-  the same network: security profile change for the same SSID, TSF clock going back and
-  sequence-number gap for the same BSSID, and the MFPC bit. In-domain, the semantic model
-  goes from 0.32-0.48 to 1.00 on Rogue_AP and from 0.41-0.53 to 0.78-0.99 in the last
-  two Evil_Twin blocks. Between Rogue_AP and AWID2, 3 of 4 models transfer (up to 0.92).
-  Exploratory, seed 0; on Rogue_AP the models also learn that only beacons are labelled.
+Machine-learning detectors of Evil Twin and rogue access point (AP) attacks trained on
+the public AWID datasets commonly report detection scores of 98–100%. This repository
+contains a pre-registered audit of what such detectors learn on the AWID3 Rogue_AP and
+Evil_Twin captures: the attack itself, artefacts of the capture, the published
+labelling rule, or fields under the attacker's control. The labels are shown to coincide
+with the published Wireshark filters (Cohen's κ = 1.000 and 0.996). Five model families
+are evaluated under a temporally blocked protocol on feature sets defined by the
+published filters and by a field-level taxonomy, with attribution, ablation, a random-split comparison, transfer
+between AWID3 and AWID2, a rule baseline and an oversampling probe. After Holm
+correction over the six confirmatory hypotheses, none is supported. The exploratory
+analyses locate the sources of the reported scores: label omissions, a random-split
+advantage confined to the blocks dominated by AP announcements, attribution that does
+not reflect ablation cost, a transfer failure that is not a prevalence effect, and a
+common data-cleaning step that removes the 802.11 field separating rogue from
+legitimate beacons. The repository also provides an evaluation checklist for Wi-Fi
+intrusion detection derived from these results.
 
----
+## Research questions
 
-## Why this research
+- **RQ1 – Label provenance.** Do the published filters reproduce the AWID3 labels, and
+  do detectors learn the filter?
+- **RQ2 – Reliance and evaluation protocol.** How much do detectors rely on capture
+  artefacts, and does a random frame-level split inflate performance and reliance?
+- **RQ3 – Transfer.** Does reliance on artefacts predict the loss of performance between
+  AWID3 and AWID2, and do semantic features or a rule baseline transfer better?
+- **RQ4 – Imbalance.** Does SMOTE improve detection, or only the reported numbers?
 
-An **Evil Twin** is a fake Wi-Fi access point that copies the name (SSID), and
-sometimes the hardware address (BSSID), of a real one, so that devices connect
-to it instead. IoT devices are an easy target: they reconnect automatically to
-known networks and have no screen to warn anyone.
+## Design
 
-Machine-learning detectors of Evil Twin and Rogue AP attacks trained on the
-public AWID datasets report 98-100% detection. This project asks **what these
-detectors actually learn**:
+- **Data.** AWID3 Rogue_AP (1,973,185 frames) and Evil_Twin (3,778,679 frames); AWID2
+  reduced attack-level subsets for transfer.
+- **Taxonomy.** Each of the 253 fields is assigned to one family: semantic 802.11
+  evidence (S), capture artefact (A), attacker-controllable (C) or ambiguous (U).
+  Annotation was performed independently by three instances of a large language model
+  configured as 802.11 experts, with a majority vote, and reviewed and validated by the
+  author (deviation 2).
+- **Feature sets.** F-all (all usable fields), F-noFV (without the filter fields),
+  F-noA (without family A), F-sem (family S only) and F-chatz (the 16 expert features of
+  Chatzoglou et al., 2022).
+- **Models.** Logistic regression (LR), decision tree (DT), random forest (RF), XGBoost
+  (XGB) and a multilayer perceptron (MLP); seeds 0–4.
+- **Evaluation.** The attack window is divided into five consecutive blocks, each held
+  out in turn, with 10,000 frames purged on each side of the test block (blocked
+  protocol). A stratified random 80/20 frame-level split of the same window serves as
+  the comparison for H2b. The primary metric is PR-AUC.
+- **Statistics (S8).** One value per configuration (mean over blocks, then over seeds;
+  deviation 11); block-bootstrap confidence intervals on the seed-0 predictions; one
+  p-value per hypothesis; Holm correction over {H1c, H2a, H2b, H3a, H3b, H4}, α = 0.05.
+  A hypothesis is supported only if its adjusted p-value is below 0.05 and every
+  registered threshold holds.
 
-- **the attack itself**, that is, real 802.11 evidence that a fake AP is present;
-- **capture artefacts**: frame counters, timestamps and addresses that belong
-  to one recording in one lab;
-- **the labelling rule**: AWID3 publishes the Wireshark filter of each attack,
-  based on frame-number ranges, frame lengths and the attacker's address;
-- or **fields the attacker sets**, such as beacon length or transmit power.
+The hypotheses, thresholds and analysis plan were frozen in
+[`docs/protocol_v0.3.md`](docs/protocol_v0.3.md) (git tag `prereg-v0.3`) before any
+model was trained. Every later decision is dated in [`docs/journal.md`](docs/journal.md)
+and marked as taken before or after the results it concerns.
 
-If a detector relies on anything but the first, its 99% says little about a
-real network.
+## Confirmatory results
 
-## The idea
+| | Hypothesis | Result | p | Holm p | Verdict |
+|---|---|---|---|---|---|
+| H1a | The published filters reproduce the labels (κ ≥ 0.80) | κ = 1.000 (Rogue_AP), 0.996 (Evil_Twin) | – | – | Supported (threshold criterion) |
+| H1b | A depth-3 tree on the filter fields reaches ≥ 0.95 of the best model | Ratio 0.999 (Rogue_AP), 0.91 (Evil_Twin) | – | – | Supported for Rogue_AP only (threshold criterion) |
+| H1c | Removing the filter fields costs ≥ 20% in ≥ 3 of 5 families | 1 family qualifies (Rogue_AP), 3 (Evil_Twin) | 1 | 1 | Not supported |
+| H2a | Median ARS ≥ 0.25 and removing family A costs ≥ 10% in ≥ 3 of 5 families | Median ARS 0.67 and 0.69; 1 family qualifies per capture | 1 | 1 | Not supported |
+| H2b | A random split yields higher PR-AUC and higher ARS | Evil_Twin PR-AUC 0.998 vs 0.881 (p = 9.5 × 10⁻⁷); no difference on Rogue_AP (p = 0.90) or in ARS (p = 0.50, 0.63) | 0.903 | 1 | Not supported |
+| H2c | The ranking of the four families is stable across seeds (τ ≥ 0.6) | τ = 0.82–1.00 and 0.83–1.00 | – | – | Descriptive; stability to the learner's random state only |
+| H3a | Source ARS correlates positively with the transfer gap G | ρ = 0.31 (95% CI −0.03 to 0.67) | 0.065 | 0.325 | Not supported |
+| H3b | F-sem models and the rule baseline transfer better than F-all models | F-sem: median G 0.63 vs 0.97; rule part p = 0.002 (exploratory, deviation 9) | 0.053 | 0.316 | Not supported |
+| H4 | SMOTE raises PR-AUC and ARS without reducing the transfer gap | (i) p = 0.63; (ii) holds, mean ΔG 0.007 (95% CI −0.005 to 0.027); (iii) p = 0.88 | 0.875 | 1 | Not supported |
 
-```
-AWID3 capture ──> label provenance: do the published filters reproduce the labels?      (RQ1)
-              ──> detectors trained on 4 field sets:
-                    all fields | no artefacts | 802.11 semantics only | 16 fields from the literature
-                  └─> which fields carry the decision? attribution + ablation           (RQ2)
-              ──> transfer AWID3 <-> AWID2                                              (RQ3)
-              ──> does SMOTE improve detection, or only the reported numbers?           (RQ4)
-```
+Source: [`results/S8_statistics.json`](results/S8_statistics.json). "Not supported"
+means that the registered test did not reach its criterion; it is not evidence for the
+opposite claim. The composite rules (three-of-five families, intersection over
+captures and parts) were fixed in the S8 plan of 22 November, after the S3 and S4 counts
+were known; with fewer than three qualifying families they return p = 1 and cannot
+turn a failed count into support. With four pairs, the smallest attainable one-sided
+p-value for H4 (i) and (iii) is 0.0625, so H4 could not be supported under this design.
+Excluding the ambiguous family U from the ARS changes no verdict (median ARS 0.74 and
+0.82).
 
-Every one of the 253 fields of the capture is classified as **S** (802.11
-semantics), **A** (capture artefact), **C** (controllable by the attacker) or
-**U** (ambiguous or outside 802.11). The hypotheses, thresholds and analysis
-plan were frozen before any experiment in
-[`docs/protocol_v0.3.md`](docs/protocol_v0.3.md) (git tag `prereg-v0.3`).
-Analyses added afterwards are labelled exploratory.
+## Exploratory results
 
-## What was done
+These analyses were added after the protocol was frozen; each was described in the
+journal before it was run. They are reported as exploratory and are not part of the
+Holm family.
 
-1. **Inventory** of the AWID3 Rogue_AP and Evil_Twin captures (5.7 million frames).
-2. **Label provenance**: agreement between the published filters and the labels.
-3. **Feature taxonomy**: 253 fields classified S/A/C/U by three blind annotators
-   (instances of a large language model configured as expert annotators),
-   majority vote, then checked and validated by me.
-4. **Blocked evaluation**: the attack period is cut into 5 consecutive blocks,
-   each held out in turn with a 10,000-frame gap, instead of the random
-   frame-level split used in most published work.
-5. **Detectors**: logistic regression, decision tree, random forest, XGBoost and
-   a small neural network, 5 seeds each, on the 4 field sets.
-6. **Reliance**: attribution by feature family (SHAP and path contributions),
-   permutation importance, and retraining without each family.
+**Label provenance and label quality**
 
-## What we found so far
+- In Rogue_AP, all 1,310 attack frames are 263-byte beacons of an AP that clones the
+  SSID and BSSID of the legitimate AP, whose beacons are 342–343 bytes. Beacon length
+  alone recovers the label.
+- The labels omit part of the attack: 62,456 unprotected deauthentication frames
+  transmitted from the attacker's position in Rogue_AP, 454 rogue announcements in
+  Rogue_AP, and 772 rogue announcements in Evil_Twin (564 probe responses and 208
+  beacons) ([`results/RV2_awid3.json`](results/RV2_awid3.json), [`results/S1c_label_diagnostics.json`](results/S1c_label_diagnostics.json)).
+- The Evil_Twin class consists mainly of the victims' post-association data traffic
+  (95.9% QoS data frames).
+- The rogue APs announce security profiles that differ from the legitimate
+  WPA2-Enterprise AP: WPA2-Personal in Rogue_AP; an open network, then WPA2-Enterprise
+  with TKIP as group cipher, in Evil_Twin ([`results/RV2_pcap.json`](results/RV2_pcap.json)).
 
-**1. The labels are the published filters.** The filters reproduce the labels
-with Cohen's kappa = 1.000 (Rogue_AP) and 0.996 (Evil_Twin). On Rogue_AP, every
-attack frame is a 263-byte beacon of a fake AP that clones the real one; real
-beacons are 342-343 bytes. On Evil_Twin, 143 fake beacons are labelled as normal
-traffic, and the detectors flag them anyway.
+**Evaluation protocol**
 
-**2. Detectors do not need the labelling rule, nor the artefacts, to score well.**
-Removing the filter fields, or all capture artefacts, barely changes the scores
-of the strongest models. The information is present in several redundant fields.
+- The random-split advantage on Evil_Twin is confined to blocks 3–4. On blocks 0–2,
+  which hold 98% of the attack frames (mostly the victims' data frames), random and
+  blocked PR-AUC differ by less than 0.02 in all 20 configurations; in 13 of them the
+  advantage is concentrated in blocks 3–4, where attack frames are mainly announcements,
+  and reaches 0.24
+  ([`results/RV5_predictions.json`](results/RV5_predictions.json)).
+- In the clean pre-attack period used to count false alarms, the Evil_Twin rogue AP
+  already transmits 72 frames labelled Normal. They account for 1,277 of the 1,592
+  alarms of the F-all models (80%); without them, the false-alarm rate of RF and XGB is
+  close to zero ([`results/RV6_clean_alarms.json`](results/RV6_clean_alarms.json)).
+- The AWID3 CSV files use two formats (timestamps in whole seconds or to six decimals;
+  integers written `1` or `1.0`). Within the attack windows, timestamps are in whole
+  seconds, so the one-second conditions of rules R3 and R5 cannot be evaluated on AWID3
+  ([`results/RV3_file_format.json`](results/RV3_file_format.json); deviation 12).
 
-**3. With the 802.11 fields that survive the usual cleaning, a fake beacon cannot
-be told from a real one.**
+**Attribution and reliance**
 
-| PR-AUC, blocked evaluation, mean of 5 models | Rogue_AP | Evil_Twin |
+- Attribution assigns most of the decision to capture artefacts, while removing them
+  costs little. The share depends on the evaluation sample: on the usual sample,
+  dominated by normal frames, beacon length receives 0.4% of the attribution of the
+  decision tree; restricted to beacons, it receives 53%
+  ([`results/S4x_field_detail.json`](results/S4x_field_detail.json)).
+- The artefact share depends on the attribution method but not the conclusion: on the
+  same decision trees, TreeSHAP assigns 0.80–0.90 to family A where path contributions
+  assign 0.99. Under both methods and three alternative taxonomies, family A remains the
+  largest family of every F-all model ([`results/RV7_taxonomy_attribution.json`](results/RV7_taxonomy_attribution.json)).
+- On the semantic fields retained by the cleaning step, rogue and legitimate beacons
+  are not separable: F-sem reaches PR-AUC 0.32–0.48 per block on Rogue_AP, and on
+  Evil_Twin announcements a PR-AUC (0.30–0.47) close to the share of rogue frames
+  (0.30–0.44).
+- Removing columns that are more than 99% empty, a common cleaning step also applied
+  here, removes the fields that exist only in management frames, among them the
+  management-frame-protection capability bit (`wlan.rsn.capabilities.mfpc`), which
+  separates rogue from legitimate beacons in both captures
+  ([`results/S4y_beacon_fields.json`](results/S4y_beacon_fields.json)).
+
+**Robustness to the attacker**
+
+- Replacing the length and received signal strength of the recorded rogue beacons by
+  values of legitimate beacons, without retraining, reduces the share of rogue beacons
+  flagged by tree models on F-chatz and F-noA from 97–100% (Rogue_AP) and 39–99%
+  (Evil_Twin) to 0%. On F-all, DT and XGB still flag 81% and 73% of the Evil_Twin rogue
+  beacons through the rogue BSSID, which the Rogue_AP attacker shows can be cloned
+  ([`results/S4p_perturbation.json`](results/S4p_perturbation.json)).
+
+**Transfer between AWID3 and AWID2**
+
+- On F-all, F-noA and F-chatz, models with an in-domain PR-AUC above 0.5 lose 91–100%
+  of it in transfer (G = 0.91–1.00). Corrected for chance, every F-all configuration retained has Gc =
+  0.94–1.00: the failure is not a prevalence effect
+  ([`results/RV4_transfer.json`](results/RV4_transfer.json)).
+- The signal-strength field is encoded in lexicographic order (`-10`, `-100`, …, `-99`)
+  rather than in order of signal strength (Spearman ρ = 0.37 between the two), so a
+  split on it is not a threshold on signal strength.
+- Restricting transfer to the announcements of two attacks of the same kind (AWID3
+  Rogue_AP and AWID2 evil_twin, both cloning the legitimate BSSID) does not restore
+  transfer: 1 of 40 detectors transfers, and 23 assign almost a single score to all
+  target frames ([`results/RV8_announcement_transfer.json`](results/RV8_announcement_transfer.json)).
+- Four 802.11 consistency features (change of security profile for the same SSID,
+  TSF clock regression and sequence-number gap for the same BSSID, MFPC bit) added to
+  the semantic fields (F-sem+) raise the in-domain PR-AUC from 0.32–0.48 to 1.00 on
+  Rogue_AP and from 0.41–0.53 to 0.78–0.99 on the last two Evil_Twin blocks; 3 of 4
+  models transfer between Rogue_AP and AWID2 (PR-AUC up to 0.92). These results come from
+  seed 0 only, and on Rogue_AP the models also learn that only beacons carry the attack
+  label ([`results/RV9_fsem_plus.json`](results/RV9_fsem_plus.json)).
+- The untrained rule baseline, calibrated on one minute of normal traffic of the
+  target, reaches PR-AUC 0.54 on AWID2, where F-all models trained on AWID3 remain
+  below 0.07; rule R2 (security-profile mismatch) flags every rogue announcement in
+  AWID3 ([`results/S6_rules.json`](results/S6_rules.json)).
+
+**Oversampling**
+
+- Under strong imbalance (AWID2), SMOTE lowers the in-domain PR-AUC of RF from 0.997
+  (no treatment) to 0.910; descriptive ([`results/S7_smote.json`](results/S7_smote.json)).
+
+## Prior knowledge and contribution of this study
+
+| Topic | Prior knowledge | This study |
 |---|---|---|
-| All fields | 0.99 | 0.92 |
-| Without capture artefacts | 0.95 | 0.91 |
-| 802.11 semantic fields only | 0.43 | 0.77 |
+| Shortcut learning and spurious correlations | Documented in machine learning (Geirhos et al., 2020) and in machine learning for security (Arp et al., 2022) | Measured at the 802.11 frame level for Evil Twin and rogue AP detection, with a pre-registered protocol |
+| Label provenance of AWID3 | Labels and Wireshark filters published with the dataset (Chatzoglou et al., 2021); agreement not reported, to the author's knowledge | Agreement quantified (κ = 1.000, 0.996); label reducible to beacon length in Rogue_AP; label omissions identified |
+| Random versus temporal splits | Known source of leakage and optimistic estimates (Arp et al., 2022; Kapoor and Narayanan, 2023) | Effect quantified on AWID3 and located in the announcement-dominated blocks; not supported as a general effect after Holm |
+| Attribution as evidence of reliance | Feature attribution widely used to explain intrusion detectors | High artefact attribution (median ARS 0.67–0.69) with small ablation cost; dependence on the evaluation sample and on the attribution method |
+| Transfer between AWID versions | Loss of performance reported in earlier transferability studies (references in the protocol, Section 4) | Shown not to be a prevalence effect; not predicted by artefact reliance; not restored at the announcement level; partly restored by consistency features (exploratory) |
+| Data cleaning | Removal of nearly empty columns is a common preprocessing step | Shown to remove the management-frame-protection field that separates rogue from legitimate beacons |
+| Oversampling | SMOTE is used in published intrusion-detection pipelines; its effect on transfer and artefact reliance not evaluated for this setting (protocol, Section 3) | No gain over class weighting on these captures; loss of PR-AUC under strong imbalance |
 
-On Evil_Twin, the semantic fields still detect the victims' data traffic (the
-fake AP is open, so their data is not encrypted), but not the fake beacons.
-The cleaning rule matters here: see finding 4.
+## Recommendations for evaluating Wi-Fi intrusion detectors
 
-**4. What separates fake beacons from real ones** (exploratory). Comparing every
-field of the capture on beacons only, rogue and legitimate beacons differ in:
+Derived from the results above (contribution C3 of the protocol). The status of the
+supporting evidence is given in brackets.
 
-- length (263 against 342-343 bytes on Rogue_AP) and received signal strength;
-- the beacon's content: country code (GR against DE) and the list of
-  information elements;
-- **management frame protection**: the legitimate AP advertises it in its RSN
-  element (`wlan.rsn.capabilities.mfpc` = 1), the rogue AP does not (0, or no
-  RSN element at all).
-
-The last one is real 802.11 security evidence. But fields that exist only in
-management frames are empty in 99.6% of the rows, and the usual rule that
-drops columns more than 99% empty, which this study also applied, removes them.
-All of these differences are set by the attacker's configuration: a better
-equipped attacker could copy them.
-
-**5. Random splits inflate the scores.** On Evil_Twin, the mean PR-AUC of the 84
-runs of S4 rises from 0.898 with the blocked evaluation to 0.998 with a random
-split. The 84 runs are 5 model families x 4 field sets x 5 seeds (1 seed for the
-deterministic logistic regression); the score of a blocked run is the mean of its
-5 test blocks. Source: [`results/S4_reliance.json`](results/S4_reliance.json),
-entry `H2b`. S8 recomputes this comparison with one value per model and field set
-(journal, 22 November).
-
-**6. Attribution shows where a model looks, not what it depends on.** Most of
-the attribution goes to capture artefacts, yet removing them costs less than
-10%. On a sample made mostly of normal frames, attribution rewards the fields
-that sort the bulk of the traffic (frame type, addresses), not the field that
-settles the decision: restricted to beacons, the share of beacon length rises
-from 0.4% to 53% (exploratory).
-
-**7. A slightly more careful attacker goes unnoticed** (exploratory). The trained
-models receive the real fake beacons, but with the length and the signal strength
-copied from real beacons. Tree models trained on the 16 features of the
-literature, or on all non-artefact fields, then flag none of them (from 97-100%
-on Rogue_AP and 39-99% on Evil_Twin), and rank them no better than chance. On
-Rogue_AP the length alone is enough. Evil_Twin models that see all fields still
-flag them through the fake AP's hardware address, which the attacker could clone
-as well.
-
-**8. Detectors do not transfer between datasets.** Trained on AWID3 and tested
-on AWID2, or the reverse, detectors that score 0.93-1.00 within a dataset drop
-to near chance, for every field set including the 16 published features. The
-beacon-length shortcut takes different values in each dataset. One semantic
-rule does carry over: unencrypted frames among encrypted normal traffic.
-
-**9. Five simple rules do better on a new network than models trained
-elsewhere.** Calibrated on one minute of normal traffic, with no training, the
-rules of the protocol flag every fake announcement in AWID3 through the security
-profile the fake AP announces, and reach PR-AUC 0.54 on AWID2, where models
-trained on AWID3 stay below 0.07. They see only the beacons, not the victims'
-data.
-
-**10. SMOTE does not help here.** Oversampling the attack class in the training
-data does not raise the scores, which are already at their ceiling, does not
-increase reliance on artefacts, and leaves the transfer gap unchanged. Where the
-imbalance is strongest (AWID2), it lowers the random forest's score from 0.997
-to 0.910.
-
-### Hypotheses: outcome so far
-
-| | Hypothesis | Outcome |
-|---|---|---|
-| H1a | The published filters reproduce the labels | **Supported** for both attacks |
-| H1b | A depth-3 tree on the filter fields matches the best model | **Supported** for Rogue_AP, **not** for Evil_Twin |
-| H1c | Removing the filter fields costs >= 20% | **Not supported** (other fields carry the same information) |
-| H2a | Detectors rely on artefacts | **Not supported**: high attribution, but small ablation cost |
-| H2b | Random splits inflate scores and artefact reliance | **Partly**: scores inflated on Evil_Twin, artefact share not |
-| H2c | The ranking of field families is stable | **Supported** |
-| H3a | The more a detector relies on artefacts, the worse it transfers | **Not supported**: nearly every detector fails to transfer |
-| H3b | Semantic fields and a rule baseline transfer better than all fields | **Partly**: F-sem not significant (p = 0.053); the untrained rules beat the transferred models (p = 0.002), before Holm |
-| H4 | SMOTE improves scores but not transfer | **Not supported**: no gain in score (already at ceiling) nor in artefact share; transfer gap unchanged |
-
-Multiple-testing correction (Holm) is applied at the end, across the
-confirmatory family. Details and every number: [`RESULTS.md`](RESULTS.md).
-
-## What it means, for now
-
-High scores on AWID3 Evil Twin and Rogue AP can be reached without detecting the
-attack: from the labelling rule, from capture artefacts, or from details the
-attacker controls. A fake access point that copies the length and signal
-strength of the real one goes unnoticed by these detectors. Meanwhile, the one
-802.11 field that does separate fake from real beacons in these captures is
-discarded by a common cleaning step.
+1. **Audit label provenance before training.** Compare the labels with any published
+   labelling rule, and report the score of a shallow model restricted to the rule's
+   fields as a baseline [H1a, H1b; confirmatory].
+2. **Use temporally blocked evaluation with a purge gap, and report results per block.**
+   Aggregate random-split scores can hide where an advantage comes from [H2b; RV5,
+   exploratory].
+3. **Report results per frame type or sub-task.** An aggregate PR-AUC of 0.99 can hide
+   chance-level detection of rogue announcements [RV5, exploratory].
+4. **Confirm attribution by ablation, and state the evaluation sample.** Attribution
+   indicates where a model looks, not what it requires [H2a; S4x, RV7].
+5. **Check columns removed by missingness thresholds against the protocol
+   specification.** Fields that exist only in management frames are nearly empty over a
+   whole capture [S4y, exploratory].
+6. **Verify the clean reference period.** Unlabelled attack traffic in the period used
+   to count false alarms inflates the false-alarm rate [RV6, exploratory].
+7. **Report transfer with a chance-corrected gap, and exclude configurations that fail
+   in-domain** [RV4, exploratory].
+8. **Test robustness to attacker-controlled fields** by substituting the values of
+   legitimate frames [perturbation test, exploratory].
+9. **Include an 802.11 rule baseline** based on consistency between announcements of
+   the same network [S6; H3b rule part, exploratory].
+10. **Apply oversampling within the training folds only, and compare it with class
+    weighting** [H4; S7].
 
 ## Limitations
 
-- **One attack run per class** in AWID3, recorded in one lab.
-- **Taxonomy**: the S/A/C/U classes are a judgement; some fields are both a lab
-  artefact and an attacker's choice (for example the BSSID).
-- **Attribution methods**: path contributions for trees are not exact Shapley
-  values (deviation 6 in the journal).
-- **One attack configuration per capture**: the differences in beacon content
-  and protection capability come from how this attacker set up the fake AP.
-- **Perturbation in feature space**: the fake beacons are recorded frames whose
-  field values are replaced, not a new capture of a modified attack. Matching
-  the signal strength assumes the attacker can reach the legitimate level at the
-  sensor, by power or position.
-- **Preliminary numbers**: Holm correction (S8) not yet applied.
-- **Imbalance probe**: the cap of 100,000 normal rows per training set already balances most AWID3 Evil_Twin training sets, so SMOTE was tested mainly on Rogue_AP and AWID2.
+- **One attack run per class**, recorded in one laboratory per dataset; no IoT device
+  traffic is present in AWID.
+- **Taxonomy.** The S/A/C/U assignment is a judgement; some fields are both a capture
+  artefact and an attacker's choice (for example the BSSID). The blind human
+  re-annotation of a 76-field sample could not be carried out (deviation 13).
+- **Attribution.** Path contributions for DT and RF are not exact Shapley values
+  (deviation 6); RV7 shows that the conclusion holds under TreeSHAP.
+- **Perturbation in feature space.** The rogue beacons are recorded frames whose field
+  values are replaced, not a new capture of a modified attack.
+- **Statistical power.** Several confirmatory tests rest on few units (10 pairs for
+  H3b, 4 pairs for H4), and the seeds change only the learner's random state.
+- **Imbalance probe.** The cap of 100,000 normal rows per training set (deviation 4)
+  already balances most AWID3 Evil_Twin training sets; oversampling before the split,
+  as in some published work, was not tested.
+- **Published pipelines** were not reproduced on their own code; this is planned after
+  the preprint.
 
-## Next steps
+## Deviations from the protocol
 
-- Paper (S8): rewording of the findings with the final numbers, then the preprint.
-- After the preprint: reproduction of published AWID3 pipelines (Ahmad et al.
-  2025, Solpan et al. 2026) on their own code.
-
-## Progress
-
-| Stage | Question | Status |
-|---|---|---|
-| S0 | Data inventory | Done |
-| S1 | H1a - label provenance | Done |
-| S2 | Feature taxonomy | Done |
-| S2b | Feature matrices | Done |
-| S3 | H1b, H1c - labelling rule | Done (re-run with corrected folds) |
-| S4 | H2a-c - reliance on artefacts | Done |
-| S4x | Which single fields decide (exploratory) | Done |
-| - | Perturbation test (exploratory) | Done |
-| - | Reproduction of published pipelines (exploratory) | After the preprint |
-| S5 | H3a - transfer AWID3 <-> AWID2 | Done |
-| S6 | H3b - rule baseline | Done |
-| S7 | H4 - imbalance probe | Done |
-| - | 802.11 checks on the raw captures (exploratory) | Done; in the journal, to be reported in RESULTS.md |
-| S8 | Statistics, figures, paper | Statistics and figures done (4 December); paper in preparation |
+Thirteen deviations are recorded in [`docs/journal.md`](docs/journal.md), each dated and
+marked as decided before or after the results it concerns. Those that bear on the
+confirmatory tests are: deviation 8 (ARS part of H2b extended to F-chatz), deviation 9
+(rule part of H3b tested on transfer PR-AUC and treated as exploratory), deviation 10
+(F-sem built from the raw semantic fields only, without the derived per-BSSID features
+specified in the protocol), deviation 11 (one unit per configuration instead of
+per seed) and deviation 12 (correction of rule R2 for integers written `1.0`).
 
 ## Quick start
 
@@ -335,7 +319,7 @@ python scripts/26_label_figures.py
 
 The whole pipeline takes more than a day on a laptop CPU. The long stages can be
 stopped and restarted: finished runs are kept. [`RUNBOOK.md`](RUNBOOK.md) gives the
-output and the run time of every command, as I ran them.
+output and the run time of every command as run for this study.
 
 ## Repository guide
 
@@ -346,9 +330,9 @@ output and the run time of every command, as I ran them.
 | `src/` | Shared code |
 | `configs/paths.yaml` | Data locations, relative to the repository root |
 | `results/` | Machine-generated results behind every number (git commit, package versions, input SHA-256) |
-| `figures/` | Figures |
+| `figures/` | Label-structure figures of stage S1d (the paper's figures are produced by `scripts/25_figures.py` and `scripts/26_label_figures.py`) |
 | `tests/` | Unit tests on synthetic data (folds, frame-field helpers) |
-| [`RESULTS.md`](RESULTS.md) | Results in detail |
+| [`RESULTS.md`](RESULTS.md) | Results by stage, confirmatory and exploratory |
 | [`RUNBOOK.md`](RUNBOOK.md) | Every command, in order |
 
 Everything runs on a laptop CPU (8 GB of RAM).
@@ -369,6 +353,7 @@ and remain under the terms of their providers.
 
 - Chatzoglou, E., Kambourakis, G., Kolias, C. (2021). Empirical evaluation of attacks against IEEE 802.11 enterprise networks: The AWID3 dataset. *IEEE Access*, 9, 34188-34205.
 - Kolias, C., Kambourakis, G., Stavrou, A., Gritzalis, S. (2016). Intrusion detection in 802.11 networks: Empirical evaluation of threats and a public dataset. *IEEE Communications Surveys & Tutorials*, 18(1), 184-208.
+- Chatzoglou, E., Kambourakis, G., Kolias, C., Smiliotopoulos, C. (2022). Pick quality over quantity: Expert feature selection and data preprocessing for 802.11 intrusion detection systems. *IEEE Access*, 10, 64761.
 - Arp, D., et al. (2022). Dos and don'ts of machine learning in computer security. *USENIX Security Symposium*.
 - Geirhos, R., et al. (2020). Shortcut learning in deep neural networks. *Nature Machine Intelligence*, 2, 665-673.
 - Kapoor, S., Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. *Patterns*, 4(9).
