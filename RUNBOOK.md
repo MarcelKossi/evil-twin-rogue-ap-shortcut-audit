@@ -480,3 +480,25 @@ git add results
 git commit -m "S8 statistics: results"
 git push
 ```
+
+## 28. Figures and the hypothesis table
+
+| Command | Output | Time |
+|---|---|---|
+| `python scripts/25_figures.py` | `manuscript/figures/*.pdf and *.png`, `manuscript/tables/hypotheses.tex` (not tracked), `results/FIG_figures.json` | under 1 min |
+
+Reads the result files only (S3, S4, S5, S8, RV4, RV6-RV9); no model is trained. Two checks must pass:
+the Spearman rho of H3a recomputed from `S5_transfer.json` equals the S8 value, and the F-all blocked
+PR-AUC is the same in S3 and S4. The script prints "checks passed" or "CHECK FAILED".
+
+```cmd
+.venv\Scripts\activate.bat
+where python
+git status
+git add scripts/25_figures.py docs/journal.md RUNBOOK.md README.md
+git commit -m "Figures script"
+python scripts/25_figures.py
+git add results/FIG_figures.json
+git commit -m "Figures: manifest"
+git push
+```

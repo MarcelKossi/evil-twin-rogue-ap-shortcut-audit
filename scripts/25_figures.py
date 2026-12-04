@@ -1,0 +1,490 @@
+"""Figures and the hypothesis table of the paper, drawn from the result files only.
+
+No model is trained and no statistic is recomputed: every plotted value is read from
+results/*.json|csv. Two values are recomputed only as checks (they must equal the stored ones):
+the Spearman rho of H3a and the F-all blocked PR-AUC, which S3 and S4 both store.
+Configuration values follow deviation 11: mean over the 5 blocks, then over seeds.
+
+Figures (PDF for the manuscript, PNG for a quick look), in manuscript/figures/ (not tracked):
+  fig_protocol             schematic of the blocked and random protocols
+  fig_feature_sets         blocked PR-AUC of every feature set and model family (S3, S4)
+  fig_ars                  attribution shares of the four families, F-all, blocked (S4)
+  fig_attr_vs_ablation     H1c and H2a drops with their CIs, and ARS against the drop without A (S4, S8)
+  fig_random_vs_blocked    random minus blocked PR-AUC on the same frames, per block (S8)
+  fig_transfer             chance-corrected transfer gap Gc, all frames and announcements (RV4, RV8, RV9)
+  fig_ars_vs_gap           source ARS against the transfer gap G, H3a (S5, S8)
+  fig_fsem_plus            per-block PR-AUC of F-sem and F-sem+ (RV9)
+  figA_clean_alarms        Evil_Twin clean-period alarm rate with and without the rogue frames (RV6)
+  figA_saabas_treeshap     artefact share under Saabas and TreeSHAP, per fold model (RV7)
+Table: manuscript/tables/hypotheses.tex (S8).
+Manifest: results/FIG_figures.json (inputs SHA-256, outputs, checks).
+
+Usage (from the repository root):
+    python scripts/25_figures.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch, Rectangle  # noqa: E402
+from scipy.stats import spearmanr  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.utils import ROOT, run_metadata, sha256_file, write_result  # noqa: E402
+
+RES = ROOT / "results"
+FIG_DIR = ROOT / "manuscript" / "figures"
+TAB_DIR = ROOT / "manuscript" / "tables"
+INPUTS = ["S3_runs.csv", "S4_runs.csv", "S5_transfer.json", "S8_statistics.json", "RV4_transfer.json",
+          "RV6_clean_alarms.json", "RV7_taxonomy_attribution.json", "RV8_announcement_transfer.json",
+          "RV9_fsem_plus.json"]
+
+# Springer Nature widths: single column 84 mm, double column 174 mm.
+SINGLE, DOUBLE = 84 / 25.4, 174 / 25.4
+CAPTURES = {"rogue_ap": "Rogue_AP", "evil_twin": "Evil_Twin"}
+MODELS = ["LR", "DT", "RF", "XGB", "MLP"]
+ATTRIBUTED = ["LR", "DT", "RF", "XGB"]
+# Okabe-Ito colours (colour-vision safe); one colour per model family in every figure.
+MODEL_C = {"LR": "#0072B2", "DT": "#E69F00", "RF": "#009E73", "XGB": "#CC79A7", "MLP": "#56B4E9", "DT3": "#000000"}
+FAMILY_C = {"A": "#D55E00", "S": "#0072B2", "C": "#8C8C8C", "U": "#D9D9D9"}
+FAMILY_NAME = {"A": "artefact (A)", "S": "semantic (S)", "C": "context (C)", "U": "ambiguous (U)"}
+FSET_C = {"F-all": "#000000", "F-noA": "#E69F00", "F-chatz": "#56B4E9", "F-sem": "#009E73", "F-sem+": "#D55E00"}
+CAP_MARKER = {"rogue_ap": "o", "evil_twin": "s"}
+DIR_MARKER = {"AWID3->AWID2": "o", "AWID2->AWID3": "^"}
+DIR_NAME = {"AWID3->AWID2": "AWID3 → AWID2", "AWID2->AWID3": "AWID2 → AWID3"}
+INK, INK_2, GRID = "#111111", "#555555", "#E6E6E6"
+
+
+def style() -> None:
+    """Three text sizes (9, 8, 7 pt), open frame, outward ticks, embedded TrueType fonts."""
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans", "font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9,
+        "legend.fontsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
+        "axes.titleweight": "normal", "axes.titlelocation": "left",
+        "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": INK_2,
+        "axes.labelcolor": INK, "xtick.color": INK_2, "ytick.color": INK_2, "xtick.direction": "out",
+        "ytick.direction": "out", "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+        "lines.linewidth": 1.0, "legend.frameon": False, "axes.grid": False,
+        "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.dpi": 400, "savefig.bbox": "tight",
+        "savefig.pad_inches": 0.02, "figure.dpi": 100,
+    })
+
+
+def letter(ax, text: str, dx: float = -0.12, dy: float = 1.04) -> None:
+    ax.text(dx, dy, text, transform=ax.transAxes, fontsize=10, fontweight="bold", va="bottom", ha="right")
+
+
+def read_json(name: str) -> dict:
+    return json.loads((RES / name).read_text(encoding="utf-8"))
+
+
+def config_mean(df: pd.DataFrame, keys: list[str], col: str = "pr_auc") -> pd.Series:
+    """Deviation 11: mean over blocks within a seed, then mean over seeds."""
+    return df.groupby(keys + ["seed"])[col].mean().groupby(level=keys).mean()
+
+
+# ---------------------------------------------------------------- figures
+def fig_protocol():
+    """Schematic, not to scale. Rows: blocked protocol (test block B2), random protocol."""
+    fig, ax = plt.subplots(figsize=(DOUBLE, 2.5))
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+    pre1, w0, w1 = 0.28, 0.28, 0.90
+    clean0 = pre1 - 0.07
+    blocks = np.linspace(w0, w1, 6)
+    k, h = 2, 0.15
+    train_c, test_c, val_c, clean_c, unused_c = "#BFD7EA", "#D55E00", "#E69F00", "#009E73", "#EDEDED"
+
+    def box(x0, x1, y, color, label=None, text_color=INK):
+        ax.add_patch(Rectangle((x0, y), x1 - x0, h, facecolor=color, edgecolor="white", linewidth=0.8))
+        if label:
+            ax.text((x0 + x1) / 2, y + h / 2, label, ha="center", va="center", fontsize=7, color=text_color)
+
+    def purge(x, y):
+        ax.add_patch(Rectangle((x - 0.006, y), 0.012, h, facecolor="white", edgecolor=INK_2, hatch="//////",
+                               linewidth=0.3))
+
+    # blocked protocol
+    yb = 0.56
+    ax.text(0, yb + h + 0.13, "Blocked protocol (test block $B_2$ shown; each of $B_0, \\dots, B_4$ is tested in turn)",
+            fontsize=9, ha="left", va="bottom")
+    box(0, clean0, yb, train_c, label="before the window")
+    box(clean0, pre1, yb, clean_c, label="clean", text_color="white")
+    for j in range(5):
+        c, tc = (test_c, "white") if j == k else (val_c, INK) if j == k + 1 else (train_c, INK)
+        box(blocks[j], blocks[j + 1], yb, c, label=f"$B_{j}$", text_color=tc)
+    box(w1, 1.0, yb, unused_c, label="unused")
+    for x in (blocks[k], blocks[k + 1], clean0, pre1):
+        purge(x, yb)
+    ax.plot([w0, w0, w1, w1], [yb + h + 0.02, yb + h + 0.05, yb + h + 0.05, yb + h + 0.02], color=INK_2, lw=0.6)
+    ax.text((w0 + w1) / 2, yb + h + 0.055, "attack window $W$, cut into 5 consecutive blocks",
+            ha="center", va="bottom", fontsize=7, color=INK_2)
+
+    # random protocol
+    yr = 0.10
+    ax.text(0, yr + h + 0.05, "Random protocol (stratified 80/20 split of the window)", fontsize=9, ha="left",
+            va="bottom")
+    box(0, clean0, yr, train_c, label="before the window")
+    box(clean0, pre1, yr, clean_c, label="clean", text_color="white")
+    for x in (clean0, pre1):
+        purge(x, yr)
+    rng = np.random.default_rng(3)
+    edges = np.linspace(w0, w1, 61)
+    test = rng.random(60) < 0.2
+    for j in range(60):
+        ax.add_patch(Rectangle((edges[j], yr), edges[j + 1] - edges[j], h,
+                               facecolor=test_c if test[j] else train_c, edgecolor="none"))
+    box(w1, 1.0, yr, unused_c, label="unused")
+    handles = [Patch(facecolor=c, label=l) for c, l in
+               [(train_c, "training"), (val_c, "validation"), (test_c, "test"), (clean_c, "clean period"),
+                (unused_c, "not used")]] + \
+              [Patch(facecolor="white", edgecolor=INK_2, hatch="//////", linewidth=0.3, label="purge (10,000 frames)")]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.06), ncol=6, fontsize=7,
+              handlelength=1.2, columnspacing=1.0)
+    return fig, {}
+
+
+def fig_feature_sets():
+    s3, s4 = pd.read_csv(RES / "S3_runs.csv"), pd.read_csv(RES / "S4_runs.csv")
+    s4 = s4[s4["protocol"] == "blocked"]
+    a = config_mean(s3, ["capture", "feature_set", "model"])
+    b = config_mean(s4, ["capture", "feature_set", "model"])
+    check = float(np.nanmax(np.abs((a.xs("F-all", level=1) - b.xs("F-all", level=1)).to_numpy())))
+    order = ["F-filter", "F-all", "F-noFV", "F-noA", "F-chatz", "F-sem"]
+    names = order
+    vals = pd.concat([a, b[b.index.get_level_values("feature_set") != "F-all"]])
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.6), sharey=True, gridspec_kw={"wspace": 0.06})
+    offsets = dict(zip(MODELS, np.linspace(-0.24, 0.24, 5)))
+    lo = 1.0
+    for ax, (cap, cname), lt in zip(axes, CAPTURES.items(), "ab"):
+        for i, fs in enumerate(order):
+            for m in (["DT3"] if fs == "F-filter" else MODELS):
+                v = vals.get((cap, fs, m), np.nan)
+                if np.isfinite(v):
+                    lo = min(lo, v)
+                    ax.plot(i + (0 if m == "DT3" else offsets[m]), v, marker="D" if m == "DT3" else "o",
+                            ms=4.5, color=MODEL_C[m], mec="white", mew=0.4, ls="none", zorder=3)
+        ax.set_xticks(range(len(order)), names)
+        ax.set_title(cname)
+        ax.axvline(0.5, color=GRID, lw=0.8, zorder=0)
+        letter(ax, lt)
+    axes[0].set_ylabel("PR-AUC, blocked protocol")
+    axes[0].set_ylim(max(0.0, lo - 0.05), 1.02)
+    handles = [Line2D([], [], marker="D", ls="none", color=MODEL_C["DT3"], ms=4.5, label="depth-3 tree")] + \
+              [Line2D([], [], marker="o", ls="none", color=MODEL_C[m], ms=4.5, label=m) for m in MODELS]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.12), ncol=6, handletextpad=0.2)
+    return fig, {"f_all_s3_vs_s4_max_abs_diff": round(check, 6)}
+
+
+def fig_ars():
+    s4 = pd.read_csv(RES / "S4_runs.csv")
+    s4 = s4[(s4["protocol"] == "blocked") & (s4["feature_set"] == "F-all") & s4["model"].isin(ATTRIBUTED)]
+    fams = ["A", "S", "C", "U"]
+    sh = {f: config_mean(s4, ["capture", "model"], f"share_{f}") for f in fams}
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 1.75), sharey=True, gridspec_kw={"wspace": 0.08})
+    out = {}
+    for ax, (cap, cname), lt in zip(axes, CAPTURES.items(), "ab"):
+        left = np.zeros(len(ATTRIBUTED))
+        for f in fams:
+            v = np.array([sh[f][(cap, m)] for m in ATTRIBUTED])
+            ax.barh(range(len(ATTRIBUTED)), v, left=left, color=FAMILY_C[f], height=0.62, edgecolor="white", lw=0.4)
+            if f == "A":
+                for j, x in enumerate(v):
+                    ax.text(x / 2, j, f"{x:.3f}" if x > 0.99 else f"{x:.2f}", ha="center", va="center", fontsize=7, color="white")
+                out[cap] = {m: round(float(x), 4) for m, x in zip(ATTRIBUTED, v)}
+            left += v
+        ax.axvline(0.25, color=INK, lw=0.7, ls=(0, (3, 2)))
+        ax.set_xlim(0, 1.01)
+        ax.set_yticks(range(len(ATTRIBUTED)), ATTRIBUTED)
+        ax.invert_yaxis()
+        ax.set_title(cname)
+        ax.set_xlabel("share of mean |attribution|")
+        letter(ax, lt, dx=-0.08)
+    handles = [Patch(facecolor=FAMILY_C[f], label=FAMILY_NAME[f]) for f in fams] + \
+              [Line2D([], [], color=INK, lw=0.7, ls=(0, (3, 2)), label="ARS = 0.25 (H2a threshold)")]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.30), ncol=5, handlelength=1.2)
+    return fig, {"ars_per_model": out}
+
+
+def fig_attr_vs_ablation():
+    s8 = read_json("S8_statistics.json")["hypotheses"]
+    s4 = pd.read_csv(RES / "S4_runs.csv")
+    s4 = s4[(s4["protocol"] == "blocked") & (s4["feature_set"] == "F-all")]
+    ars = config_mean(s4, ["capture", "model"], "share_A")
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.5), gridspec_kw={"wspace": 0.35})
+    ax = axes[0]
+    for c, (cap, cname) in enumerate(CAPTURES.items()):
+        for j, m in enumerate(MODELS):
+            d = s8["H1c"][cap]["families"][m]
+            x = j + (-0.12 if c == 0 else 0.12)
+            ax.errorbar(x, d["drop"], yerr=[[d["drop"] - d["ci95"][0]], [d["ci95"][1] - d["drop"]]],
+                        fmt=CAP_MARKER[cap], ms=4.5, color=MODEL_C[m], mfc=MODEL_C[m] if c == 0 else "white",
+                        mew=0.9, elinewidth=0.8, capsize=0)
+    ax.axhline(0.20, color=INK, lw=0.7, ls=(0, (3, 2)))
+    ax.axhline(0, color=GRID, lw=0.8, zorder=0)
+    ax.text(2.5, 0.235, "H1c threshold", ha="center", va="bottom", fontsize=7, color=INK_2)
+    ax.set_xticks(range(5), MODELS)
+    ax.set_ylabel("relative PR-AUC drop")
+    ax.set_title("Removing the filter fields")
+    letter(ax, "a", dx=-0.16)
+    ax = axes[1]
+    for c, (cap, cname) in enumerate(CAPTURES.items()):
+        for m in ATTRIBUTED:
+            d = s8["H2a"][cap]["families"][m]
+            ax.errorbar(ars[(cap, m)], d["drop"], yerr=[[d["drop"] - d["ci95"][0]], [d["ci95"][1] - d["drop"]]],
+                        fmt=CAP_MARKER[cap], ms=4.5, color=MODEL_C[m], mfc=MODEL_C[m] if c == 0 else "white",
+                        mew=0.9, elinewidth=0.8, capsize=0)
+    ax.axhline(0.10, color=INK, lw=0.7, ls=(0, (3, 2)))
+    ax.axvline(0.25, color=INK, lw=0.7, ls=(0, (1, 2)))
+    ax.axhline(0, color=GRID, lw=0.8, zorder=0)
+    ax.text(1.0, 0.135, "drop threshold", ha="right", va="bottom", fontsize=7, color=INK_2)
+    ax.text(0.27, 0.30, "ARS\nthreshold", ha="left", va="top", fontsize=7, color=INK_2)
+    ax.set_xlim(0, 1.02)
+    ax.set_xlabel("artefact reliance score (ARS)")
+    ax.set_ylabel("relative PR-AUC drop")
+    ax.set_title("Attribution to artefacts vs removing them")
+    letter(ax, "b", dx=-0.16)
+    for a in axes:
+        a.margins(y=0.08)
+    handles = [Line2D([], [], marker="o", ls="none", color=MODEL_C[m], ms=4.5, label=m) for m in MODELS] + \
+              [Line2D([], [], marker="o", ls="none", color=INK_2, ms=4.5, label="Rogue_AP"),
+               Line2D([], [], marker="s", ls="none", color=INK_2, mfc="white", ms=4.5, label="Evil_Twin")]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.13), ncol=7, handletextpad=0.2)
+    return fig, {}
+
+
+def fig_random_vs_blocked():
+    per = read_json("S8_statistics.json")["random_vs_blocked_per_block"]
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.4), sharey=True, gridspec_kw={"wspace": 0.06})
+    rng = np.random.default_rng(0)
+    out = {}
+    for ax, (cap, cname), lt in zip(axes, CAPTURES.items(), "ab"):
+        big = 0
+        for cfg, rows in per[cap].items():
+            fs = cfg.split()[0]
+            for k, r in enumerate(rows):
+                x = k + rng.uniform(-0.22, 0.22)
+                ax.plot([x, x], r["ci95"], color=FSET_C[fs], lw=0.6, alpha=0.7)
+                ax.plot(x, r["d"], "o", ms=3, color=FSET_C[fs], mec="white", mew=0.3)
+                big += int(r["d"] >= 0.05)
+        out[cap] = {"differences_at_least_0.05": big}
+        ax.axhline(0, color=INK_2, lw=0.6)
+        ax.set_xticks(range(5), [f"$B_{k}$" for k in range(5)])
+        ax.set_xlabel("test block")
+        ax.set_title(cname)
+        letter(ax, lt, dx=-0.08)
+    axes[0].set_ylabel("PR-AUC difference,\nrandom minus blocked")
+    handles = [Line2D([], [], marker="o", ls="none", color=FSET_C[f], ms=3.5, label=f)
+               for f in ["F-all", "F-noA", "F-chatz", "F-sem"]]
+    axes[0].legend(handles=handles, loc="upper left", ncol=2, handletextpad=0.2)
+    return fig, out
+
+
+def fig_transfer():
+    rv4 = read_json("RV4_transfer.json")["results"]["a_chance_corrected_gap"]["all"]["configurations"]
+    rv8 = read_json("RV8_announcement_transfer.json")["results"]["configurations"]
+    rv9 = read_json("RV9_fsem_plus.json")["results"]["transfer"]
+    orders = {"all frames": ["F-all", "F-noA", "F-chatz", "F-sem"],
+              "announcements": ["F-all", "F-noA", "F-chatz", "F-sem", "F-sem+"]}
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.6), sharey=True,
+                             gridspec_kw={"wspace": 0.06, "width_ratios": [4, 5]})
+    offsets = dict(zip(MODELS, np.linspace(-0.24, 0.24, 5)))
+    hi, lo, missing = 1.0, 0.0, {}
+
+    def put(ax, panel, key, gc):
+        nonlocal hi, lo
+        direction, fs, m = key
+        if gc is None or not np.isfinite(gc):
+            missing[(panel, fs)] = missing.get((panel, fs), 0) + 1
+            return
+        hi, lo = max(hi, gc), min(lo, gc)
+        x = orders[panel.split(",")[0]].index(fs) + offsets[m] + (-0.04 if direction == "AWID3->AWID2" else 0.04)
+        ax.plot(x, gc, DIR_MARKER[direction], ms=4.2, color=MODEL_C[m],
+                mfc=MODEL_C[m] if direction == "AWID3->AWID2" else "white", mew=0.9)
+
+    axes[0].set_title("All frames (S5)")
+    axes[1].set_title("Announcements (beacons and probe responses)")
+    for k, v in rv4.items():
+        put(axes[0], "all frames", tuple(k.split(" | ")), v.get("Gc"))
+    for k, v in rv8.items():
+        put(axes[1], "announcements", tuple(k.split(" | ")), v.get("Gc"))
+    for k, v in rv9.items():
+        setting, direction, m = k.split()
+        if setting == "RV8":
+            put(axes[1], "announcements, F-sem+", (direction, "F-sem+", m), v.get("Gc_ET-B"))
+    for ax, panel, lt in zip(axes, orders, "ab"):
+        order = orders[panel]
+        ax.axhline(0.5, color=INK, lw=0.7, ls=(0, (3, 2)))
+        ax.axhline(1.0, color=INK_2, lw=0.6, ls=(0, (1, 2)))
+        ax.set_xticks(range(len(order)), order)
+        ax.set_xlim(-0.5, len(order) - 0.5)
+        letter(ax, lt, dx=-0.08)
+        for (pn, fs), n in missing.items():
+            if pn.split(",")[0] == panel and n == len(MODELS) * len(DIR_MARKER):
+                ax.text(order.index(fs), 0.75, "n.d.", ha="center", va="center", fontsize=7, color=INK_2)
+    axes[1].text(3.0, 0.48, "transfer\ncriterion", ha="center", va="top", fontsize=7, color=INK_2)
+    axes[1].text(3.0, 1.02, "chance", ha="center", va="bottom", fontsize=7, color=INK_2)
+    axes[0].set_ylabel("chance-corrected transfer gap $G_c$")
+    axes[0].set_ylim(lo - 0.06, hi + 0.08)
+    handles = [Line2D([], [], marker="o", ls="none", color=MODEL_C[m], ms=4.2, label=m) for m in MODELS] + \
+              [Line2D([], [], marker="o", ls="none", color=INK_2, ms=4.2, label=DIR_NAME["AWID3->AWID2"]),
+               Line2D([], [], marker="^", ls="none", color=INK_2, mfc="white", ms=4.2, label=DIR_NAME["AWID2->AWID3"])]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.14), ncol=7, handletextpad=0.2)
+    return fig, {"configurations_without_Gc": {f"{k[0]} {k[1]}": v for k, v in missing.items()}}
+
+
+def fig_ars_vs_gap():
+    cfg = read_json("S5_transfer.json")["results"]["configurations"]
+    h3a = read_json("S8_statistics.json")["hypotheses"]["H3a"]
+    rows = [(*k.split(" | "), v.get("ars"), v.get("G")) for k, v in cfg.items()]
+    df = pd.DataFrame(rows, columns=["direction", "feature_set", "model", "ars", "G"]).dropna()
+    rho = float(spearmanr(df["ars"], df["G"]).statistic)
+    fig, ax = plt.subplots(figsize=(SINGLE, 3.3))
+    for _, r in df.iterrows():
+        ax.plot(r["ars"], r["G"], DIR_MARKER[r["direction"]], ms=4.2, color=FSET_C[r["feature_set"]],
+                mfc=FSET_C[r["feature_set"]] if r["direction"] == "AWID3->AWID2" else "white", mew=0.9)
+    ax.set_xlabel("source ARS")
+    ax.set_ylabel("transfer gap $G = 1 - T/I$")
+    ax.text(0.55, 0.10, f"Spearman ρ = {h3a['rho']:.2f}\n95% CI {h3a['ci95'][0]:.2f} to {h3a['ci95'][1]:.2f}",
+            transform=ax.transAxes, ha="center", va="bottom", fontsize=7, color=INK_2)
+    ax.margins(0.06)
+    handles = [Line2D([], [], marker="o", ls="none", color=FSET_C[f], ms=4.2, label=f)
+               for f in ["F-all", "F-noA", "F-chatz", "F-sem"]] + \
+              [Line2D([], [], marker="o", ls="none", color=INK_2, ms=4.2, label=DIR_NAME["AWID3->AWID2"]),
+               Line2D([], [], marker="^", ls="none", color=INK_2, mfc="white", ms=4.2, label=DIR_NAME["AWID2->AWID3"])]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, handletextpad=0.2, columnspacing=0.8)
+    return fig, {"configurations": int(len(df)), "rho_recomputed": round(rho, 6), "rho_s8": h3a["rho"],
+                 "rho_matches": bool(abs(rho - h3a["rho"]) < 1e-5)}
+
+
+def fig_fsem_plus():
+    ind = read_json("RV9_fsem_plus.json")["results"]["in_domain"]
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.3), sharey=True, gridspec_kw={"wspace": 0.06})
+    for ax, (cap, cname), lt in zip(axes, CAPTURES.items(), "ab"):
+        for m, ls in (("RF", "-"), ("XGB", "--")):
+            r = ind[f"{cap} {m}"]
+            ax.plot(range(5), r["pr_auc_f_sem_s4"], ls, marker="o", ms=3.5, color=FSET_C["F-sem"], lw=0.9)
+            ax.plot(range(5), r["pr_auc"], ls, marker="o", ms=3.5, color=FSET_C["F-sem+"], lw=0.9)
+        ax.set_xticks(range(5), [f"$B_{k}$" for k in range(5)])
+        ax.set_xlabel("test block")
+        ax.set_title(cname)
+        ax.set_ylim(0, 1.04)
+        letter(ax, lt, dx=-0.08)
+    axes[0].set_ylabel("PR-AUC, blocked protocol")
+    handles = [Line2D([], [], color=FSET_C["F-sem"], marker="o", ms=3.5, label="F-sem"),
+               Line2D([], [], color=FSET_C["F-sem+"], marker="o", ms=3.5, label="F-sem+ (consistency features)"),
+               Line2D([], [], color=INK_2, ls="-", label="RF"), Line2D([], [], color=INK_2, ls="--", label="XGB")]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.2), ncol=4)
+    return fig, {}
+
+
+def figA_clean_alarms():
+    pf = read_json("RV6_clean_alarms.json")["results"]["evil_twin"]["per_fold_model"]
+    keys = [k for k in pf if k.split()[0] in ("F-filter", "F-all", "F-noA")]
+    stored = np.array([np.mean([r["rate_stored"] for r in pf[k]]) for k in keys]) * 1e4
+    without = np.array([np.mean([r["rate_without_rogue"] for r in pf[k]]) for k in keys]) * 1e4
+    fig, ax = plt.subplots(figsize=(SINGLE, 2.9))
+    y = np.arange(len(keys))
+    ax.hlines(y, without, stored, color=GRID, lw=1.6, zorder=1)
+    ax.plot(stored, y, "o", ms=4, color="#D55E00", label="all clean-period frames", zorder=2)
+    ax.plot(without, y, "o", ms=4, color=INK, mfc="white", mew=0.9, label="rogue-AP frames left out", zorder=3)
+    ax.set_yticks(y, keys)
+    ax.invert_yaxis()
+    ax.set_xlim(left=0)
+    ax.set_xlabel("false-alarm rate (per 10,000 frames)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.18), ncol=1)
+    return fig, {}
+
+
+def figA_saabas_treeshap():
+    pf = read_json("RV7_taxonomy_attribution.json")["results"]["b_saabas_vs_treeshap"]["per_fold_model"]
+    fig, ax = plt.subplots(figsize=(SINGLE, 2.9))
+    for k, v in pf.items():
+        cap, fs, m, _ = k.split()
+        ax.plot(v["treeshap"]["shares"]["A"], v["saabas"]["shares"]["A"], CAP_MARKER[cap], ms=4, color=MODEL_C[m],
+                mfc=MODEL_C[m] if cap == "rogue_ap" else "white", mew=0.9, alpha=0.9)
+    ax.plot([0, 1], [0, 1], color=INK_2, lw=0.6, ls=(0, (3, 2)))
+    ax.set_xlim(0, 1.02)
+    ax.set_ylim(0, 1.02)
+    ax.set_aspect("equal")
+    ax.set_xlabel("artefact share, TreeSHAP")
+    ax.set_ylabel("artefact share, Saabas")
+    models = sorted({k.split()[2] for k in pf}, key=MODELS.index)
+    handles = [Line2D([], [], marker="o", ls="none", color=MODEL_C[m], ms=4, label=m) for m in models] + \
+              [Line2D([], [], marker="o", ls="none", color=INK_2, ms=4, label="Rogue_AP"),
+               Line2D([], [], marker="s", ls="none", color=INK_2, mfc="white", ms=4, label="Evil_Twin")]
+    ax.legend(handles=handles, loc="lower right", handletextpad=0.2)
+    return fig, {"fold_models": len(pf)}
+
+
+# ---------------------------------------------------------------- table
+def hypotheses_table() -> str:
+    s8 = read_json("S8_statistics.json")
+    h, holm = s8["hypotheses"], s8["holm"]
+    f = lambda v: f"{v:.3g}" if v >= 0.001 else f"{v:.1e}"  # noqa: E731
+    effect = {
+        "H1c": f"qualifying families (drop $\\geq$ 0.20, CI above 0): {h['H1c']['rogue_ap']['qualifying']} (Rogue\\_AP), "
+               f"{h['H1c']['evil_twin']['qualifying']} (Evil\\_Twin)",
+        "H2a": f"median ARS {h['H2a']['rogue_ap']['median_ars']:.2f} / {h['H2a']['evil_twin']['median_ars']:.2f}; "
+               f"qualifying families (drop $\\geq$ 0.10): {h['H2a']['rogue_ap']['qualifying']} / {h['H2a']['evil_twin']['qualifying']}",
+        "H2b": f"Evil\\_Twin PR-AUC {h['H2b']['evil_twin']['pr_auc']['mean_random']:.3f} vs "
+               f"{h['H2b']['evil_twin']['pr_auc']['mean_blocked']:.3f} (p {f(h['H2b']['evil_twin']['pr_auc']['p'])}); "
+               f"Rogue\\_AP and ARS: no difference",
+        "H3a": f"$\\rho$ = {h['H3a']['rho']:.2f} (95\\% CI {h['H3a']['ci95'][0]:.2f} to {h['H3a']['ci95'][1]:.2f})",
+        "H3b": f"median $G$ {h['H3b']['f_sem_part']['median_G_f_sem']:.2f} (F-sem) vs "
+               f"{h['H3b']['f_sem_part']['median_G_f_all']:.2f} (F-all)",
+        "H4": f"mean $\\Delta G$ {h['H4']['ii']['mean_dG']:.3f} (95\\% CI {h['H4']['ii']['ci95'][0]:.3f} to "
+              f"{h['H4']['ii']['ci95'][1]:.3f}); (i) p {f(h['H4']['i']['p'])}, (iii) p {f(h['H4']['iii']['p'])}",
+    }
+    lines = ["\\begin{tabular}{llllp{0.45\\linewidth}}", "\\hline",
+             "Hypothesis & $p$ & Holm $p$ & Thresholds met & Main effect \\\\", "\\hline"]
+    for k in ["H1c", "H2a", "H2b", "H3a", "H3b", "H4"]:
+        lines.append(f"{k} & {f(holm[k]['p'])} & {f(holm[k]['p_holm'])} & "
+                     f"{'yes' if holm[k]['thresholds_hold'] else 'no'} & {effect[k]} \\\\")
+    lines += ["\\hline", "\\end{tabular}", ""]
+    return "\n".join(lines)
+
+
+BUILDERS = [fig_protocol, fig_feature_sets, fig_ars, fig_attr_vs_ablation, fig_random_vs_blocked, fig_transfer,
+            fig_ars_vs_gap, fig_fsem_plus, figA_clean_alarms, figA_saabas_treeshap]
+
+
+def main() -> None:
+    style()
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    TAB_DIR.mkdir(parents=True, exist_ok=True)
+    checks, outputs = {}, []
+    for build in BUILDERS:
+        fig, info = build()
+        for ext in ("pdf", "png"):
+            path = FIG_DIR / f"{build.__name__}.{ext}"
+            fig.savefig(path, dpi=300 if ext == "png" else None)
+            outputs.append(str(path.relative_to(ROOT)).replace("\\", "/"))
+        plt.close(fig)
+        if info:
+            checks[build.__name__] = info
+        print(f"  {build.__name__}: {info}", flush=True)
+    tab = TAB_DIR / "hypotheses.tex"
+    tab.write_text(hypotheses_table(), encoding="utf-8")
+    outputs.append(str(tab.relative_to(ROOT)).replace("\\", "/"))
+    meta = run_metadata("scripts/25_figures.py", matplotlib=matplotlib.__version__,
+                        inputs_sha256={n: sha256_file(RES / n) for n in INPUTS})
+    write_result("FIG_figures", {"outputs": outputs, "checks": checks}, meta)
+    ok = checks.get("fig_ars_vs_gap", {}).get("rho_matches") and \
+        checks.get("fig_feature_sets", {}).get("f_all_s3_vs_s4_max_abs_diff", 1) < 1e-6
+    print("checks passed" if ok else "CHECK FAILED: see results/FIG_figures.json", flush=True)
+
+
+if __name__ == "__main__":
+    main()

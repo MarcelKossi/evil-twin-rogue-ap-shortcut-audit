@@ -326,6 +326,7 @@ python scripts/21_rv7_taxonomy_attribution.py
 python scripts/22_rv8_announcement_transfer.py
 python scripts/23_rv9_fsem_plus.py
 python scripts/24_s8_statistics.py
+python scripts/25_figures.py
 ```
 
 The whole pipeline takes more than a day on a laptop CPU. The long stages can be

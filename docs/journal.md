@@ -563,3 +563,11 @@ and any deviation from `docs/protocol_v0.3.md`.
 
 - Computers & Security has had, since early 2024, a moratorium on submissions that feature AI or ML as significant components (journal description page, read on 2026-12-04). This study audits ML detectors, so Computers & Security is dropped. The change is about the venue only; no analysis, result or verdict depends on it.
 - Target now: arXiv preprint (cs.CR), then the International Journal of Information Security (Springer; no publication fee on the subscription route). Fallback: Cybersecurity (SpringerOpen, open access). Both use the Springer Nature LaTeX template.
+
+## 2026-12-04 - Figures script (no new analysis)
+
+- Wrote `scripts/25_figures.py`. It draws the paper's figures and the hypothesis table from the result files only: no model is trained and no statistic changes. Outputs go to `manuscript/figures/` and `manuscript/tables/` (not tracked until the preprint); `results/FIG_figures.json` keeps the inputs' SHA-256, the output list and two checks (H3a rho recomputed from `S5_transfer.json` equals the S8 value; F-all blocked PR-AUC identical in S3 and S4).
+- Figures: protocol schematic; PR-AUC of every feature set (S3, S4); attribution shares of the four families (S4); H1c and H2a drops with their CIs and ARS against the drop without A (S4, S8); random minus blocked PR-AUC per block (S8); chance-corrected transfer gap on all frames and on announcements, F-sem+ included (RV4, RV8, RV9); ARS against G for H3a (S5, S8); per-block PR-AUC of F-sem and F-sem+ (RV9). Appendix: Evil_Twin clean-period alarm rates with and without the rogue frames (RV6); artefact share under Saabas and TreeSHAP (RV7). The label-structure figures of S1d (`figures/`, script 04) stay as they are.
+- The hypothesis summary is a table, not a figure: the six effects have different units and thresholds.
+- Configuration values follow deviation 11 (mean over the 5 blocks, then over seeds). In the F-sem+ figure the F-sem values are the seed-0 values stored by RV9.
+
